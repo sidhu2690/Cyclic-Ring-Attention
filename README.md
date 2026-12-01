@@ -80,7 +80,7 @@ Consequently, every projection participates in two neighbouring head interaction
 
 ## Parameter Reduction
 
-For a model with \(H\) attention heads and head dimension \(d_k\):
+For a model with $(H)$ attention heads and head dimension $(d_k)$:
 
 | Architecture | Q/K Parameters |
 |---|---:|
