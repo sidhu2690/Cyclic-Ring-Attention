@@ -10,7 +10,7 @@
 
 **Paper:** [arXiv:2611.38680](https://arxiv.org/abs/2611.38680)
 
-<img width="790" height="353" alt="Cyclic Ring Attention" src="https://github.com/user-attachments/assets/787832ff-28fe-4b82-af0c-f6e107c9a376" />
+<img width="1580" height="705" alt="Screenshot 2026-11-30 232422" src="https://github.com/user-attachments/assets/2b50c50c-a82d-4b5e-92e7-166898529247" />
 
 ## Overview
 
@@ -89,13 +89,6 @@ For a model with \(H\) attention heads and head dimension \(d_k\):
 
 This gives a **50% reduction in Query-Key projection parameters**, without introducing additional projection parameters.
 
-## Reference
-
-This repository implements the method described in:
-
-**Sidharth S. S. (2026). Your Query is My Key: Halving Attention Parameters via Cross-Head Cyclic Rings.**
-
-[Read the paper on arXiv](https://arxiv.org/abs/2611.38680).
 
 ## Citation
 
