@@ -1,0 +1,3 @@
+
+=== 2026-12-01 03:24:26 listops_H16_G_seed0 on cuda:0
+DONE listops_H16_G_seed0 {'pair': 0.637, 'cyclic': 0.647, 'fastcyclic': 0.643}

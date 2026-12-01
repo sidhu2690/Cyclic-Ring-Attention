@@ -1,0 +1,81 @@
+{
+ "timestamp": 1796089821.895961,
+ "device": "cuda:1",
+ "pair": {
+  "param_mib": 21.0,
+  "qk_params": 1048576,
+  "total_params": 5505024,
+  "adam_state_mib": 42.00006103515625,
+  "peaks": [
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   },
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   },
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   }
+  ],
+  "reps": 3
+ },
+ "cyclic": {
+  "param_mib": 19.0,
+  "qk_params": 524288,
+  "total_params": 4980736,
+  "adam_state_mib": 38.00005340576172,
+  "peaks": [
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   },
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   },
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   }
+  ],
+  "reps": 3
+ },
+ "fastcyclic": {
+  "param_mib": 19.0,
+  "qk_params": 524288,
+  "total_params": 4980736,
+  "adam_state_mib": 38.00005340576172,
+  "peaks": [
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   },
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   },
+   {
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0
+   }
+  ],
+  "reps": 3
+ },
+ "identity_fp64": {
+  "lhs_norm": 931.5713833663286,
+  "rhs_norm": 931.5713833663286,
+  "rel_err": 9.383616236077006e-16
+ },
+ "extrapolation_7b": {
+  "d_model": 4096,
+  "layers": 32,
+  "qk_params_saved": 536870912,
+  "bytes_saved_fp32_param_plus_adam": 6442450944,
+  "gb_saved": 6.442450944
+ },
+ "qk_delta_pct": 50.0,
+ "total_param_delta_pct": 9.523809523809524
+}

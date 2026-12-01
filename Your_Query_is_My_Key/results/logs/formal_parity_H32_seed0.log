@@ -1,0 +1,3 @@
+
+=== 2026-12-01 08:47:38 formal_parity_H32_seed0 on cuda:1
+DONE parity_H32_seed0 {'pair': 0.519, 'cyclic': 0.519, 'fastcyclic': 0.519}

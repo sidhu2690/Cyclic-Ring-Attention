@@ -1,0 +1,11 @@
+
+=== 2026-12-01 06:26:52 cifar10_pair_L4_seed1 on cuda:1
+cifar10_pair_L4_seed1 0 {'accuracy': 0.087890625, 'loss': 2.3144302368164062, 'count': 1024} 0.4
+cifar10_pair_L4_seed1 150 {'accuracy': 0.361328125, 'loss': 1.7440452575683594, 'count': 1024} 4.0
+cifar10_pair_L4_seed1 300 {'accuracy': 0.443359375, 'loss': 1.5132570266723633, 'count': 1024} 6.9
+cifar10_pair_L4_seed1 450 {'accuracy': 0.4775390625, 'loss': 1.4096136093139648, 'count': 1024} 10.1
+cifar10_pair_L4_seed1 600 {'accuracy': 0.5302734375, 'loss': 1.3184375762939453, 'count': 1024} 13.2
+cifar10_pair_L4_seed1 750 {'accuracy': 0.5556640625, 'loss': 1.2436041831970215, 'count': 1024} 16.5
+cifar10_pair_L4_seed1 900 {'accuracy': 0.5751953125, 'loss': 1.1933012008666992, 'count': 1024} 19.9
+cifar10_pair_L4_seed1 1000 {'accuracy': 0.5810546875, 'loss': 1.166853427886963, 'count': 1024} 22.1
+DONE cifar10_pair_L4_seed1 test_acc 0.5642

@@ -1,0 +1,17 @@
+{
+ "S": 10,
+ "D": 64,
+ "H": 4,
+ "regime": "C",
+ "steps": 8000,
+ "lr": 0.0007,
+ "seed": 2,
+ "arm": "cyclic",
+ "exact_acc": 0.94921875,
+ "loss_last": 0.7169663906097412,
+ "seconds": 58.2,
+ "vocab": 256,
+ "chance": 0.00390625,
+ "ff": 32,
+ "qk_params": 8192
+}

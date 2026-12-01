@@ -1,0 +1,11 @@
+
+=== 2026-12-01 06:28:43 cifar10_fastcyclic_L4_seed1 on cuda:0
+cifar10_fastcyclic_L4_seed1 0 {'accuracy': 0.087890625, 'loss': 2.3137969970703125, 'count': 1024} 0.4
+cifar10_fastcyclic_L4_seed1 150 {'accuracy': 0.33203125, 'loss': 1.7654647827148438, 'count': 1024} 3.2
+cifar10_fastcyclic_L4_seed1 300 {'accuracy': 0.4423828125, 'loss': 1.515192985534668, 'count': 1024} 5.8
+cifar10_fastcyclic_L4_seed1 450 {'accuracy': 0.4873046875, 'loss': 1.397801399230957, 'count': 1024} 8.9
+cifar10_fastcyclic_L4_seed1 600 {'accuracy': 0.5126953125, 'loss': 1.333597183227539, 'count': 1024} 12.5
+cifar10_fastcyclic_L4_seed1 750 {'accuracy': 0.5458984375, 'loss': 1.2640433311462402, 'count': 1024} 15.2
+cifar10_fastcyclic_L4_seed1 900 {'accuracy': 0.5634765625, 'loss': 1.204601764678955, 'count': 1024} 18.5
+cifar10_fastcyclic_L4_seed1 1000 {'accuracy': 0.564453125, 'loss': 1.1859540939331055, 'count': 1024} 20.0
+DONE cifar10_fastcyclic_L4_seed1 test_acc 0.5636

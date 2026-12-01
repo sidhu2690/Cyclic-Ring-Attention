@@ -1,0 +1,5 @@
+
+=== 2026-12-01 08:38:51 formal_first_H32_seed0 on cuda:0
+
+=== 2026-12-01 08:40:40 formal_first_H32_seed0 on cuda:1
+DONE first_H32_seed0 {'pair': 1.0, 'cyclic': 1.0, 'fastcyclic': 1.0}

@@ -1,0 +1,23 @@
+{
+ "task": "first",
+ "H": 8,
+ "D": 128,
+ "seed": 0,
+ "steps": 2000,
+ "chance": 0.5,
+ "arms": {
+  "pair": {
+   "acc": 1.0,
+   "loss_last": 4.203050593787339e-06
+  },
+  "cyclic": {
+   "acc": 1.0,
+   "loss_last": 6.558354016306112e-06
+  },
+  "fastcyclic": {
+   "acc": 1.0,
+   "loss_last": 6.479192052211147e-06
+  }
+ },
+ "seconds": 52.4
+}

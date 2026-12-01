@@ -1,0 +1,114 @@
+{
+ "tag": "cifar10_pair_L4_seed1",
+ "arm": "pair",
+ "layers": 4,
+ "seed": 1,
+ "steps": 1000,
+ "task": "cifar10",
+ "manifest": {
+  "repo": "uoft-cs/cifar10",
+  "split_seed": 20261126,
+  "splits": {
+   "train": {
+    "count": 45000
+   },
+   "monitor": {
+    "count": 5000
+   },
+   "final": {
+    "count": 10000
+   }
+  },
+  "patches": "8x8 nonoverlapping 4x4 pixels (Fashion padded to 32x32), RGB or grayscale, appended learned classification token",
+  "training": "from scratch, no augmentation"
+ },
+ "qk_parameters": 131072,
+ "total_parameters": 868992,
+ "records": [
+  {
+   "step": 0,
+   "train_loss": null,
+   "validation": {
+    "accuracy": 0.087890625,
+    "loss": 2.3144302368164062,
+    "count": 1024
+   }
+  },
+  {
+   "step": 150,
+   "train_loss": 1.669921875,
+   "validation": {
+    "accuracy": 0.361328125,
+    "loss": 1.7440452575683594,
+    "count": 1024
+   }
+  },
+  {
+   "step": 300,
+   "train_loss": 1.50897216796875,
+   "validation": {
+    "accuracy": 0.443359375,
+    "loss": 1.5132570266723633,
+    "count": 1024
+   }
+  },
+  {
+   "step": 450,
+   "train_loss": 1.24359130859375,
+   "validation": {
+    "accuracy": 0.4775390625,
+    "loss": 1.4096136093139648,
+    "count": 1024
+   }
+  },
+  {
+   "step": 600,
+   "train_loss": 1.4327239990234375,
+   "validation": {
+    "accuracy": 0.5302734375,
+    "loss": 1.3184375762939453,
+    "count": 1024
+   }
+  },
+  {
+   "step": 750,
+   "train_loss": 1.2818145751953125,
+   "validation": {
+    "accuracy": 0.5556640625,
+    "loss": 1.2436041831970215,
+    "count": 1024
+   }
+  },
+  {
+   "step": 900,
+   "train_loss": 1.2018585205078125,
+   "validation": {
+    "accuracy": 0.5751953125,
+    "loss": 1.1933012008666992,
+    "count": 1024
+   }
+  },
+  {
+   "step": 1000,
+   "train_loss": 1.068023681640625,
+   "validation": {
+    "accuracy": 0.5810546875,
+    "loss": 1.166853427886963,
+    "count": 1024
+   }
+  }
+ ],
+ "final_monitor": {
+  "accuracy": 0.5666,
+  "loss": 1.21210615234375,
+  "count": 5000
+ },
+ "final_test": {
+  "accuracy": 0.5642,
+  "loss": 1.219978125,
+  "count": 10000
+ },
+ "train_seconds": 21.0,
+ "wall_seconds": 23.2,
+ "peak_allocated_mib": 0.0
+}

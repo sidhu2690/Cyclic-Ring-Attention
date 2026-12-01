@@ -1,0 +1,3 @@
+
+=== 2026-12-01 09:19:00 formal_dyck2_H16_seed1 on cuda:1
+DONE dyck2_H16_seed1 {'pair': 0.711, 'cyclic': 0.711, 'fastcyclic': 0.711}

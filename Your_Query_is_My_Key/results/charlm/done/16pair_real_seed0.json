@@ -1,0 +1,18 @@
+{
+ "row": "16pair",
+ "arm": "pair",
+ "D": 256,
+ "H": 16,
+ "ff": 512,
+ "seed": 0,
+ "corpus": "real",
+ "text_path": "data/shakespeare.txt",
+ "val_ce": 1.6894757437705994,
+ "ppl": 5.416640253238781,
+ "loss_last": 1.0441879034042358,
+ "total_params": 1344000,
+ "qk_params": 262144,
+ "vocab": 65,
+ "synthetic": false,
+ "seconds": 311.0
+}

@@ -1,0 +1,18 @@
+{
+ "row": "32fast",
+ "arm": "fastcyclic",
+ "D": 512,
+ "H": 32,
+ "ff": 1024,
+ "seed": 0,
+ "corpus": "real",
+ "text_path": "data/shakespeare.txt",
+ "val_ce": 2.179692814350128,
+ "ppl": 8.843589217723197,
+ "loss_last": 0.5623490214347839,
+ "total_params": 4785152,
+ "qk_params": 524288,
+ "vocab": 65,
+ "synthetic": false,
+ "seconds": 62.4
+}

@@ -1,0 +1,15 @@
+
+=== 2026-12-01 09:18:28 formal_cycle3_H16_seed1 on cuda:0
+Traceback (most recent call last):
+  File "/media/storage/sidhu/you_key_is_my_query/express_formal/run.py", line 84, in <module>
+    main()
+  File "/media/storage/sidhu/you_key_is_my_query/express_formal/run.py", line 62, in main
+    eval_set = gen.balanced_eval_batches(n_total=2048, seed=777 + a.seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/storage/sidhu/you_key_is_my_query/express_formal/../common/tasks.py", line 166, in balanced_eval_batches
+    x, y = self.sample_batch(n_total, seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/storage/sidhu/you_key_is_my_query/express_formal/../common/tasks.py", line 116, in sample_batch
+    x[:, 2:] = x[:, :-3].clone()
+    ~^^^^^^^
+RuntimeError: The expanded size of the tensor (62) must match the existing size (61) at non-singleton dimension 1.  Target sizes: [2048, 62].  Tensor sizes: [2048, 61]

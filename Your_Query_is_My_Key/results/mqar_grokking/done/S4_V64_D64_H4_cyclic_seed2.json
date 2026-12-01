@@ -1,0 +1,9 @@
+{
+ "tag": "S4_V64_D64_H4_cyclic_seed2",
+ "arm": "cyclic",
+ "seed": 2,
+ "crossing_step": 2009,
+ "final_acc": 0.9296875,
+ "loss_last": 0.17352524399757385,
+ "seconds": 45.3
+}

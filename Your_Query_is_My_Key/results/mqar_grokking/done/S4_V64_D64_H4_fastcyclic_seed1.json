@@ -1,0 +1,9 @@
+{
+ "tag": "S4_V64_D64_H4_fastcyclic_seed1",
+ "arm": "fastcyclic",
+ "seed": 1,
+ "crossing_step": 1692,
+ "final_acc": 0.935546875,
+ "loss_last": 0.2856520414352417,
+ "seconds": 50.9
+}

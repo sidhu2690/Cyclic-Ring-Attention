@@ -1,0 +1,9 @@
+{
+ "tag": "S4_V64_D64_H4_pair_seed0",
+ "arm": "pair",
+ "seed": 0,
+ "crossing_step": 1510,
+ "final_acc": 0.951171875,
+ "loss_last": 0.11194130778312683,
+ "seconds": 50.8
+}

@@ -1,0 +1,12 @@
+
+=== 2026-12-01 07:20:15 agnews_fastcyclic_L4_seed2 on cuda:0
+agnews_fastcyclic_L4_seed2 0 {'accuracy': 0.2451171875, 'loss': 1.4078826904296875, 'count': 1024} 0.7
+agnews_fastcyclic_L4_seed2 100 {'accuracy': 0.783203125, 'loss': 0.6285429000854492, 'count': 1024} 3.9
+agnews_fastcyclic_L4_seed2 200 {'accuracy': 0.845703125, 'loss': 0.46872401237487793, 'count': 1024} 6.6
+agnews_fastcyclic_L4_seed2 300 {'accuracy': 0.8564453125, 'loss': 0.41512417793273926, 'count': 1024} 9.2
+agnews_fastcyclic_L4_seed2 400 {'accuracy': 0.8896484375, 'loss': 0.3403854966163635, 'count': 1024} 11.8
+agnews_fastcyclic_L4_seed2 500 {'accuracy': 0.89453125, 'loss': 0.3168522119522095, 'count': 1024} 13.9
+agnews_fastcyclic_L4_seed2 600 {'accuracy': 0.9052734375, 'loss': 0.2958548665046692, 'count': 1024} 16.0
+agnews_fastcyclic_L4_seed2 700 {'accuracy': 0.908203125, 'loss': 0.2814822793006897, 'count': 1024} 18.3
+agnews_fastcyclic_L4_seed2 800 {'accuracy': 0.90625, 'loss': 0.2749791741371155, 'count': 1024} 20.7
+DONE agnews_fastcyclic_L4_seed2 test_acc 0.8984

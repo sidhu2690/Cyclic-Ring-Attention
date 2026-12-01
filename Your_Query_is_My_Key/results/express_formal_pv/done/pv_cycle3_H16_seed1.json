@@ -1,0 +1,23 @@
+{
+ "task": "cycle3",
+ "H": 16,
+ "D": 256,
+ "seed": 1,
+ "steps": 2000,
+ "chance": 0.5,
+ "arms": {
+  "pair": {
+   "acc": 0.49658203125,
+   "loss_last": 0.6932390928268433
+  },
+  "cyclic": {
+   "acc": 0.5,
+   "loss_last": 0.693213164806366
+  },
+  "fastcyclic": {
+   "acc": 0.5,
+   "loss_last": 0.6933257579803467
+  }
+ },
+ "seconds": 147.7
+}
