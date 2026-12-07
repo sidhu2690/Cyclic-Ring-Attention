@@ -5,12 +5,6 @@
     "tokens_scored": 16537600,
     "params_total": 138615552
   },
-  "pair_h6": {
-    "test_bpc_per_token": 4.22782,
-    "test_ppl": 18.737,
-    "tokens_scored": 16537600,
-    "params_total": 138615552
-  },
   "cyclic": {
     "test_bpc_per_token": 4.26793,
     "test_ppl": 19.265,
