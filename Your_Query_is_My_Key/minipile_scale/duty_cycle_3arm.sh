@@ -1,5 +1,6 @@
 #!/bin/bash
-# Duty-cycled 4-arm Minipile training for a thermally-constrained box (poor airflow).
+# Duty-cycled 3-arm Minipile training for a thermally-constrained box (poor airflow).
+# Arms: pair -> cyclic -> fastcyclic (the comparable trio).
 # Cadence: ON_MIN minutes training -> OFF_MIN minutes cooldown, plus a hard
 # temperature gate: never start a window while the hottest GPU is >= TEMP_RESUME.
 # Every window boundary saves full training state (model+optimizer+step) and the
@@ -10,6 +11,10 @@ TORCHRUN=/media/storage/sidhu/HydroGraphNet/hydro/bin/torchrun
 cd /media/storage/sidhu/work/4arm || exit 1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p logs_mp runs_mp
+
+if [ ! -f data_minipile/train.bin ]; then
+  $PY prepare_minipile.py
+fi
 
 ON_MIN=${ON_MIN:-90}
 OFF_MIN=${OFF_MIN:-15}
@@ -48,9 +53,8 @@ run_arm () {
   done
 }
 
-log "=== duty-cycled 4-arm Minipile run: ON ${ON_MIN}min / OFF ${OFF_MIN}min, resume gate < ${TEMP_RESUME}C ==="
-run_arm pair        --attn_type=pair       --n_head=12
-run_arm pair_h6     --attn_type=pair       --n_head=6
-run_arm cyclic      --attn_type=cyclic     --n_head=12
+log "=== duty-cycled 3-arm Minipile run: pair / cyclic / fastcyclic | ON ${ON_MIN}min / OFF ${OFF_MIN}min, resume gate < ${TEMP_RESUME}C ==="
+run_arm pair        --attn_type=pair   --n_head=12
+run_arm cyclic      --attn_type=cyclic --n_head=12
 run_arm fastcyclic  --attn_type=fastcyclic --n_head=12
 log "=== ALL DONE ==="

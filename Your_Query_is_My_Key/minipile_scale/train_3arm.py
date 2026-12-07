@@ -21,7 +21,6 @@ def parse_args():
     p.add_argument("--n_layer", type=int, default=14)
     p.add_argument("--n_head", type=int, default=12)
     p.add_argument("--n_embd", type=int, default=768)
-    p.add_argument("--ff_dim", type=int, default=0, help="MLP hidden width; 0 = 4*n_embd (stock)")
     p.add_argument("--block_size", type=int, default=1024)
     p.add_argument("--steps", type=int, default=0,
                    help="training steps; 0 = auto (one full pass over train.bin)")
@@ -83,8 +82,7 @@ def main():
     meta = json.load(open(os.path.join(args.data_dir, "meta.json")))
     cfg = GPTConfig(block_size=args.block_size, vocab_size=meta["vocab_size"],
                     n_layer=args.n_layer, n_head=args.n_head, n_embd=args.n_embd,
-                    dropout=args.dropout, bias=args.bias, attn_type=args.attn_type,
-                    ff_dim=(args.ff_dim or None))
+                    dropout=args.dropout, bias=args.bias, attn_type=args.attn_type)
     model = GPT(cfg)
     model.to(device)
     if ddp:
@@ -251,7 +249,6 @@ def main():
                 "step": args.steps, "val_bpc": best_val, "attn_type": args.attn_type}
         torch.save(ckpt, os.path.join(args.out_dir, "ckpt.pt"))
         summary = {"attn_type": args.attn_type, "n_head": args.n_head,
-                   "ff_dim": args.ff_dim if args.ff_dim else 4 * args.n_embd,
                    "params_total": total, "params_nonemb": nonemb,
                    "qk_params": qk, "steps": args.steps, "tokens_seen": args.steps * tokens_per_step,
                    "final_val_bpc": best_val, "train_minutes": round((time.time() - t0) / 60, 1)}

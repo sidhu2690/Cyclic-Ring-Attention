@@ -18,7 +18,6 @@ Three attention wirings, selectable via GPTConfig.attn_type:
 import math
 import inspect
 from dataclasses import dataclass
-from typing import Optional
 
 import torch
 import torch.nn as nn
@@ -253,11 +252,9 @@ class MLP(nn.Module):
 
     def __init__(self, config):
         super().__init__()
-        # -- [CYCLIC EDIT] optional explicit ff_dim for parameter-matched comparisons
-        hidden = getattr(config, "ff_dim", None) or 4 * config.n_embd
-        self.c_fc    = nn.Linear(config.n_embd, hidden, bias=config.bias)
+        self.c_fc    = nn.Linear(config.n_embd, 4 * config.n_embd, bias=config.bias)
         self.gelu    = nn.GELU()
-        self.c_proj  = nn.Linear(hidden, config.n_embd, bias=config.bias)
+        self.c_proj  = nn.Linear(4 * config.n_embd, config.n_embd, bias=config.bias)
         self.dropout = nn.Dropout(config.dropout)
 
     def forward(self, x):
@@ -295,7 +292,6 @@ class GPTConfig:
     dropout: float = 0.0
     bias: bool = True # True: bias in Linears and LayerNorms, like GPT-2. False: a bit better and faster
     attn_type: str = "pair"  # -- [CYCLIC EDIT]
-    ff_dim: Optional[int] = None  # -- [CYCLIC EDIT] MLP hidden width; None = 4*n_embd (stock nanoGPT)
 
 class GPT(nn.Module):
 

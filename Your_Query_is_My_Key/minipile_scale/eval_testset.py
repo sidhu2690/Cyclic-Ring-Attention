@@ -13,7 +13,7 @@ import torch
 
 from model_cyclic import GPT, GPTConfig
 
-ARMS = ["pair", "pair_h6", "cyclic", "fastcyclic"]
+ARMS = ["pair", "cyclic", "fastcyclic"]
 BLOCK = 1024
 BATCH = 6
 device = "cuda:0"
@@ -33,7 +33,8 @@ for arm in ARMS:
     if arm in DONE:
         continue
     ck = torch.load(f"runs_mp/{arm}/ckpt.pt", map_location="cpu")
-    cfg = GPTConfig(**ck["config"])
+    cfg_kwargs = {k: v for k, v in ck["config"].items() if k in GPTConfig.__dataclass_fields__}
+    cfg = GPTConfig(**cfg_kwargs)
     model = GPT(cfg)
     model.load_state_dict(ck["model"])
     model.to(device).eval()
