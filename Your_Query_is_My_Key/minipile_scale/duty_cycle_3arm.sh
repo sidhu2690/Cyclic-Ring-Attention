@@ -6,9 +6,10 @@
 # Every window boundary saves full training state (model+optimizer+step) and the
 # next window resumes from it -- no progress is ever lost to a pause.
 
-PY=/media/storage/sidhu/HydroGraphNet/hydro/bin/python
-TORCHRUN=/media/storage/sidhu/HydroGraphNet/hydro/bin/torchrun
-cd /media/storage/sidhu/work/4arm || exit 1
+# interpreters: override with PY=/path/to/python TORCHRUN=/path/to/torchrun bash duty_cycle_3arm.sh
+PY=${PY:-python}
+TORCHRUN=${TORCHRUN:-torchrun}
+cd "$(dirname "$0")" || exit 1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p logs_mp runs_mp
 
