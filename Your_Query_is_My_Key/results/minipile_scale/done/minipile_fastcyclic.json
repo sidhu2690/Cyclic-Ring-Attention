@@ -1,0 +1,13 @@
+{
+  "attn_type": "fastcyclic",
+  "n_head": 12,
+  "ff_dim": 3072,
+  "params_total": 130347264,
+  "params_nonemb": 129560832,
+  "qk_params": 8257536,
+  "steps": 25890,
+  "tokens_seen": 1696727040,
+  "final_val_bpc": 3.8324548564860947,
+  "train_minutes": 8.3,
+  "note": "train_minutes reflects last duty window only (multi-window run)"
+}
