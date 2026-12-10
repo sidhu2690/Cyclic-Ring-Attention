@@ -49,8 +49,10 @@ class SplitHalfRoPE(nn.Module):
         t = torch.arange(n, dtype=torch.float32)
         freqs = torch.outer(t, inv_freq)
         emb = torch.cat((freqs, freqs), dim=-1)
-        self.cos_cached = emb.cos()[None, None, :, :]  # updates the registered buffers
-        self.sin_cached = emb.sin()[None, None, :, :]
+        # register_buffer so .to(device)/.to(dtype) move them with the module
+        # (re-registering an existing name replaces the buffer -- also covers rebuilds)
+        self.register_buffer("cos_cached", emb.cos()[None, None, :, :], persistent=False)
+        self.register_buffer("sin_cached", emb.sin()[None, None, :, :], persistent=False)
 
     @staticmethod
     def _rotate_half(x: torch.Tensor) -> torch.Tensor:

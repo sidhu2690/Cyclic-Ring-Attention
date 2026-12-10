@@ -200,9 +200,15 @@ def main():
     if not os.path.exists(TEXT_PATH):
         J, n0 = [j for j in J if not (j["exp"] == "charlm" and "--corpus real" in j["args"])], len(J)
         print(f"WARNING: {TEXT_PATH} not found -> skipping {n0 - len(J)} real-corpus charLM jobs", flush=True)
-    if not os.path.exists(os.path.join(DATA_ROOT, "manifest.json")):
-        J, n0 = [j for j in J if j["exp"] not in ("multitask_agnews", "multitask_cifar10")], len(J)
-        print(f"WARNING: {DATA_ROOT}/manifest.json not found -> skipping {n0 - len(J)} AG News/CIFAR-10 jobs", flush=True)
+    # run_text.py/run_vision.py expect data_root/<task>/manifest.json
+    missing_tasks = [t for t in ("agnews", "cifar10")
+                     if not os.path.exists(os.path.join(DATA_ROOT, t, "manifest.json"))]
+    if missing_tasks:
+        exps = {t: e for t, e in (("agnews", "multitask_agnews"), ("cifar10", "multitask_cifar10"))}
+        drop = {exps[t] for t in missing_tasks}
+        J, n0 = [j for j in J if j["exp"] not in drop], len(J)
+        print(f"WARNING: {DATA_ROOT}/<task>/manifest.json missing for {missing_tasks} "
+              f"-> skipping {n0 - len(J)} jobs ({sorted(drop)})", flush=True)
     if args.only:
         J = [j for j in J if args.only in j["exp"]]
     todo = [j for j in J if not done(j)]

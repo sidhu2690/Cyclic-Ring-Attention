@@ -55,7 +55,9 @@ for arm in ARMS:
             y = torch.from_numpy(np.stack([data[(i + j) * BLOCK + 1:(i + j) * BLOCK + 1 + BLOCK] for j in range(w)]).astype(np.int64))
             x, y = x.to(device), y.to(device)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits, _ = model(x)  # no targets: single head pass (loss recomputed below)
+                # full (B,T,V) logits: with targets=None nanoGPT-style forwards return
+                # LAST-position logits only (B,1,V); the returned loss is ignored
+                logits, _ = model(x, y)
             nll = torch.nn.functional.cross_entropy(
                 logits.view(-1, logits.size(-1)).float(), y.view(-1), reduction="sum")
             total_nll += float(nll)

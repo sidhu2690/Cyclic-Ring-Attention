@@ -80,6 +80,14 @@ _Generated once by plots.py from results/*/done/*.json. Seeds {0,1,2}; mean ± s
 - 7B extrapolation (flagged): QK saved 0.537B, 6.44 GB fp32 param+Adam state (32L, D=4096)
 - deltas: QK −50.0%, total params −9.5%
 
+> **Staleness note (post-review):** the PV `cycle3` and PV `dyck2` rows below were produced by
+> the ORIGINAL generators (sum%3 membership / uniform-random negatives), which the round-1
+> review flagged. The generators were re-aligned to the paper definitions after review; a fresh
+> run will NOT reproduce these rows bit-wise. Keep that in mind when citing Table IV.
+> Separately: even post-fix, dyck2 retains positional shortcuts (valid words start with an
+> opener, end with a closer) -- treat dyck2 rows as sanity checks, NOT as evidence of
+> hierarchical generalisation.
+
 ## Table IV (formal battery, paper-verbatim exp4 generator) -- T=64, chance 0.5, 2000 steps (mean ± SD)
 
 | task | H | pair | cyclic | fastcyclic | Δ(cyc−pair) | Δ(fast−pair) |

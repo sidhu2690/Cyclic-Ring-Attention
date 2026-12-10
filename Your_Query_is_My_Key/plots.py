@@ -78,17 +78,14 @@ def fig_charlm():
     for f in glob.glob(os.path.join(RES, "charlm", "done", "*.json")):
         j = json.load(open(f)); byrow[(j["row"], j["corpus"])].append(j["val_ce"])
     rows = sorted({k[0] for k in byrow})
+    tag = {"pair": "pair", "cyclic": "cyc", "fastcyclic": "fast"}
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.2), sharey=False)
     for ax, corpus in zip(axes, ["synthetic", "real"]):
         for i, arm in enumerate(ARMS):
-            keys = [r for r in rows if arm[:4] in r or r.endswith(arm[:4]) or r.split(arm[:4])[0] != r]
-        # rows encode the arm in their name: 16pair/16cyc/16fast/32pair/...
-        for i, arm in enumerate(ARMS):
-            tag = {"pair": "pair", "cyclic": "cyc", "fastcyclic": "fast"}[arm]
-            ks = [r for r in rows if tag in r]
+            ks = [r for r in rows if tag[arm] in r]
             ms = [mean_sd(byrow[(r, corpus)])[0] for r in ks]
-            ax.bar([x + 0.26 * (i - 1) for x in range(len(ks))], ms, 0.25,
-                   color=COLORS[arm], label=arm)
+            xs = [rows.index(r) + 0.26 * (i - 1) for r in ks]
+            ax.bar(xs, ms, 0.25, color=COLORS[arm], label=arm)
         ax.set_xticks(range(len(rows)))
         ax.set_xticklabels(rows, fontsize=8)
         ax.set_title(f"Table II -- charLM ({corpus} corpus): val CE")
@@ -104,8 +101,8 @@ def fig_multitask(kind):
     mon = defaultdict(list)
     for f in glob.glob(os.path.join(RES, pref, "done", "*.json")):
         j = json.load(open(f))
-        acc[(j["layers"], j["arm"])].append(j["final_test"]["acc"])
-        mon[(j["layers"], j["arm"])].append(j["final_monitor"]["acc"])
+        acc[(j["layers"], j["arm"])].append(j["final_test"]["accuracy"])
+        mon[(j["layers"], j["arm"])].append(j["final_monitor"]["accuracy"])
     layers = sorted({k[0] for k in acc})
     fig, axes = plt.subplots(1, len(layers), figsize=(5.2 * len(layers), 4.0))
     if len(layers) == 1:

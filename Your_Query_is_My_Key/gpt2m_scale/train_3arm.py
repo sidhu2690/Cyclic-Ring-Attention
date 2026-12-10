@@ -47,8 +47,9 @@ def parse_args():
     p.add_argument("--data_dir", type=str, default="data")
     p.add_argument("--out_dir", type=str, default="runs/pair")
     p.add_argument("--save_ckpt", action=argparse.BooleanOptionalAction, default=True)
-    p.add_argument("--tflops_peak", type=float, default=153.0,
-                   help="GPU bf16 peak TFLOPS for MFU (RTX A4000=153, A100=312)")
+    p.add_argument("--tflops_peak", type=float, default=76.7,
+                   help="GPU peak TFLOPS for the ACCUMULATOR dtype actually used (bf16 autocast "
+                        "accumulates in fp32: RTX A4000=76.7, A100=156; fp16-acc figures are 2x higher)")
     return p.parse_args()
 
 
@@ -106,16 +107,16 @@ def main():
 
     train_data = np.memmap(os.path.join(args.data_dir, "train.bin"), dtype=np.uint16, mode="r")
     val_data = np.memmap(os.path.join(args.data_dir, "val.bin"), dtype=np.uint16, mode="r")
-    # unique tokens per optimizer step; with the per-rank sampler, ranks see distinct
-    # sequences, so a step covers world x unique token-instances.
-    unique_tokens_per_step = args.micro_batch * args.grad_accum * args.block_size
-    tokens_per_step = unique_tokens_per_step * world
+    # one optimizer step consumes world x micro_batch x grad_accum x block_size tokens;
+    # with the per-rank sampler those instances are (in expectation) all distinct, so this
+    # is also the UNIQUE token count per step.
+    tokens_per_step = args.micro_batch * args.grad_accum * world * args.block_size
     if args.steps <= 0:
-        # one TRUE epoch over the unique tokens of train.bin
-        args.steps = int(len(train_data)) // unique_tokens_per_step
+        # one TRUE epoch over train.bin
+        args.steps = int(len(train_data)) // tokens_per_step
         if rank == 0:
-            print(f"auto steps: {len(train_data):,} unique tokens // {unique_tokens_per_step} = {args.steps} "
-                  f"(true single pass; {tokens_per_step:,} token-instances/step across {world} rank(s))", flush=True)
+            print(f"auto steps: {len(train_data):,} tokens // {tokens_per_step:,} per step "
+                  f"({world} rank(s) x {args.micro_batch}x{args.grad_accum} micro) = {args.steps} (true single pass)", flush=True)
 
     start_step = 0
     best_val = float("inf")
@@ -282,8 +283,8 @@ def main():
                    "params_total": total, "params_nonemb": nonemb,
                    "qk_params": qk, "steps": args.steps,
                    "tokens_seen": args.steps * tokens_per_step,
-                   "unique_tokens": args.steps * unique_tokens_per_step,
-                   "epoch_fraction": round(args.steps * unique_tokens_per_step / max(1, int(len(train_data))), 4),
+                   "unique_tokens": args.steps * tokens_per_step,
+                   "epoch_fraction": round(args.steps * tokens_per_step / max(1, int(len(train_data))), 4),
                    "final_val_bpc": best_val, "train_minutes": round((time.time() - t0) / 60, 1)}
         with open(os.path.join(args.out_dir, "summary.json"), "w") as f:
             json.dump(summary, f, indent=2)
