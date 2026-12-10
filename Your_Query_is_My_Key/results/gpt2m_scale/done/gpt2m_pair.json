@@ -1,0 +1,11 @@
+{
+  "attn_type": "pair",
+  "n_head": 16,
+  "params_total": 354823168,
+  "params_nonemb": 353774592,
+  "qk_params": 50331648,
+  "steps": 25890,
+  "tokens_seen": 1696727040,
+  "final_val_bpc": 4.426038185431104,
+  "train_minutes": 73.0
+}

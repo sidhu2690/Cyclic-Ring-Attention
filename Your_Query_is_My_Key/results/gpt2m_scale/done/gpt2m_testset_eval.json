@@ -1,0 +1,19 @@
+{
+  "pair": {
+    "arm": "pair",
+    "test_bpc_per_token": 6.76483,
+    "test_ppl": 108.747,
+    "tokens_scored": 16537600,
+    "params_total": 354823168,
+    "ckpt_step": 25890
+  },
+  "cyclic": {
+    "arm": "cyclic",
+    "test_bpc_per_token": 6.66656,
+    "test_ppl": 101.586,
+    "tokens_scored": 16537600,
+    "params_total": 329632768,
+    "ckpt_step": 25890
+  },
+  "note": "deterministic full-pass eval, entire Minipile test split (16,537,600 tokens), GPT-2 Medium class"
+}

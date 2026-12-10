@@ -204,3 +204,21 @@ _Generated once by plots.py from results/*/done/*.json. Seeds {0,1,2}; mean ± s
 ![mqar_table/plots/mqar_table_bars.png](mqar_table/plots/mqar_table_bars.png)
 ![mqar_grokking/plots/grokking.png](mqar_grokking/plots/grokking.png)
 ![charlm/plots/charlm_curves.png](charlm/plots/charlm_curves.png)
+
+## Minipile scale ladder (GPT-2 Small class -> GPT-2 Medium class) -- deterministic full-test pass
+
+Identical recipe per rung: 1.7B-token Minipile (GPT-2 BPE, 1 epoch, 25,890 steps, 65,536 tok/step, cosine 6e-4 -> 6e-5, seed 1337), 90/15-min duty-cycled training on 2x A4000 16GB. Eval = deterministic full pass over the entire test split (16,537,600 tokens).
+
+| rung | arm | params | QK params | test bpc/token | test ppl |
+|------|-----|--------|-----------|----------------|----------|
+| 130M (L14 D768 H12 T1024) | pair | 138,615,552 | 16,515,072 | 4.26344 | 19.205 |
+| 130M | cyclic | 130,347,264 | 8,257,536 | 4.26793 | 19.265 |
+| 130M | fastcyclic | 130,347,264 | 8,257,536 | 4.30513 | 19.768 |
+| 355M (L24 D1024 H16 T1024) | pair | 354,823,168 | 50,331,648 | 6.76483 | 108.747 |
+| 355M | cyclic | 329,632,768 | 25,165,824 | 6.66656 | 101.586 |
+
+Delta (cyclic - pair): 130M +0.0045 bpc (statistical tie) with -8.3M params / -50% QK; 355M **-0.0983 bpc (cyclic wins, -1.5% bpc / -6.6% ppl)** with -25.2M params / -50% QK. Single seed per arm; the 355M gap is ~20x the 130M tie band and far beyond eval noise.
+
+![gpt2m_scale/plots/ladder_130m_355m.png](gpt2m_scale/plots/ladder_130m_355m.png)
+
+![gpt2m_scale/plots/gpt2m_val_curves.png](gpt2m_scale/plots/gpt2m_val_curves.png)
