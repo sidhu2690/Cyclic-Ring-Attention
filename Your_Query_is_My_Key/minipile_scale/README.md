@@ -4,6 +4,10 @@ First rung of the Minipile scale ladder (second rung = GPT-2 Medium class, see `
 Shape: L=14 D=768 H=12 T=1024, V=50257 (GPT-2 BPE). Attention-sublayer-only edits (the paper's
 wiring); everything else byte-identical across arms.
 
+## Requirements
+
+`pip install torch numpy tiktoken datasets` (the `datasets` package is only needed for `prepare_minipile.py`; everything else is stdlib + torch/numpy/tiktoken).
+
 ## Files
 
 | file | role |

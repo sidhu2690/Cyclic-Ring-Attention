@@ -3,6 +3,10 @@
 Second rung of the Minipile scale ladder (first rung = 130M class, see `../minipile_scale/`).
 Same attention-only edits as the paper; everything else byte-identical across arms.
 
+## Requirements
+
+`pip install torch numpy tiktoken datasets` (the `datasets` package is only needed for `prepare_minipile.py`; everything else is stdlib + torch/numpy/tiktoken).
+
 ## Files
 
 | file | role |
