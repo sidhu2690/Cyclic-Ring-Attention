@@ -90,56 +90,6 @@ For a model with $(H)$ attention heads and head dimension $(d_k)$:
 This gives a **50% reduction in Query-Key projection parameters**, without introducing additional projection parameters.
 
 
-## Known issues & honest caveats (post-review)
-
-An independent code review (Dec 2026) surfaced real defects. All code-level fixes are applied
-on main; **the committed result JSONs/logs are the ORIGINAL runs and are kept unchanged for
-provenance** until the corrected re-runs replace them. What this means per result:
-
-1. **Scale-ladder runs (130M/355M) saw far less than one epoch of unique tokens.** The trainer
-   seeded `torch.manual_seed` globally, so both DDP ranks drew identical batches AND the data
-   stream restarted at every duty-window boundary: each run saw roughly one window's worth of
-   unique data (~0.1-0.2B tokens) replayed across all windows (refinement due to the round-3
-   review). The pairing between arms was fair (all arms replayed identically), so the
-   *pair-vs-cyclic comparisons* stand; absolute "1 epoch / 1.7B tokens" statements were wrong.
-   Fixed trainer: train batches derive their RNG seed from (seed, rank, step, micro) -- a pure
-   function of the step index, so any resume continues the exact stream with no replay and no
-   RNG state to checkpoint -- plus true-epoch auto-steps; summaries report `tokens_seen` +
-   `epoch_fraction`.
-2. **FastCyclic's gate was not checkpoint-resilient.** `gamma_bar`/anchor lived outside the
-   state dict, so every duty-cycle resume silently reset the gate to plain cyclic (the 130M
-   fastcyclic run crossed 9 window boundaries). Fixed: persistent `w0` buffer + serialized
-   gate state in every checkpoint, restored on resume.
-3. **FastCyclic train/eval mismatch.** Training used `W_eff = W0 + gamma*(W-W0)` but the saved
-   raw weights were evaluated without it (final gamma_bar was 1.0453 -> ~+9% logit scale at
-   eval). Fixed: `w_eff` is applied in eval too, and the final checkpoint **folds** `W_eff`
-   into the raw weights, so the saved network IS the trained network.
-   -> The committed fastcyclic numbers (130M ladder, multitask, charLM) carry this confound.
-4. **`express_formal` (non-PV) cycle3 generator crashed** (`x[:, 2:] = x[:, :-3]` shape bug),
-   which is why `results/express_formal/done/` has no cycle3 rows. NOTE: the obvious one-liner
-   fix (`x[:, 3:] = x[:, :-3]`) is itself semantically wrong -- a single shifted copy produces
-   non-periodic sequences (verified: symbol agreement ~0.52 = chance). The shipped fix builds
-   true period-3 strings by tiling the first three symbols; both generators now verified to
-   emit fully period-3 positives. The PV variant scheduled by run_all.py was unaffected by the
-   crash but had its own task-definition fix (item 5).
-5. **PV `cycle3` was a different task than the paper's** (sum%3 membership). Re-aligned to the
-   paper definition (period-3 membership); PV `dyck2` negatives were uniform random strings
-   (trivially separable at 0.9+ accuracy after 20 steps -- verified). Negatives are now
-   shuffled valid words (same symbol multiset, broken nesting).
-   -> Table IV formal-battery numbers inherit these task definitions as originally run.
-6. **MQAR Table I honest regressions**: at D=256 (regimes C and L) and S10/D64/A, cyclic is
-   far below pair (e.g. 0.083 vs 0.972 at S8/D256/L). These are faithfully reported in
-   RESULTS.md; the wiring is not a universal free lunch at small width/undertrained budgets.
-7. **Reproducibility gaps closed**: `multitask_mqar/run.py` and `plots.py` were reconstructed
-   (marked with provenance headers; fresh runs are format-identical, not bit-identical);
-   `run_all.py` takes `--data_root/--text_path` and skips missing-data jobs loudly;
-   `shakespeare.txt` and the AG News/CIFAR-10 npy data remain un-shipped (external data).
-8. Minor hygiene: MFU now uses the actual GPU peak (RTX A4000 = 153 TFLOPS; old logs said
-   "mfu_a100" but the value was divided by 312), `--bias/--save_ckpt` are now real toggles,
-   `get_lr` boundary fixed, ListOps no longer truncates overlong expressions (regenerates),
-   meta.json can no longer contain nulls, RoPE cache rebuilds for long T, `__pycache__`
-   artifacts untracked, MIT LICENSE added (nanoGPT-derived files credit Karpathy's MIT code).
-
 ## Citation
 
 If you use this implementation or build upon the proposed method, please cite:
