@@ -11,6 +11,7 @@ Same attention-only edits as the paper; everything else byte-identical across ar
 | `train_3arm.py` | trainer (nanoGPT-derived, DDP, duty-window + full-state resume); the 2-arm run uses `--attn_type` + `--n_layer 24 --n_embd 1024 --n_head 16 --block_size 1024` |
 | `prepare_minipile.py` | builds `train.bin` / `val.bin` / `test.bin` (GPT-2 BPE, 1,696,757,928 train tokens) |
 | `duty_cycle_2arm.sh` | thermal duty-cycle runner (90 min ON / 15 min OFF, 78 degC gate), trains pair then cyclic sequentially |
+| `eval_when_done.sh` | ops helper: waits for training to finish, then auto-launches the two `eval_one.py` instances (one per GPU) |
 | `eval_one.py` | deterministic full-pass eval of one checkpoint over the ENTIRE test split (16,537,600 tokens); run one instance per GPU |
 
 ## Reproduce
