@@ -45,8 +45,11 @@ class SplitHalfRoPE(nn.Module):
         self._build_cache(max_seq_len)
 
     def _build_cache(self, n: int):
-        inv_freq = 1.0 / (self.theta ** (torch.arange(0, self.head_dim, 2).float() / self.head_dim))
-        t = torch.arange(n, dtype=torch.float32)
+        # audit M1: build on the cache's current device so a CUDA model that sees
+        # T beyond the prebuilt window does not get a CPU buffer (device mismatch)
+        dev = self.cos_cached.device if "cos_cached" in self._buffers else torch.device("cpu")
+        inv_freq = 1.0 / (self.theta ** (torch.arange(0, self.head_dim, 2, device=dev).float() / self.head_dim))
+        t = torch.arange(n, device=dev, dtype=torch.float32)
         freqs = torch.outer(t, inv_freq)
         emb = torch.cat((freqs, freqs), dim=-1)
         # register_buffer so .to(device)/.to(dtype) move them with the module
@@ -524,7 +527,9 @@ class FastCyclicAttention(nn.Module):
 
     @torch.no_grad()
     def _update_gate(self, n_q: torch.Tensor, n_k: torch.Tensor):
-        self.step_count += 1
+        # audit M3: count in OPTIMIZER steps, not micro-batches -- the trainer sets
+        # module.micro_per_step = grad_accum; EMA updates remain per micro-batch call.
+        self.step_count += 1.0 / float(getattr(self, "micro_per_step", 1.0))
         r = n_k / n_q
         delta = float(torch.sqrt(torch.mean(torch.log(r) ** 2)).item())
         self.delta_bar = delta if self.step_count == 1 else 0.8 * self.delta_bar + 0.2 * delta

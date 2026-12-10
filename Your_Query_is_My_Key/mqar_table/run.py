@@ -66,6 +66,7 @@ def main():
     tr = Trainer(model, lr=a.lr, device=device)
 
     loss_steps, loss_vals, acc_steps, acc_vals = [], [], [], []
+    acc_train_steps, acc_train_vals = [], []  # in-sample series (audit M4: separate from held-out)
     train_batches = 0
     t0 = time.time()
     for step in range(a.steps):
@@ -76,11 +77,14 @@ def main():
             loss_steps.append(step)
             loss_vals.append(float(loss))
         if (step + 1) % 250 == 0 or step == 0:
-            acc_steps.append(step + 1)
-            acc_vals.append(exact_acc(tr, [(x, y)]))
+            # in-sample accuracy on the CURRENT training batch (audit M4: previously
+            # overwritten every 1000 steps by held-out accuracy, mixing two semantics
+            # in one series)
+            acc_train_steps.append(step + 1)
+            acc_train_vals.append(exact_acc(tr, [(x, y)]))
         if (step + 1) % 1000 == 0:
-            acc_steps[-1] = step + 1
-            acc_vals[-1] = exact_acc(tr, task.eval_batches(1024, seed=90_000 + step))
+            acc_steps.append(step + 1)
+            acc_vals.append(exact_acc(tr, task.eval_batches(1024, seed=90_000 + step)))
 
     acc = exact_acc(tr, eval_final)
     secs = round(time.time() - t0, 1)
@@ -93,7 +97,8 @@ def main():
         json.dump(res, f, indent=1)
     save_curves(os.path.join(a.out_dir, "curves", tag + ".npz"),
                 loss_step=np.array(loss_steps), loss=np.array(loss_vals),
-                acc_step=np.array(acc_steps), acc=np.array(acc_vals))
+                acc_step=np.array(acc_steps), acc=np.array(acc_vals),
+                acc_train_step=np.array(acc_train_steps), acc_train=np.array(acc_train_vals))
     print("DONE", tag, "acc", round(acc, 4), f"{secs}s", flush=True)
 
 

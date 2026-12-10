@@ -114,6 +114,22 @@ def jobs():
                         f"express_lengthgen_pv/run.py --task {task} --train_L {train_L} --H {H} --seed {seed}",
                         GPU, est)
 
+    # ---- Table IV: formal battery, NON-PV generator (audit H5: was orphaned) --
+    # one (task, H, seed) -> all arms. cycle3 included: the generator now works and
+    # implements the paper's membership task (audit H1 fix).
+    for task in ("first", "parity", "cycle3", "dyck2"):
+        for H, est in ((4, 30), (8, 60), (16, 120), (32, 240)):
+            for seed in SEEDS:
+                add("express_formal", f"{task}_H{H}_seed{seed}.json",
+                    f"express_formal/run.py --task {task} --H {H} --seed {seed}", GPU, est)
+
+    # ---- Table IV: length generalisation, NON-PV generator (audit H5: orphaned) --
+    for task in ("first", "dyck2"):
+        for H, est in ((4, 150), (8, 220), (16, 400), (32, 800)):
+            for seed in SEEDS:
+                add("express_lengthgen", f"{task}_H{H}_seed{seed}.json",
+                    f"express_lengthgen/run.py --task {task} --H {H} --seed {seed}", GPU, est)
+
     # ---- Table V: multitask ------------------------------------------------
     for width in ("64/4", "128/8"):
         for seed in SEEDS:
@@ -190,6 +206,9 @@ def main():
                     help="dir with AG News/CIFAR-10 .npy files + manifest.json (not shipped)")
     ap.add_argument("--text_path", default="data/shakespeare.txt",
                     help="charLM real-corpus text file (not shipped)")
+    ap.add_argument("--include_scale", action="store_true",
+                    help="also schedule the duty-cycled scale-ladder runs (days-long, "
+                         "DDP 2-GPU; markers are the test-set eval JSONs)")
     args = ap.parse_args()
 
     global DATA_ROOT, TEXT_PATH
@@ -197,6 +216,15 @@ def main():
 
     J = jobs()
     # preflight: drop jobs whose external data is absent, loudly
+    if args.include_scale:
+        if os.path.exists(os.path.join(ROOT, "gpt2m_scale", "data_minipile", "train.bin")) or \
+           os.path.exists(os.path.join(ROOT, "minipile_scale", "data_minipile", "train.bin")):
+            add("gpt2m_scale", "gpt2m_testset_eval.json",
+                "bash gpt2m_scale/duty_cycle_2arm.sh", GPU, 3600 * 45)
+            add("minipile_scale", "minipile_testset_eval.json",
+                "bash minipile_scale/duty_cycle_3arm.sh", GPU, 3600 * 45)
+        else:
+            print("WARNING: --include_scale set but no data_minipile/train.bin found; scale runs skipped", flush=True)
     if not os.path.exists(TEXT_PATH):
         J, n0 = [j for j in J if not (j["exp"] == "charlm" and "--corpus real" in j["args"])], len(J)
         print(f"WARNING: {TEXT_PATH} not found -> skipping {n0 - len(J)} real-corpus charLM jobs", flush=True)

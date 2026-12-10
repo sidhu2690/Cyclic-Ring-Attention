@@ -21,27 +21,37 @@ from core import build_model
 
 
 def measure_peak(attention: str, device: str, reps: int = 3):
+    # FIX (audit H3): the CUDA-availability guard must run BEFORE .to(device)
+    # (a CPU-only host crashed here), and the peak counters must be pinned to the
+    # SAME device the model lives on -- they default to the CURRENT device, which
+    # read cuda:0 while the model sat on cuda:1 -> the committed peaks were all 0.0.
+    is_cuda = device.startswith("cuda") and torch.cuda.is_available()
+    if device.startswith("cuda") and not is_cuda:
+        device = "cpu"
+    out = {}
     model = build_model(vocab=256, attention=attention, d_model=512, n_heads=32,
                         head_dim=16, ff=1024, seq_len=256, n_layers=2).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)
-    out = {"param_mib": sum(p.numel() * p.element_size() for p in model.parameters()) / 2**20,
-           "qk_params": model.qk_parameters(),
-           "total_params": sum(p.numel() for p in model.parameters())}
-    if not torch.cuda.is_available():
+    out.update({"param_mib": sum(p.numel() * p.element_size() for p in model.parameters()) / 2**20,
+                "qk_params": model.qk_parameters(),
+                "total_params": sum(p.numel() for p in model.parameters())})
+    if not is_cuda:
         out.update({"adam_state_mib": None, "peaks": [], "reps": 0, "note": "no CUDA; peaks skipped"})
         return out
+    torch.cuda.set_device(device)          # make `device` the CURRENT device
+    dev = torch.device(device)
     peaks = []
     for _ in range(reps):
         torch.cuda.empty_cache()
-        torch.cuda.reset_peak_memory_stats()
+        torch.cuda.reset_peak_memory_stats(dev)
         x = torch.randint(0, 256, (16, 256), device=device)
         y = torch.randint(0, 256, (16, 256), device=device)
         _, loss = model(x, y)
         loss.backward()
         opt.step()
         opt.zero_grad(set_to_none=True)
-        peaks.append({"peak_allocated_mib": torch.cuda.max_memory_allocated() / 2**20,
-                      "peak_reserved_mib": torch.cuda.max_memory_reserved() / 2**20})
+        peaks.append({"peak_allocated_mib": torch.cuda.max_memory_allocated(dev) / 2**20,
+                      "peak_reserved_mib": torch.cuda.max_memory_reserved(dev) / 2**20})
     opt_state = sum(t.numel() * t.element_size() for st in opt.state.values() for t in st.values()
                     if isinstance(t, torch.Tensor)) / 2**20
     out.update({"adam_state_mib": opt_state, "peaks": peaks, "reps": reps})

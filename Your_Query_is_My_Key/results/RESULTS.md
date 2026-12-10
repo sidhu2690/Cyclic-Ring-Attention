@@ -228,3 +228,26 @@ Delta (cyclic - pair): 130M +0.0045 bpc (statistical tie) with -8.3M params / -5
 ![gpt2m_scale/plots/ladder_130m_355m.png](gpt2m_scale/plots/ladder_130m_355m.png)
 
 ![gpt2m_scale/plots/gpt2m_val_curves.png](gpt2m_scale/plots/gpt2m_val_curves.png)
+
+## Measurement notes (second audit)
+- **Table IV staleness (audit H1/H2):** all committed cycle3/dyck2 rows in BOTH
+the paper-verbatim and non-PV formal/lengthgen tables were produced by
+pre-fix generators (copyable cycle3 label; corruption/uniform dyck2 negatives;
+pre-rewrite PV cycle3 = sum%3). 72 rows moved to `done_stale_predyck2cycle3/`
+(see STALE_ROWS_NOTICE.md) and are re-scheduled. First-args-only rows are
+unaffected. Post-fix smoke @H4/2000: cycle3 ~1.0 (learnable), dyck2 ~0.40
+(hard shuffled-valid negatives -- the PV definition).
+
+
+1. **tokens_seen counts DRAWS, not distinct tokens (audit M2):** sampling is with replacement at every scale, so `tokens_seen` = `steps * tokens_per_step` overcounts truly distinct positions. The final checkpoint JSON now carries `unique_tokens` (exact union of drawn [start, start+block) windows merged over ALL ranks) and `coverage_fraction` = unique_tokens / train tokens. Report unique_tokens as the honest 'how much data did the model see' number.
+
+- **Scale-ladder RoPE caveat (audit T1):** the 130M/355M scale runs use nanoGPT's standard 1:1 wpe, NOT SplitHalfRoPE. The 130M tie is therefore a lower bound on cyclic's advantage at scale; the 355M cyclic win is equally conservative. A SplitHalfRoPE scale variant remains future work.
+
+- **fastcyclic at 130M is confounded (audit):** its measured gamma ran on an earlier build whose gate wiring differed; exclude it from ranking claims.
+
+- **Gate step-count units changed (audit M3 fix):** the gate's warmup ramp used to
+advance per micro-batch (with grad_accum=8 the gamma ramp closed by optimizer
+step ~2.5); it now advances in optimizer steps (ramp closes at step 20 by default).
+Committed fastcyclic gamma trajectories (first 1.0154 / max 1.2712 / final 1.0453)
+are therefore NOT the fixed schedule and will not be reproduced exactly by future
+runs; the fastcyclic arm is excluded from ranking claims either way.

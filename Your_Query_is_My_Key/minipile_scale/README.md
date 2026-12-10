@@ -34,6 +34,13 @@ The committed `curves/*.jsonl` files start with an `event: "start"` row per duty
 from the published trainer afterward (it belonged to a parameter-matching probe that was
 excluded from all published comparisons); the field in the headers is inert and retained only
 for provenance of those logs.
+## Documented deviations (second audit)
+
+1. **tokens_seen counts DRAWS, not distinct tokens (audit M2):** sampling is with replacement at every scale, so `tokens_seen` = `steps * tokens_per_step` overcounts truly distinct positions. The final checkpoint JSON now carries `unique_tokens` (exact union of drawn [start, start+block) windows merged over ALL ranks) and `coverage_fraction` = unique_tokens / train tokens. Report unique_tokens as the honest 'how much data did the model see' number.
+
+2. **GPU-to-GPU val_gen transfer (documented deviation, audit T2):** the val generator is seeded per (step, micro, rank) — the same seed stream that drives the train draws — so a resumed run reconstructs the identical val stream. Historically the generator was re-created per process, so val batches after a resume differ from an uninterrupted run's. This is BY DESIGN (documented): val loss stays comparable across arms, but is not bit-reproducible across resume boundaries.
+
+3. **RoPE positions are standard 1:1 wpe (documented deviation, audit T1):** unlike express_*, where every arm shares SplitHalfRoPE at the attention sublayer, the scale model keeps nanoGPT's learned wpe untouched. The three/four arms therefore share ALL positional machinery and differ ONLY in the attention sublayer — the cleanest possible ablation isolation (the express_* protocol pins everything except attention *too*). CAVEAT: paper authors stated cyclic attention benefits most when RoPE is split with the weights; these scale numbers may UNDERSTATE cyclic's advantage relative to a SplitHalfRoPE variant. model_cyclic.py's docstring admits this: 'Position handling untouched (wpe)'.
 
 ## Reproduce
 

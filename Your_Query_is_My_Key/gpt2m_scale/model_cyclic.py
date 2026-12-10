@@ -110,26 +110,40 @@ class _FastRoleSplit(torch.autograd.Function):
     @staticmethod
     def backward(ctx, gq, gk):
         attn = ctx.attn
+        dist_ok = dist.is_available() and dist.is_initialized() and dist.get_world_size() > 1
+        # -- [CYCLIC EDIT] audit M9: the all_reduce below is a COLLECTIVE -- every rank
+        #    must enter it the same number of times or NCCL hangs. The has-data flag is
+        #    all-reduced FIRST so all ranks take the identical branch; ranks without a
+        #    prior training-mode forward contribute zero norms (masked out of the mean).
+        has = torch.tensor([1.0 if attn._last_x is not None else 0.0],
+                           device=gq.device if torch.is_tensor(gq) else "cpu")
+        if dist_ok:
+            dist.all_reduce(has, op=dist.ReduceOp.SUM)
+        if has.item() == 0.0:
+            return gq + gk, None  # no rank measured anything (e.g. autograd.grad probes)
         with torch.no_grad():
-            if attn._last_x is None:
-                # backward without a prior training-mode forward (e.g. autograd.grad
-                # probes): nothing to measure -- pass the gradient through untouched
-                return gq + gk, None
             H, Dh = attn.n_head, attn.hs
-            x32 = attn._last_x.float()
-            GQ = gq.detach().float().reshape(-1, H * Dh).t() @ x32.reshape(-1, attn.n_embd)
-            GK = gk.detach().float().reshape(-1, H * Dh).t() @ x32.reshape(-1, attn.n_embd)
-            n_q = GQ.reshape(H, Dh, -1).flatten(1).norm(dim=1).clamp_min(1e-12)
-            n_k = GK.reshape(H, Dh, -1).flatten(1).norm(dim=1).clamp_min(1e-12)
-            # -- [CYCLIC EDIT] DDP: all-reduce gate norms so every rank computes
-            #    the identical gamma (without this, ranks diverge in W_eff).
-            if dist.is_available() and dist.is_initialized() and dist.get_world_size() > 1:
-                n_q = n_q.clone()
-                n_k = n_k.clone()
+            if attn._last_x is not None:
+                x32 = attn._last_x.float()
+                GQ = gq.detach().float().reshape(-1, H * Dh).t() @ x32.reshape(-1, attn.n_embd)
+                GK = gk.detach().float().reshape(-1, H * Dh).t() @ x32.reshape(-1, attn.n_embd)
+                n_q = GQ.reshape(H, Dh, -1).flatten(1).norm(dim=1).clamp_min(1e-12)
+                n_k = GK.reshape(H, Dh, -1).flatten(1).norm(dim=1).clamp_min(1e-12)
+            else:
+                n_q = torch.zeros(H, device=gq.device)
+                n_k = torch.zeros(H, device=gq.device)
+            if dist_ok:
+                # -- [CYCLIC EDIT] DDP: all-reduce gate norms so every rank computes
+                #    the identical gamma (without this, ranks diverge in W_eff).
+                mine = torch.tensor([1.0 if attn._last_x is not None else 0.0], device=gq.device)
+                n_q = n_q * mine
+                n_k = n_k * mine
                 dist.all_reduce(n_q, op=dist.ReduceOp.SUM)
                 dist.all_reduce(n_k, op=dist.ReduceOp.SUM)
-                n_q = n_q / dist.get_world_size()
-                n_k = n_k / dist.get_world_size()
+                cnt = torch.tensor([1.0 if attn._last_x is not None else 0.0], device=gq.device)
+                dist.all_reduce(cnt, op=dist.ReduceOp.SUM)
+                n_q = n_q / cnt.clamp_min(1.0)
+                n_k = n_k / cnt.clamp_min(1.0)
             attn._update_gate(n_q, n_k)
         return gq + gk, None
 
@@ -231,7 +245,8 @@ class FastCyclicSelfAttention(CyclicSelfAttention):
 
     @torch.no_grad()
     def _update_gate(self, n_q, n_k):
-        self.step_count += 1
+        # audit M3: optimizer-step units (see core.py note); trainer sets micro_per_step
+        self.step_count += 1.0 / float(getattr(self, "micro_per_step", 1.0))
         r = n_k / n_q
         delta = float(torch.sqrt(torch.mean(torch.log(r) ** 2)).item())
         self.delta_bar = delta if self.step_count == 1 else 0.8 * self.delta_bar + 0.2 * delta

@@ -68,6 +68,11 @@ def main():
         return
 
     arm, D, H, ff = ROWS[a.row]
+    if a.corpus == "real":
+        tp = (a.text_path or "").strip()
+        if not tp or not os.path.exists(tp):
+            raise SystemExit("--corpus real requires --text_path pointing to an existing "
+                             "text file (the repo does not ship the corpus; audit L6)")
     task = CharLMTask(text_path=a.text_path if a.corpus == "real" else "")
     device = torch.device(a.device)
     seed_everything(a.seed)

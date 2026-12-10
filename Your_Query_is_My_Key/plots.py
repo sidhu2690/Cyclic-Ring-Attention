@@ -61,10 +61,15 @@ def fig_grokking():
         j = json.load(open(f)); jmap[(j["arm"], j["seed"])] = j
     fig, ax = plt.subplots(figsize=(7.2, 4.2))
     for i, arm in enumerate(ARMS):
-        steps = sorted(j["crossing_step"] for (ar, s), j in jmap.items() if ar == arm)
-        accs = [jmap[(arm, s)]["final_acc"] for (ar, s) in sorted(jmap) if ar == arm]
-        ax.scatter([i] * len(steps), steps, color=COLORS[arm], s=42,
-                   label=f"{arm} (mean {int(st.mean(steps))})")
+        # audit M5: a fresh run may never cross 0.9 -> crossing_step is None
+        steps = sorted(j["crossing_step"] for (ar, s), j in jmap.items()
+                       if ar == arm and j["crossing_step"] is not None)
+        if steps:
+            ax.scatter([i] * len(steps), steps, color=COLORS[arm], s=42,
+                       label=f"{arm} (mean {int(st.mean(steps))}, n={len(steps)})")
+        else:
+            ax.scatter([i], [0], color=COLORS[arm], s=42, marker="x",
+                       label=f"{arm} (no crossing within run)")
     ax.set_xticks(range(3)); ax.set_xticklabels(ARMS)
     ax.set_ylabel("grokking crossing step (acc > 0.9)")
     ax.set_title("Fig 3 -- MQAR grokking-style transition (S4 V64 D64 H4)")
@@ -119,6 +124,12 @@ def fig_multitask(kind):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true",
+                    help="regenerate figures even if the committed PNG already exists "
+                         "(default: keep committed originals -- provenance)")
+    args = ap.parse_args()
     targets = [
         (fig_mqar_table, ["mqar_table", "plots", "mqar_table_bars.png"]),
         (fig_grokking, ["mqar_grokking", "plots", "grokking.png"]),
@@ -129,8 +140,8 @@ def main():
     for fn, rel in targets:
         path = os.path.join(RES, *rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        if os.path.exists(path):
-            print(f"[keep] {os.path.relpath(path, HERE)} already exists (original committed plot)")
+        if os.path.exists(path) and not args.force:
+            print(f"[keep] {os.path.relpath(path, HERE)} already exists (original committed plot; --force to regenerate)")
             continue
         fn().savefig(path, dpi=150)
         print(f"[new ] {os.path.relpath(path, HERE)}")

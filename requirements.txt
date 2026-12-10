@@ -1,0 +1,5 @@
+torch>=2.6,<3
+numpy>=1.26
+matplotlib>=3.8
+tiktoken>=0.7
+datasets>=2.19

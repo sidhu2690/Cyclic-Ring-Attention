@@ -1,3 +1,8 @@
+"""DEPRECATED / UNUSED (audit L3): no experiment in this repo imports this module.
+It implements a PCGrad-style gradient-surgery + activation-balancing VARIANT of
+cyclic attention that is NOT part of any published result. Kept only for
+historical reference -- do not use it to reproduce anything.
+"""
 """Computational transcription of user's fused6. Statistics logging retained."""
 import torch
 import torch.nn as nn

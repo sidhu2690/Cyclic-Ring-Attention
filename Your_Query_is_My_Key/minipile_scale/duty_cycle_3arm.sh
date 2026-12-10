@@ -1,4 +1,11 @@
 #!/bin/bash
+# audit T2 (documented deviation): val_gen is process-local BY DESIGN --
+# after a resume the val stream differs from an uninterrupted run's. Loss
+# comparability across arms is unaffected (identical protocol per arm).
+# audit T1 (documented deviation): RoPE is nanoGPT's standard 1:1 wpe --
+# SplitHalfRoPE was NOT added to the scale model; arms share positional
+# machinery and differ only in the attention sublayer. May understate cyclic.
+
 # Duty-cycled 3-arm Minipile training for a thermally-constrained box (poor airflow).
 # Arms: pair -> cyclic -> fastcyclic (the comparable trio).
 # Cadence: ON_MIN minutes training -> OFF_MIN minutes cooldown, plus a hard
@@ -24,7 +31,7 @@ TEMP_RESUME=${TEMP_RESUME:-78}   # C: hottest-GPU threshold to (re)start a windo
 gpu_temp() { nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits | sort -n | tail -1; }
 log() { echo "[duty $(date '+%d %H:%M:%S')] $*" | tee -a logs_mp/duty.log; }
 
-COMMON="--data_dir=data_minipile --micro_batch=4 --grad_accum=8 --steps=0 --warmup_iters=300 --ckpt_every=2000 --val_every=500 --window_minutes=$ON_MIN --resume"
+COMMON="--data_dir=data_minipile --n_layer=14 --n_embd=768 --n_head=12 --block_size=1024 --micro_batch=4 --grad_accum=8 --steps=0 --warmup_iters=300 --ckpt_every=2000 --val_every=500 --window_minutes=$ON_MIN --resume"  # shape PINNED (audit M7: defaults must not silently change this rung)
 
 run_arm () {
   local name=$1; shift

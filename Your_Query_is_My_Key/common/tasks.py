@@ -111,27 +111,49 @@ class FormalTaskGenerator:
             x[:, 0] = torch.randint(0, 2, (batch_size,), generator=g)
             y = x[:, 0].clone()
         elif self.task_name == "cycle3":
-            # x_t = x_{t-3} for all t >= 3, i.e. period-3 strings: tile the first three
-            # symbols. NOTE: a single shifted copy (x[:, 3:] = x[:, :-3]) is NOT periodic
-            # -- it repeats the first block once and then chunk-shifts (verified
-            # empirically), so the obvious one-liner is wrong twice over: it crashed on
-            # shapes AND would have produced non-periodic sequences.
-            o = torch.randint(0, 2, (batch_size, 3), generator=g)
-            x = o[:, torch.arange(T) % 3]
-            y = x[:, -1].clone()
-        elif self.task_name == "dyck2":
-            x = torch.zeros(batch_size, T, dtype=torch.long)
-            y = torch.zeros(batch_size, dtype=torch.long)
+            # Binary membership in {w : w_t == w_{t-3} for all t >= 3} (period-3 strings
+            # over {0,1}), positives tiled from a random 3-symbol head, negatives random
+            # and resampled while accidentally periodic. FIX (audit H1): the label used
+            # to be x[:, -1] -- trivially copyable by a causal classifier (1.000 acc at
+            # 120 steps). This mirrors FormalTaskGeneratorPV.cycle3 exactly.
+            xs, ys = [], []
             for i in range(batch_size):
-                seq = self._dyck2_seq(T, g)                     # constructive: exactly balanced
-                ok = True
-                if torch.rand((), generator=g).item() < 0.5:    # half the stream is corrupted
-                    for _ in range(int(torch.randint(1, 3, (1,), generator=g))):
-                        seq[int(torch.randint(0, T, (1,), generator=g))] = \
-                            int(torch.randint(0, 5, (1,), generator=g))
-                    ok = self._dyck_ok(seq)
-                x[i] = torch.tensor(seq)
-                y[i] = int(ok)
+                target_cls = i % 2
+                while True:
+                    if target_cls == 1:
+                        head = [int(torch.randint(0, 2, (1,), generator=g)) for _ in range(3)]
+                        row = [head[t % 3] for t in range(T)]
+                    else:
+                        row = [int(torch.randint(0, 2, (1,), generator=g)) for _ in range(T)]
+                        head = row[:3]
+                        if all(row[t] == head[t % 3] for t in range(3, T)):
+                            continue  # accidentally periodic -> resample
+                    break
+                xs.append(row)
+                ys.append(target_cls)
+            order = torch.randperm(batch_size, generator=g)
+            x = torch.tensor([xs[p] for p in order], dtype=torch.long)
+            y = torch.tensor([ys[p] for p in order], dtype=torch.long)
+        elif self.task_name == "dyck2":
+            # UNIFIED with FormalTaskGeneratorPV (audit H2): same alphabet
+            # {0:'(',1:')',2:'[',3:']'}, same constructive positives, and the same
+            # negative rule -- SHUFFLED VALID words (identical symbol multiset, broken
+            # nesting), not corruption/uniform-random (trivially separable).
+            import random as _random
+            xs, ys = [], []
+            for i in range(batch_size):
+                target_cls = i % 2
+                neg_rng = _random.Random(g.initial_seed() + 1_000_003 + i)
+                word = generate_valid_dyck2_word(T, neg_rng)
+                if target_cls == 0:
+                    neg_rng.shuffle(word)
+                    while is_valid_dyck2(word):
+                        neg_rng.shuffle(word)
+                xs.append(word)
+                ys.append(target_cls)
+            perm = torch.randperm(batch_size, generator=g)
+            x = torch.tensor([xs[p] for p in perm.tolist()], dtype=torch.long)
+            y = torch.tensor([ys[p] for p in perm.tolist()], dtype=torch.long)
         else:
             raise ValueError(self.task_name)
         return x, y
@@ -299,8 +321,9 @@ class CharLMTask:
 
 # ------------------------------------------- paper-verbatim formal generators
 # VERBATIM port of the paper's exp4_expressiveness.py helpers + generator
-# (alphabet {0:'(',1:')',2:'[',3:']'}; positives constructive; negatives uniform
-# random rejected while valid; classes balanced by i%2 then shuffled).
+# (alphabet {0:'(',1:')',2:'[',3:']'}; positives constructive; dyck2 negatives are
+# SHUFFLED VALID words (H2), cycle3 negatives resampled while accidentally periodic;
+# classes balanced by i%2 then shuffled).
 def is_valid_dyck2(tokens) -> bool:
     stack = []
     for tok in tokens:
@@ -337,7 +360,9 @@ class FormalTaskGeneratorPV:
     """VERBATIM port of the paper's exp4 FormalTaskGenerator (first/parity/cycle3/
     dyck2). cycle3: binary membership in {w : w_t == w_{t-3} for all t >= 3}
     (period-3 strings over {0,1}), balanced 50/50 -- aligned with FormalTaskGenerator.
-    dyck2: constructive balanced strings vs uniform random rejected-while-valid."""
+    dyck2: constructive balanced strings vs SHUFFLED VALID negatives (same symbol
+    multiset, broken nesting -- audit H2; the pre-rewrite uniform-random negatives
+    were trivially separable, so all committed dyck2 rows predate this)."""
 
     def __init__(self, task: str, seq_len: int = 64, vocab: int = 16):
         self.task = task

@@ -70,11 +70,19 @@ def main():
     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
     world = int(os.environ.get("WORLD_SIZE", "1"))
 
-    torch.cuda.set_device(local_rank)
-    device = torch.device(f"cuda:{local_rank}")
+    # audit M8: CUDA-optional -- CPU hosts (auditors, smoke tests) can run with gloo
+    use_cuda = torch.cuda.is_available()
+    if use_cuda:
+        torch.cuda.set_device(local_rank)
+        device = torch.device(f"cuda:{local_rank}")
+    else:
+        device = torch.device("cpu")
     ddp = world > 1
     if ddp:
-        torch.distributed.init_process_group(backend="nccl", world_size=world, rank=rank)
+        torch.distributed.init_process_group(backend="nccl" if use_cuda else "gloo",
+                                             world_size=world, rank=rank)
+    # one reusable autocast context: enabled only on CUDA (audit M8); bf16 on GPU
+    amp_ctx = torch.autocast("cuda", dtype=torch.bfloat16, enabled=use_cuda)
 
     if rank == 0:
         os.makedirs(args.out_dir, exist_ok=True)
@@ -111,7 +119,13 @@ def main():
         print(f"[{args.attn_type}] params: total={total:,} non-emb={nonemb:,} | QK={qk:,} | "
               f"T={args.block_size} L={args.n_layer} D={args.n_embd} H={args.n_head} V={meta['vocab_size']}", flush=True)
 
-    optimizer = raw_model.configure_optimizers(args.weight_decay, args.lr, (args.beta1, args.beta2), "cuda")
+    optimizer = raw_model.configure_optimizers(args.weight_decay, args.lr, (args.beta1, args.beta2),
+                                               "cuda" if use_cuda else "cpu")
+    # audit M3: gate counters run in OPTIMIZER steps, not micro-batches
+    for m in raw_model.modules():
+        if hasattr(m, "gamma_bar"):
+            m.micro_per_step = max(1, args.grad_accum)
+
 
     train_data = np.memmap(os.path.join(args.data_dir, "train.bin"), dtype=np.uint16, mode="r")
     val_data = np.memmap(os.path.join(args.data_dir, "val.bin"), dtype=np.uint16, mode="r")
@@ -146,6 +160,8 @@ def main():
             print(f"resumed ckpt_latest.pt @ step {ck['step']} -> continuing from {start_step}"
                   + (f" (restored gate on {len(gate_sd)} modules)" if gate_sd else ""), flush=True)
 
+    seen_starts = []  # audit M2: per-rank train-window starts for TRUE coverage accounting
+
     def get_batch(split, step=None, micro=None):
         data = train_data if split == "train" else val_data
         B = args.micro_batch
@@ -156,9 +172,14 @@ def main():
         else:
             gen = val_gen
         ix = torch.randint(len(data) - args.block_size, (B,), generator=gen)
+        if split == "train":
+            seen_starts.append(ix.to(torch.int64).numpy())
         x = torch.stack([torch.from_numpy(data[i:i + args.block_size].astype(np.int64)) for i in ix])
         y = torch.stack([torch.from_numpy(data[i + 1:i + 1 + args.block_size].astype(np.int64)) for i in ix])
-        x, y = x.pin_memory().to(device, non_blocking=True), y.pin_memory().to(device, non_blocking=True)
+        if use_cuda:
+            x, y = x.pin_memory().to(device, non_blocking=True), y.pin_memory().to(device, non_blocking=True)
+        else:
+            x, y = x.to(device), y.to(device)
         return x, y
 
     @torch.no_grad()
@@ -167,7 +188,7 @@ def main():
         losses = []
         for _ in range(args.val_batches):
             x, y = get_batch("val")
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with amp_ctx:
                 _, loss = model(x, y)
             losses.append(loss.item())
         model.train()
@@ -200,6 +221,7 @@ def main():
         for g in optimizer.param_groups:
             g["lr"] = lr
 
+        micro_losses = []  # audit M10: log the MEAN micro loss, not the last one
         for micro in range(args.grad_accum):
             is_last = micro == args.grad_accum - 1
             sync_ctx = model.no_sync() if (ddp and not is_last) else torch.enable_grad()
@@ -208,6 +230,7 @@ def main():
                 with torch.autocast("cuda", dtype=torch.bfloat16):
                     _, loss = model(x, y)
                 loss = loss / args.grad_accum
+                micro_losses.append(loss.item() * args.grad_accum)
                 loss.backward()
 
         grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
@@ -220,8 +243,9 @@ def main():
             tps = tokens_per_step * steps_in_window / max(wdt, 1e-9)
             mfu = raw_model.estimate_mfu(args.micro_batch * args.grad_accum * world, wdt / max(steps_in_window, 1),
                                          peak_tflops=args.tflops_peak)
-            rec = {"step": step, "train_loss": round(loss.item() * args.grad_accum, 4),
-                   "bpc_train": round(loss.item() * args.grad_accum / math.log(2), 4),
+            step_loss = sum(micro_losses) / max(1, len(micro_losses))
+            rec = {"step": step, "train_loss": round(step_loss, 4),
+                   "bpc_train": round(step_loss / math.log(2), 4),
                    "lr": lr, "grad_norm": round(float(grad_norm), 4),
                    "tok_per_sec": round(tps), "mfu": round(mfu, 4)}
             if args.attn_type == "fastcyclic":
@@ -282,7 +306,38 @@ def main():
                 print(f"[{args.attn_type}] step {step:5d} VAL | loss {vl:.4f} | bpc {bpc:.4f} | best {best_val:.4f}", flush=True)
 
     # final checkpoint (rank 0) -- only when training actually reached the end
+    # audit M2: TRUE unique-token coverage. Saves this rank's window starts (merging
+    # any prior segment's file on resume -- duty-cycled runs restart many times and
+    # each segment must contribute), waits on the barrier, then rank0 merges ALL
+    # ranks' intervals [s, s+block) into the union.
+    if args.save_ckpt and seen_starts:
+        starts = np.concatenate(seen_starts)
+        spath = os.path.join(args.out_dir, f"starts_rank{rank}.npy")
+        if args.resume and os.path.exists(spath):
+            starts = np.concatenate([np.load(spath), starts])
+        np.save(spath, starts)
+        del seen_starts
+    if ddp:
+        torch.distributed.barrier()
     if rank == 0 and args.save_ckpt and step == args.steps - 1:
+        merged_total = 0
+        try:
+            parts = [np.load(os.path.join(args.out_dir, f"starts_rank{r}.npy"))
+                     for r in range(world) if os.path.exists(os.path.join(args.out_dir, f"starts_rank{r}.npy"))]
+            if parts:
+                order = np.sort(np.concatenate(parts)).tolist()
+                cur = -1
+                BLK = args.block_size
+                for s0 in order:
+                    e0 = s0 + BLK
+                    if s0 > cur:
+                        merged_total += BLK
+                        cur = e0
+                    elif e0 > cur:
+                        merged_total += e0 - cur
+                        cur = e0
+        except Exception as ex:
+            print(f"[warn] coverage accounting failed: {ex}", flush=True)
         # fold the trained fastcyclic function into the raw weights: W <- W0 + g*(W-W0),
         # gamma resets to 1, so the saved checkpoint evaluates EXACTLY the trained net
         folded = [n for n, m in raw_model.named_modules() if hasattr(m, "fold_weights") and m.fold_weights()]
@@ -297,6 +352,12 @@ def main():
                    "qk_params": qk, "steps": args.steps,
                    "tokens_seen": args.steps * tokens_per_step,
                    "epoch_fraction": round(args.steps * tokens_per_step / max(1, int(len(train_data))), 4),
+                   # audit M2: TRUE distinct token coverage (union of drawn windows over
+                   # all ranks). tokens_seen counts DRAWS (sampling with replacement);
+                   # unique_tokens <= tokens_seen always, and is the honest "how much
+                   # data did this run actually see" number.
+                   "unique_tokens": merged_total,
+                   "coverage_fraction": round(merged_total / max(1, int(len(train_data))), 4),
                    "final_val_bpc": best_val, "train_minutes": round((time.time() - t0) / 60, 1)}
         with open(os.path.join(args.out_dir, "summary.json"), "w") as f:
             json.dump(summary, f, indent=2)

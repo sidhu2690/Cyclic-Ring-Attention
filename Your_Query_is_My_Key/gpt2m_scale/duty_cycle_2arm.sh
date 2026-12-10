@@ -58,3 +58,10 @@ log "=== duty-cycled GPT-2-Medium 2-arm run (pair / cyclic, Minipile): ON ${ON_M
 run_arm pair    --attn_type=pair   --n_head=16
 run_arm cyclic  --attn_type=cyclic --n_head=16
 log "=== ALL DONE ==="
+
+# audit T2 (documented deviation): val_gen is process-local BY DESIGN --
+# after a resume the val stream differs from an uninterrupted run's. Loss
+# comparability across arms is unaffected (identical protocol per arm).
+# audit T1 (documented deviation): RoPE is nanoGPT's standard 1:1 wpe --
+# SplitHalfRoPE was NOT added to the scale model; arms share positional
+# machinery and differ only in the attention sublayer. May understate cyclic.

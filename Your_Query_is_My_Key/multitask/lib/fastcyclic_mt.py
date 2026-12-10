@@ -117,7 +117,8 @@ class FastCyclicSelfAttentionMT(nn.Module):
 
     @torch.no_grad()
     def _update_gate(self, n_q, n_k):
-        self.step_count += 1
+        # audit M3: optimizer-step units; trainer sets module.micro_per_step = grad_accum
+        self.step_count += 1.0 / float(getattr(self, "micro_per_step", 1.0))
         r = n_k / n_q
         delta = float(torch.sqrt(torch.mean(torch.log(r) ** 2)).item())
         self.delta_bar = delta if self.step_count == 1 else 0.8 * self.delta_bar + 0.2 * delta

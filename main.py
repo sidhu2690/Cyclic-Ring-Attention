@@ -200,6 +200,8 @@ class _FastRoleSplit(torch.autograd.Function):
     @staticmethod
     def backward(ctx, gq: torch.Tensor, gk: torch.Tensor):
         attn = ctx.attn
+        if attn._last_x is None:
+            return gq + gk, None  # no training-mode forward happened (audit: guard)
         with torch.no_grad():
             H, Dh = attn.H, attn.dh
             if attn.sensor_space == "weight":
@@ -255,7 +257,9 @@ class FastCyclicAttention(nn.Module):
         self.wv = nn.Linear(d_model, n_heads * head_dim, bias=False)
         self.wo = nn.Linear(n_heads * head_dim, d_model, bias=False)
         self.rope = SplitHalfRoPE(head_dim, max_seq_len=max(seq_len, 2048), theta=rope_theta)
-        self.register_buffer("w0", torch.empty_like(self.w_qk.weight), persistent=False)
+        # persistent: the anchor must survive save/load (audit H4: main.py was the
+        # last file still shipping the pre-fix gate; now synced with common/core.py)
+        self.register_buffer("w0", torch.empty_like(self.w_qk.weight), persistent=True)
         self.reset_gate()
 
     def reset_gate(self) -> None:
@@ -265,6 +269,32 @@ class FastCyclicAttention(nn.Module):
         self.delta_env = 0.0
         self.step_count = 0
         self._last_x = None
+
+    def gate_state(self):
+        """Serialisable mutable gate state (audit H4: checkpoint-safety parity)."""
+        return {"gamma_bar": self.gamma_bar, "delta_bar": self.delta_bar,
+                "delta_env": self.delta_env, "step_count": self.step_count,
+                "w0_synced": self._w0_synced, "w0": self.w0.detach().clone()}
+
+    def load_gate_state(self, st):
+        self.gamma_bar = float(st["gamma_bar"])
+        self.delta_bar = float(st["delta_bar"])
+        self.delta_env = float(st["delta_env"])
+        self.step_count = int(st["step_count"])
+        self._w0_synced = bool(st["w0_synced"])
+        with torch.no_grad():
+            self.w0.copy_(st["w0"].to(self.w0.device))
+
+    @torch.no_grad()
+    def fold_weights(self):
+        """W <- W0 + gamma*(W - W0): the saved net IS the trained net."""
+        if not self._w0_synced or abs(self.gamma_bar - 1.0) <= 1e-6:
+            return False
+        g = float(self.gamma_bar)
+        self.w_qk.weight.copy_(self.w0 + g * (self.w_qk.weight - self.w0))
+        self.gamma_bar = 1.0
+        self._w0_synced = False
+        return True
 
     def qk_parameters(self) -> int:
         return self.w_qk.weight.numel()
@@ -299,7 +329,8 @@ class FastCyclicAttention(nn.Module):
                 self.w0.copy_(self.w_qk.weight.detach())
                 self._w0_synced = True
 
-        if self.training and abs(self.gamma_bar - 1.0) > 1e-6:
+        # train AND eval must compute the same function (audit H4): w_eff in both modes
+        if abs(self.gamma_bar - 1.0) > 1e-6:
             w_eff = _AnchorExtrapolate.apply(self.w_qk.weight, self.w0, self.gamma_bar)
         else:
             w_eff = self.w_qk.weight
