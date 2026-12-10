@@ -37,7 +37,7 @@ class SplitHalfRoPE(nn.Module):
 
 
 class PairAttention(nn.Module):
-  #Standard multi head attention, independent Q and K (2*D^2 QK params.)
+  #standard multi head attention, independent Q and K (2*D**2 QK params)
 
   kind = "pair"
 
@@ -66,7 +66,7 @@ class PairAttention(nn.Module):
 
 
 class CyclicAttention(nn.Module):
-  """One shared QK projection instead of two -> 1*D^2 QK params (-50%)"""
+  #one shared QK projection instead of two --> 1*D**2 QK params (-50%)
 
   kind = "cyclic"
 
