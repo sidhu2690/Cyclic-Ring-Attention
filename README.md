@@ -109,8 +109,7 @@ If you use this implementation or build upon the proposed method, please cite:
 
 ## Replication of the Section VII Experiments
 
-The folder [`Your_Query_is_My_Key/`](Your_Query_is_My_Key/) contains the code and committed per-run results for every experiment in the paper
-(see [Known issues & honest caveats](#known-issues--honest-caveats-post-review) below before citing specific numbers):
+The folder [`Your_Query_is_My_Key/`](Your_Query_is_My_Key/) contains the code and committed per-run results for every experiment in the paper:
 
 - MQAR grid
 - Grokking figure
