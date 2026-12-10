@@ -441,8 +441,10 @@ class GPT(nn.Module):
         return optimizer
 
     def estimate_mfu(self, fwdbwd_per_iter, dt, peak_tflops=76.7):
-        """ estimate model flops utilization (MFU) in units of the GPU's bf16 peak
-        FLOPS (peak_tflops: RTX A4000 = 153, A100 = 312) """
+        """ estimate model flops utilization (MFU) in units of the GPU's peak FLOPS for
+        the accumulator dtype actually used: bf16 autocast accumulates in fp32
+        (RTX A4000 = 76.7, A100 = 156 TFLOPS; the fp16-accumulate figures, 153/312,
+        are 2x higher and NOT what these runs achieve) """
         # first estimate the number of flops we do per iteration.
         # see PaLM paper Appendix B as ref: https://arxiv.org/abs/2204.02311
         N = self.get_num_params()

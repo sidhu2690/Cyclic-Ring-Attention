@@ -84,8 +84,16 @@ def main():
     # generator created ONCE and offset by rank, so ranks draw DIFFERENT batches and
     # DDP averages gradients over world x micro_batch distinct sequences per micro-step.
     torch.manual_seed(args.seed)
-    samp_gen = torch.Generator().manual_seed(args.seed * 1000 + rank)  # per-rank train stream
-    val_gen = torch.Generator().manual_seed(args.seed * 7919)          # identical val on all ranks
+    # val: re-seeded per process ON PURPOSE -- evaluation is a fixed function of the RNG
+    # seed, so val windows are identical across ranks AND across duty-cycle restarts
+    # (comparable val estimates between windows).
+    val_gen = torch.Generator().manual_seed(args.seed * 7919)
+    # train: NO long-lived generator. Each (step, micro) draw derives its seed from
+    # (seed, rank, step, micro), so the stream is a pure function of the step index:
+    # resuming at step s -- in ANY window -- continues the exact stream, with no replay
+    # after duty-cycle restarts (round-3 R1) and no RNG state to checkpoint.
+    def train_seed(step, micro):
+        return args.seed * 1_000_003 + rank * 10_000_019 + (step * args.grad_accum + micro) * 7919
     meta = json.load(open(os.path.join(args.data_dir, "meta.json")))
     cfg = GPTConfig(block_size=args.block_size, vocab_size=meta["vocab_size"],
                     n_layer=args.n_layer, n_head=args.n_head, n_embd=args.n_embd,
@@ -138,10 +146,15 @@ def main():
             print(f"resumed ckpt_latest.pt @ step {ck['step']} -> continuing from {start_step}"
                   + (f" (restored gate on {len(gate_sd)} modules)" if gate_sd else ""), flush=True)
 
-    def get_batch(split):
+    def get_batch(split, step=None, micro=None):
         data = train_data if split == "train" else val_data
         B = args.micro_batch
-        gen = samp_gen if split == "train" else val_gen
+        if split == "train":
+            # seed derived from (seed, rank, step, micro): pure function of the step
+            # index -> resume in any window continues the stream exactly (no replay)
+            gen = torch.Generator().manual_seed(train_seed(step, micro))
+        else:
+            gen = val_gen
         ix = torch.randint(len(data) - args.block_size, (B,), generator=gen)
         x = torch.stack([torch.from_numpy(data[i:i + args.block_size].astype(np.int64)) for i in ix])
         y = torch.stack([torch.from_numpy(data[i + 1:i + 1 + args.block_size].astype(np.int64)) for i in ix])
@@ -191,7 +204,7 @@ def main():
             is_last = micro == args.grad_accum - 1
             sync_ctx = model.no_sync() if (ddp and not is_last) else torch.enable_grad()
             with sync_ctx:
-                x, y = get_batch("train")
+                x, y = get_batch("train", step, micro)
                 with torch.autocast("cuda", dtype=torch.bfloat16):
                     _, loss = model(x, y)
                 loss = loss / args.grad_accum
@@ -283,7 +296,6 @@ def main():
                    "params_total": total, "params_nonemb": nonemb,
                    "qk_params": qk, "steps": args.steps,
                    "tokens_seen": args.steps * tokens_per_step,
-                   "unique_tokens": args.steps * tokens_per_step,
                    "epoch_fraction": round(args.steps * tokens_per_step / max(1, int(len(train_data))), 4),
                    "final_val_bpc": best_val, "train_minutes": round((time.time() - t0) / 60, 1)}
         with open(os.path.join(args.out_dir, "summary.json"), "w") as f:

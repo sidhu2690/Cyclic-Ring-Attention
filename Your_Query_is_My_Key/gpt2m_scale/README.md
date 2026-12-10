@@ -20,11 +20,12 @@ Same attention-only edits as the paper; everything else byte-identical across ar
 
 ## Data-semantics note (post-review, IMPORTANT)
 
-The committed scale runs were produced by a trainer whose DDP ranks drew **identical** batches,
-so each run saw ~0.5 epoch of *unique* tokens (848M), while `tokens_seen` counted 1.7B
-token-instances. Arm-vs-arm comparisons remain valid (all arms were affected identically).
-The trainer on main is fixed (per-rank sampler, true-epoch auto-steps, `unique_tokens` +
-`epoch_fraction` in summaries) -- re-runs with it are genuine single passes.
+The committed scale runs were produced by a trainer whose DDP ranks drew **identical** batches
+and whose data stream restarted at every duty-window boundary, so each run saw roughly one
+window's worth (~0.1-0.2B) of *unique* tokens replayed across windows -- far from the claimed
+1.7B-token epoch. Arm-vs-arm comparisons remain valid (all arms replayed identically).
+The trainer on main is fixed (step-derived per-rank batch seeds -- resume- and replay-proof,
+true-epoch auto-steps, `epoch_fraction` in summaries) -- re-runs with it are genuine single passes.
 
 ## Curve-header note
 

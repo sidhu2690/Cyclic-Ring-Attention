@@ -96,13 +96,16 @@ An independent code review (Dec 2026) surfaced real defects. All code-level fixe
 on main; **the committed result JSONs/logs are the ORIGINAL runs and are kept unchanged for
 provenance** until the corrected re-runs replace them. What this means per result:
 
-1. **Scale-ladder runs (130M/355M) saw ~0.5 epoch of unique tokens, not 1.** The trainer seeded
-   `torch.manual_seed` globally, so both DDP ranks drew identical batches (verified by
-   reproduction: both ranks drew byte-identical windows). The pairing between arms was fair
-   (both arms affected identically), so the *pair-vs-cyclic comparisons* stand; the absolute
-   "1 epoch / 1.7B tokens" statements in the two READMEs/RESULTS.md were wrong by 2x.
-   Fixed trainer: per-rank generator created once (`seed*1000+rank`), true-epoch auto-steps,
-   and summaries now report `unique_tokens` + `epoch_fraction` alongside `tokens_seen`.
+1. **Scale-ladder runs (130M/355M) saw far less than one epoch of unique tokens.** The trainer
+   seeded `torch.manual_seed` globally, so both DDP ranks drew identical batches AND the data
+   stream restarted at every duty-window boundary: each run saw roughly one window's worth of
+   unique data (~0.1-0.2B tokens) replayed across all windows (refinement due to the round-3
+   review). The pairing between arms was fair (all arms replayed identically), so the
+   *pair-vs-cyclic comparisons* stand; absolute "1 epoch / 1.7B tokens" statements were wrong.
+   Fixed trainer: train batches derive their RNG seed from (seed, rank, step, micro) -- a pure
+   function of the step index, so any resume continues the exact stream with no replay and no
+   RNG state to checkpoint -- plus true-epoch auto-steps; summaries report `tokens_seen` +
+   `epoch_fraction`.
 2. **FastCyclic's gate was not checkpoint-resilient.** `gamma_bar`/anchor lived outside the
    state dict, so every duty-cycle resume silently reset the gate to plain cyclic (the 130M
    fastcyclic run crossed 9 window boundaries). Fixed: persistent `w0` buffer + serialized
