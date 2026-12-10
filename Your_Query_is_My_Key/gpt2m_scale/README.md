@@ -18,6 +18,22 @@ Same attention-only edits as the paper; everything else byte-identical across ar
 | `eval_when_done.sh` | ops helper: waits for training to finish, then auto-launches the two `eval_one.py` instances (one per GPU) |
 | `eval_one.py` | deterministic full-pass eval of one checkpoint over the ENTIRE test split (16,537,600 tokens); run one instance per GPU |
 
+## Data-semantics note (post-review, IMPORTANT)
+
+The committed scale runs were produced by a trainer whose DDP ranks drew **identical** batches,
+so each run saw ~0.5 epoch of *unique* tokens (848M), while `tokens_seen` counted 1.7B
+token-instances. Arm-vs-arm comparisons remain valid (all arms were affected identically).
+The trainer on main is fixed (per-rank sampler, true-epoch auto-steps, `unique_tokens` +
+`epoch_fraction` in summaries) -- re-runs with it are genuine single passes.
+
+## Curve-header note
+
+The committed `curves/*.jsonl` files start with an `event: "start"` row per duty-window whose
+`args` include a legacy `ff_dim` field (0/None = stock 4*n_embd MLP). That option was stripped
+from the published trainer afterward (it belonged to a parameter-matching probe that was
+excluded from all published comparisons); the field in the headers is inert and retained only
+for provenance of those logs.
+
 ## Reproduce
 
 ```bash

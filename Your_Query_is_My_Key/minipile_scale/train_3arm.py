@@ -34,7 +34,7 @@ def parse_args():
     p.add_argument("--beta2", type=float, default=0.95)
     p.add_argument("--grad_clip", type=float, default=1.0)
     p.add_argument("--dropout", type=float, default=0.0)
-    p.add_argument("--bias", action="store_true", default=True)
+    p.add_argument("--bias", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--seed", type=int, default=1337)
     p.add_argument("--val_every", type=int, default=200)
     p.add_argument("--val_batches", type=int, default=16)
@@ -46,7 +46,9 @@ def parse_args():
                    help="resume from out_dir/ckpt_latest.pt if present (model+optimizer+step)")
     p.add_argument("--data_dir", type=str, default="data")
     p.add_argument("--out_dir", type=str, default="runs/pair")
-    p.add_argument("--save_ckpt", action="store_true", default=True)
+    p.add_argument("--save_ckpt", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--tflops_peak", type=float, default=153.0,
+                   help="GPU bf16 peak TFLOPS for MFU (RTX A4000=153, A100=312)")
     return p.parse_args()
 
 
@@ -54,7 +56,7 @@ def get_lr(step, args):
     # nanoGPT schedule: linear warmup then cosine to min_lr_frac * peak
     if step < args.warmup_iters:
         return args.lr * (step + 1) / args.warmup_iters
-    if step > args.steps:
+    if step >= args.steps:
         return args.lr * args.min_lr_frac
     decay_ratio = (step - args.warmup_iters) / max(1, args.steps - args.warmup_iters)
     coeff = 0.5 * (1.0 + math.cos(math.pi * decay_ratio))
@@ -77,8 +79,12 @@ def main():
         os.makedirs(args.out_dir, exist_ok=True)
         os.makedirs("logs", exist_ok=True)
 
-    # identical model init on every rank (fixed seed), then per-rank data RNG
+    # identical model init on every rank (fixed seed); data sampling uses a SEPARATE
+    # generator created ONCE and offset by rank, so ranks draw DIFFERENT batches and
+    # DDP averages gradients over world x micro_batch distinct sequences per micro-step.
     torch.manual_seed(args.seed)
+    samp_gen = torch.Generator().manual_seed(args.seed * 1000 + rank)  # per-rank train stream
+    val_gen = torch.Generator().manual_seed(args.seed * 7919)          # identical val on all ranks
     meta = json.load(open(os.path.join(args.data_dir, "meta.json")))
     cfg = GPTConfig(block_size=args.block_size, vocab_size=meta["vocab_size"],
                     n_layer=args.n_layer, n_head=args.n_head, n_embd=args.n_embd,
@@ -100,11 +106,16 @@ def main():
 
     train_data = np.memmap(os.path.join(args.data_dir, "train.bin"), dtype=np.uint16, mode="r")
     val_data = np.memmap(os.path.join(args.data_dir, "val.bin"), dtype=np.uint16, mode="r")
-    tokens_per_step = args.micro_batch * args.grad_accum * world * args.block_size
+    # unique tokens per optimizer step; with the per-rank sampler, ranks see distinct
+    # sequences, so a step covers world x unique token-instances.
+    unique_tokens_per_step = args.micro_batch * args.grad_accum * args.block_size
+    tokens_per_step = unique_tokens_per_step * world
     if args.steps <= 0:
-        args.steps = int(len(train_data)) // tokens_per_step
+        # one TRUE epoch over the unique tokens of train.bin
+        args.steps = int(len(train_data)) // unique_tokens_per_step
         if rank == 0:
-            print(f"auto steps: {len(train_data):,} tokens // {tokens_per_step} = {args.steps}", flush=True)
+            print(f"auto steps: {len(train_data):,} unique tokens // {unique_tokens_per_step} = {args.steps} "
+                  f"(true single pass; {tokens_per_step:,} token-instances/step across {world} rank(s))", flush=True)
 
     start_step = 0
     best_val = float("inf")
@@ -116,13 +127,21 @@ def main():
             optimizer.load_state_dict(ck["opt"])
         start_step = ck["step"] + 1
         best_val = ck.get("best_val", float("inf"))
+        # restore fastcyclic gate state (gamma/delta counters + anchor pivot) so a
+        # duty-cycle boundary does NOT reset the gate to plain cyclic
+        gate_sd = ck.get("gate") or {}
+        for n, m in raw_model.named_modules():
+            if hasattr(m, "load_gate_state") and n in gate_sd:
+                m.load_gate_state(gate_sd[n])
         if rank == 0:
-            print(f"resumed ckpt_latest.pt @ step {ck['step']} -> continuing from {start_step}", flush=True)
+            print(f"resumed ckpt_latest.pt @ step {ck['step']} -> continuing from {start_step}"
+                  + (f" (restored gate on {len(gate_sd)} modules)" if gate_sd else ""), flush=True)
 
     def get_batch(split):
         data = train_data if split == "train" else val_data
         B = args.micro_batch
-        ix = torch.randint(len(data) - args.block_size, (B,))
+        gen = samp_gen if split == "train" else val_gen
+        ix = torch.randint(len(data) - args.block_size, (B,), generator=gen)
         x = torch.stack([torch.from_numpy(data[i:i + args.block_size].astype(np.int64)) for i in ix])
         y = torch.stack([torch.from_numpy(data[i + 1:i + 1 + args.block_size].astype(np.int64)) for i in ix])
         x, y = x.pin_memory().to(device, non_blocking=True), y.pin_memory().to(device, non_blocking=True)
@@ -153,10 +172,14 @@ def main():
                                 "params_nonemb": nonemb, "qk_params": qk,
                                 "eff_batch_seqs": args.micro_batch * args.grad_accum * world}) + "\n")
 
+    def gate_dict():
+        return {n: m.gate_state() for n, m in raw_model.named_modules() if hasattr(m, "gate_state")}
+
     model.train()
     t0 = time.time()
     window_t0 = time.time()
     steps_in_window = 0
+    step = start_step - 1  # never unbound, even if the loop body never runs
 
     for step in range(start_step, args.steps):
         lr = get_lr(step, args)
@@ -181,11 +204,12 @@ def main():
         if rank == 0 and (step % 10 == 0 or step == args.steps - 1):
             wdt = time.time() - window_t0
             tps = tokens_per_step * steps_in_window / max(wdt, 1e-9)
-            mfu = raw_model.estimate_mfu(args.micro_batch * args.grad_accum * world, wdt / max(steps_in_window, 1))
+            mfu = raw_model.estimate_mfu(args.micro_batch * args.grad_accum * world, wdt / max(steps_in_window, 1),
+                                         peak_tflops=args.tflops_peak)
             rec = {"step": step, "train_loss": round(loss.item() * args.grad_accum, 4),
                    "bpc_train": round(loss.item() * args.grad_accum / math.log(2), 4),
                    "lr": lr, "grad_norm": round(float(grad_norm), 4),
-                   "tok_per_sec": round(tps), "mfu_a100": round(mfu, 4)}
+                   "tok_per_sec": round(tps), "mfu": round(mfu, 4)}
             if args.attn_type == "fastcyclic":
                 rec["gamma_bar"] = round(gamma_mean(), 4)
             with open(log_path, "a") as f:
@@ -199,7 +223,7 @@ def main():
         # crash or duty-cycle boundary can be resumed with momentum intact
         if rank == 0 and args.ckpt_every > 0 and (step + 1) % args.ckpt_every == 0 and step < args.steps - 1:
             torch.save({"model": raw_model.state_dict(), "opt": optimizer.state_dict(),
-                        "step": step, "best_val": best_val, "attn_type": args.attn_type},
+                        "step": step, "best_val": best_val, "attn_type": args.attn_type, "gate": gate_dict()},
                        os.path.join(args.out_dir, "ckpt_latest.pt"))
 
         # duty-cycle window: stop gracefully so the box can cool down.
@@ -215,7 +239,7 @@ def main():
             if stop_flag.item() > 0:
                 if rank == 0:
                     torch.save({"model": raw_model.state_dict(), "opt": optimizer.state_dict(),
-                                "step": step, "best_val": best_val, "attn_type": args.attn_type},
+                                "step": step, "best_val": best_val, "attn_type": args.attn_type, "gate": gate_dict()},
                                os.path.join(args.out_dir, "ckpt_latest.pt"))
                     print(f"[{args.attn_type}] duty window end @ step {step} "
                           f"({(time.time() - window_t0) / 60:.1f} min) - full state saved, exiting for cooldown", flush=True)
@@ -223,7 +247,7 @@ def main():
         elif args.window_minutes > 0 and (step + 1) < args.steps \
                 and (time.time() - window_t0) / 60.0 >= args.window_minutes:
             torch.save({"model": raw_model.state_dict(), "opt": optimizer.state_dict(),
-                        "step": step, "best_val": best_val, "attn_type": args.attn_type},
+                        "step": step, "best_val": best_val, "attn_type": args.attn_type, "gate": gate_dict()},
                        os.path.join(args.out_dir, "ckpt_latest.pt"))
             print(f"[{args.attn_type}] duty window end @ step {step} "
                   f"({(time.time() - window_t0) / 60:.1f} min) - full state saved, exiting for cooldown", flush=True)
@@ -245,12 +269,21 @@ def main():
 
     # final checkpoint (rank 0) -- only when training actually reached the end
     if rank == 0 and args.save_ckpt and step == args.steps - 1:
+        # fold the trained fastcyclic function into the raw weights: W <- W0 + g*(W-W0),
+        # gamma resets to 1, so the saved checkpoint evaluates EXACTLY the trained net
+        folded = [n for n, m in raw_model.named_modules() if hasattr(m, "fold_weights") and m.fold_weights()]
+        if folded:
+            print(f"[{args.attn_type}] folded W_eff into weights of {len(folded)} module(s) before final save", flush=True)
         ckpt = {"model": raw_model.state_dict(), "config": vars(cfg),
-                "step": args.steps, "val_bpc": best_val, "attn_type": args.attn_type}
+                "step": args.steps, "val_bpc": best_val, "attn_type": args.attn_type,
+                "gate": gate_dict(), "folded_modules": folded}
         torch.save(ckpt, os.path.join(args.out_dir, "ckpt.pt"))
         summary = {"attn_type": args.attn_type, "n_head": args.n_head,
                    "params_total": total, "params_nonemb": nonemb,
-                   "qk_params": qk, "steps": args.steps, "tokens_seen": args.steps * tokens_per_step,
+                   "qk_params": qk, "steps": args.steps,
+                   "tokens_seen": args.steps * tokens_per_step,
+                   "unique_tokens": args.steps * unique_tokens_per_step,
+                   "epoch_fraction": round(args.steps * unique_tokens_per_step / max(1, int(len(train_data))), 4),
                    "final_val_bpc": best_val, "train_minutes": round((time.time() - t0) / 60, 1)}
         with open(os.path.join(args.out_dir, "summary.json"), "w") as f:
             json.dump(summary, f, indent=2)

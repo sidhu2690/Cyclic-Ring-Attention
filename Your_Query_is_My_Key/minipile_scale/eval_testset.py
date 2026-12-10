@@ -1,4 +1,4 @@
-"""Definitive 4-arm comparison: full-pass evaluation of each finished checkpoint
+"""Definitive full-pass test evaluation of each finished checkpoint (3 arms)
 on the ENTIRE Minipile test split (16,538,604 tokens -- 250x bigger than the
 training-time val estimate, so the noise that made best-val comparisons fuzzy
 collapses here). Non-overlapping 1024-token windows, bf16 forward, all positions scored.
@@ -36,7 +36,15 @@ for arm in ARMS:
     cfg_kwargs = {k: v for k, v in ck["config"].items() if k in GPTConfig.__dataclass_fields__}
     cfg = GPTConfig(**cfg_kwargs)
     model = GPT(cfg)
-    model.load_state_dict(ck["model"])
+    # strict=False: old fastcyclic ckpts predate the persistent w0 buffer
+    missing, unexpected = model.load_state_dict(ck["model"], strict=False)
+    if unexpected:
+        raise RuntimeError(f"unexpected keys in ckpt: {unexpected}")
+    if missing and not all(k.endswith("w0") for k in missing):
+        raise RuntimeError(f"unexpected missing keys: {missing}")
+    if missing:
+        print(f"[{arm}] note: {len(missing)} legacy keys absent (pre-fix checkpoint, w0); "
+              "gate evaluates at gamma=1 exactly as when these numbers were produced", flush=True)
     model.to(device).eval()
 
     total_nll, total_cnt = 0.0, 0
@@ -47,7 +55,7 @@ for arm in ARMS:
             y = torch.from_numpy(np.stack([data[(i + j) * BLOCK + 1:(i + j) * BLOCK + 1 + BLOCK] for j in range(w)]).astype(np.int64))
             x, y = x.to(device), y.to(device)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits, _ = model(x, y)
+                logits, _ = model(x)  # no targets: single head pass (loss recomputed below)
             nll = torch.nn.functional.cross_entropy(
                 logits.view(-1, logits.size(-1)).float(), y.view(-1), reduction="sum")
             total_nll += float(nll)
@@ -56,7 +64,7 @@ for arm in ARMS:
     bpc = (total_nll / total_cnt) / math.log(2)
     ppl = math.exp(total_nll / total_cnt)
     results[arm] = {"test_bpc_per_token": round(bpc, 5), "test_ppl": round(ppl, 3),
-                    "tokens_scored": total_cnt, "params_total": ck["config"] and sum(p.numel() for p in model.parameters())}
+                    "tokens_scored": total_cnt, "params_total": sum(p.numel() for p in model.parameters())}
     print(f"{arm:11s} TEST bpc/token {bpc:.5f} | ppl {ppl:,.1f} | {total_cnt:,} tokens scored", flush=True)
     del model
     torch.cuda.empty_cache()

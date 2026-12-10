@@ -185,7 +185,6 @@ _Generated once by plots.py from results/*/done/*.json. Seeds {0,1,2}; mean ± s
 | 4 | pair | 0.8987 ± 0.0014 | 0.8966 | 800 |
 | 4 | cyclic | 0.8986 ± 0.0021 | 0.8951 | 800 |
 | 4 | fastcyclic | 0.8977 ± 0.0008 | 0.8960 | 800 |
-(plot skipped: name 'pngs' is not defined)
 
 ## Table V (CIFAR-10) -- final test accuracy
 
@@ -197,7 +196,6 @@ _Generated once by plots.py from results/*/done/*.json. Seeds {0,1,2}; mean ± s
 | 4 | pair | 0.5594 ± 0.0046 | 0.5635 | 1000 |
 | 4 | cyclic | 0.5557 ± 0.0066 | 0.5555 | 1000 |
 | 4 | fastcyclic | 0.5577 ± 0.0052 | 0.5571 | 1000 |
-(plot skipped: name 'pngs' is not defined)
 
 ## Figures
 

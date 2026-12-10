@@ -23,6 +23,9 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# External data (NOT shipped in the repo -- see README "Known issues"):
+DATA_ROOT = "data"                  # AG News / CIFAR-10 .npy files + manifest.json
+TEXT_PATH = "data/shakespeare.txt"  # charLM real corpus (276 KB)
 SEEDS = (0, 1, 2)
 ARMS = ("pair", "cyclic", "fastcyclic")
 GPU, CPU = "gpu", "cpu"
@@ -72,12 +75,12 @@ def jobs():
             for seed in SEEDS:
                 add("charlm", f"{row}_{corpus}_seed{seed}.json",
                     f"charlm/run.py --row {row} --corpus {corpus} --seed {seed} "
-                    f"--text_path data/shakespeare.txt", CPU, 200)
+                    f"--text_path {TEXT_PATH}", CPU, 200)
         for row in ("32pair", "32cyc", "32fast"):
             for seed in SEEDS:
                 add("charlm", f"{row}_{corpus}_seed{seed}.json",
                     f"charlm/run.py --row {row} --corpus {corpus} --seed {seed} "
-                    f"--text_path data/shakespeare.txt", GPU, 500)
+                    f"--text_path {TEXT_PATH}", GPU, 500)
 
     # ---- Table III ---------------------------------------------------------
     add("memory_bench", "bench.json", "memory_bench/run.py", GPU, 120)
@@ -124,10 +127,10 @@ def jobs():
             for seed in SEEDS:
                 add("multitask_agnews", f"agnews_{arm}_L{layers}_seed{seed}.json",
                     f"multitask_agnews/run_text.py --arm {arm} --seed {seed} --layers {layers} "
-                    f"--data_root /media/storage/sidhu/plain_cyclic_realworld/data", GPU, 240)
+                    f"--data_root {DATA_ROOT}", GPU, 240)
                 add("multitask_cifar10", f"cifar10_{arm}_L{layers}_seed{seed}.json",
                     f"multitask_cifar10/run_vision.py --arm {arm} --seed {seed} --layers {layers} "
-                    f"--data_root /media/storage/sidhu/plain_cyclic_realworld/data", GPU, 300)
+                    f"--data_root {DATA_ROOT}", GPU, 300)
     return J
 
 
@@ -183,9 +186,23 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--only", default="")
     ap.add_argument("--gpu_workers", type=int, default=2)
+    ap.add_argument("--data_root", default="data",
+                    help="dir with AG News/CIFAR-10 .npy files + manifest.json (not shipped)")
+    ap.add_argument("--text_path", default="data/shakespeare.txt",
+                    help="charLM real-corpus text file (not shipped)")
     args = ap.parse_args()
 
+    global DATA_ROOT, TEXT_PATH
+    DATA_ROOT, TEXT_PATH = args.data_root, args.text_path
+
     J = jobs()
+    # preflight: drop jobs whose external data is absent, loudly
+    if not os.path.exists(TEXT_PATH):
+        J, n0 = [j for j in J if not (j["exp"] == "charlm" and "--corpus real" in j["args"])], len(J)
+        print(f"WARNING: {TEXT_PATH} not found -> skipping {n0 - len(J)} real-corpus charLM jobs", flush=True)
+    if not os.path.exists(os.path.join(DATA_ROOT, "manifest.json")):
+        J, n0 = [j for j in J if j["exp"] not in ("multitask_agnews", "multitask_cifar10")], len(J)
+        print(f"WARNING: {DATA_ROOT}/manifest.json not found -> skipping {n0 - len(J)} AG News/CIFAR-10 jobs", flush=True)
     if args.only:
         J = [j for j in J if args.only in j["exp"]]
     todo = [j for j in J if not done(j)]

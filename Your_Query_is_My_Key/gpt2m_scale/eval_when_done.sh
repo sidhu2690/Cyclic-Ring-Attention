@@ -2,7 +2,7 @@
 # Waits for cyclic training to finish, then runs the definitive full-test eval
 # of both arms in parallel (one per GPU). Exits after the eval is written.
 cd "$(dirname "$0")" || exit 1
-PY=/media/storage/sidhu/HydroGraphNet/hydro/bin/python
+PY=${PY:-python}  # override: PY=/media/storage/sidhu/HydroGraphNet/hydro/bin/python
 LOG=eval_watch.log
 echo "[watch $(date '+%d %H:%M')] waiting for runs_mp/cyclic/summary.json" >> $LOG
 while [ ! -f runs_mp/cyclic/summary.json ]; do sleep 60; done

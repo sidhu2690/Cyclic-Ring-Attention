@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.bin
+data/
+data_minipile/
+runs_mp/
+runs/
+logs_mp/
+hf_cache/
+eval_*.out
+run_duty.log
+nohup.out

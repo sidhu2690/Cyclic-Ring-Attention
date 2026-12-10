@@ -111,6 +111,10 @@ class _FastRoleSplit(torch.autograd.Function):
     def backward(ctx, gq, gk):
         attn = ctx.attn
         with torch.no_grad():
+            if attn._last_x is None:
+                # backward without a prior training-mode forward (e.g. autograd.grad
+                # probes): nothing to measure -- pass the gradient through untouched
+                return gq + gk, None
             H, Dh = attn.n_head, attn.hs
             x32 = attn._last_x.float()
             GQ = gq.detach().float().reshape(-1, H * Dh).t() @ x32.reshape(-1, attn.n_embd)
@@ -183,7 +187,8 @@ class FastCyclicSelfAttention(CyclicSelfAttention):
         self.gamma_max, self.sigma = gamma_max, sigma
         self.warmup_start, self.warmup_len = warmup_start, warmup_len
         self.beta_up, self.beta_down, self.latch = beta_up, beta_down, latch
-        self.register_buffer("w0", torch.empty_like(self.c_qk.weight), persistent=False)
+        # persistent: the anchor must survive save/load or resume shifts the pivot
+        self.register_buffer("w0", torch.empty_like(self.c_qk.weight), persistent=True)
         self.reset_gate()
 
     def reset_gate(self):
@@ -193,6 +198,36 @@ class FastCyclicSelfAttention(CyclicSelfAttention):
         self.delta_env = 0.0
         self.step_count = 0
         self._last_x = None
+
+    def gate_state(self):
+        """Serialisable mutable gate state (call before saving checkpoints)."""
+        return {"gamma_bar": self.gamma_bar, "delta_bar": self.delta_bar,
+                "delta_env": self.delta_env, "step_count": self.step_count,
+                "w0_synced": self._w0_synced, "w0": self.w0.detach().clone()}
+
+    def load_gate_state(self, st):
+        """Restore gate state on resume so a duty-cycle boundary does not reset gamma."""
+        self.gamma_bar = float(st["gamma_bar"])
+        self.delta_bar = float(st["delta_bar"])
+        self.delta_env = float(st["delta_env"])
+        self.step_count = int(st["step_count"])
+        self._w0_synced = bool(st["w0_synced"])
+        with torch.no_grad():
+            self.w0.copy_(st["w0"].to(self.w0.device))
+
+    @torch.no_grad()
+    def fold_weights(self):
+        """Materialise the trained function into the raw weights:
+        W <- W0 + gamma*(W - W0). After this the layer's plain forward (gamma=1
+        semantics) computes exactly what training computed via w_eff. Returns True
+        if a fold happened. Call ONCE at final-save time; not for mid-run ckpts."""
+        if not self._w0_synced or abs(self.gamma_bar - 1.0) <= 1e-6:
+            return False
+        g = float(self.gamma_bar)
+        self.c_qk.weight.copy_(self.w0 + g * (self.c_qk.weight - self.w0))
+        self.gamma_bar = 1.0
+        self._w0_synced = False  # pivot consumed; post-fold W is the trained W_eff
+        return True
 
     @torch.no_grad()
     def _update_gate(self, n_q, n_k):
@@ -220,7 +255,8 @@ class FastCyclicSelfAttention(CyclicSelfAttention):
             with torch.no_grad():
                 self.w0.copy_(self.c_qk.weight.detach())
                 self._w0_synced = True
-        if self.training and abs(self.gamma_bar - 1.0) > 1e-6:
+        # train AND eval must compute the same function: w_eff in both modes
+        if abs(self.gamma_bar - 1.0) > 1e-6:
             w_eff = _AnchorExtrapolate.apply(self.c_qk.weight, self.w0, self.gamma_bar)
         else:
             w_eff = self.c_qk.weight
@@ -404,8 +440,9 @@ class GPT(nn.Module):
 
         return optimizer
 
-    def estimate_mfu(self, fwdbwd_per_iter, dt):
-        """ estimate model flops utilization (MFU) in units of A100 bfloat16 peak FLOPS """
+    def estimate_mfu(self, fwdbwd_per_iter, dt, peak_tflops=153.0):
+        """ estimate model flops utilization (MFU) in units of the GPU's bf16 peak
+        FLOPS (peak_tflops: RTX A4000 = 153, A100 = 312) """
         # first estimate the number of flops we do per iteration.
         # see PaLM paper Appendix B as ref: https://arxiv.org/abs/2204.02311
         N = self.get_num_params()
@@ -416,7 +453,7 @@ class GPT(nn.Module):
         flops_per_iter = flops_per_fwdbwd * fwdbwd_per_iter
         # express our flops throughput as ratio of A100 bfloat16 peak flops
         flops_achieved = flops_per_iter * (1.0/dt) # per second
-        flops_promised = 312e12 # A100 GPU bfloat16 peak flops is 312 TFLOPS
+        flops_promised = peak_tflops * 1e12
         mfu = flops_achieved / flops_promised
         return mfu
 

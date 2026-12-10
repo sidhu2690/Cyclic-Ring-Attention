@@ -74,7 +74,7 @@ class ExperimentConfig:
     seed: int = 0
 
     # io
-    data_dir: str = "/media/storage/sidhu/cyclic_gpt_scale/data"
+    data_dir: str = "data"  # GPT-2 bin files (train.bin/val.bin) -- pass explicitly
     out_dir: str = "./results_cyclic_gpt"
 
 
@@ -781,9 +781,9 @@ def main():
     args = ap.parse_args()
 
     if args.dry_run_checks:
-        import checks
-        checks.main()
-        return
+        # checks.py was never committed to this repo (verification helper that lived
+        # on the author's machine) -- fail loudly instead of ImportError
+        raise SystemExit("--dry_run_checks requires checks.py, which is not in this repo")
 
     distributed = "RANK" in os.environ and int(os.environ.get("WORLD_SIZE", 1)) > 1
     if distributed:

@@ -111,9 +111,13 @@ class FormalTaskGenerator:
             x[:, 0] = torch.randint(0, 2, (batch_size,), generator=g)
             y = x[:, 0].clone()
         elif self.task_name == "cycle3":
-            x = torch.randint(0, 2, (batch_size, T), generator=g)
-            if T >= 3:
-                x[:, 2:] = x[:, :-3].clone()
+            # x_t = x_{t-3} for all t >= 3, i.e. period-3 strings: tile the first three
+            # symbols. NOTE: a single shifted copy (x[:, 3:] = x[:, :-3]) is NOT periodic
+            # -- it repeats the first block once and then chunk-shifts (verified
+            # empirically), so the obvious one-liner is wrong twice over: it crashed on
+            # shapes AND would have produced non-periodic sequences.
+            o = torch.randint(0, 2, (batch_size, 3), generator=g)
+            x = o[:, torch.arange(T) % 3]
             y = x[:, -1].clone()
         elif self.task_name == "dyck2":
             x = torch.zeros(batch_size, T, dtype=torch.long)
@@ -215,8 +219,12 @@ class ListOpsGenerator:
         g = torch.Generator().manual_seed(seed)
         xs, ys = [], []
         for _ in range(batch_size):
-            toks, ans = self._expr(self.max_depth, g)
-            toks = (toks + [11] * self.T)[:self.T]         # pad with 11
+            while True:
+                toks, ans = self._expr(self.max_depth, g)
+                if len(toks) <= self.T:
+                    break  # FIX: regenerate overlong expressions instead of truncating
+                # closers (a truncated token list could refer to a cut-off expression)
+            toks = toks + [11] * (self.T - len(toks))      # pad with 11
             xs.append(toks)
             ys.append(ans)
         return torch.tensor(xs, dtype=torch.long), torch.tensor(ys, dtype=torch.long)
@@ -227,8 +235,10 @@ class ListOpsGenerator:
         buckets: Dict[int, List] = {c: [] for c in range(10)}
         while any(len(b) < per_class for b in buckets.values()):
             toks, ans = self._expr(self.max_depth, g)
+            if len(toks) > self.T:
+                continue  # FIX: never truncate
             if len(buckets[ans]) < per_class:
-                buckets[ans].append(((toks + [11] * self.T)[:self.T], ans))
+                buckets[ans].append((toks + [11] * (self.T - len(toks)), ans))
         for c in range(10):
             for t, a in buckets[c]:
                 xs.append(t); ys.append(a)
@@ -325,7 +335,8 @@ def generate_valid_dyck2_word(seq_len: int, py_rng) -> list:
 
 class FormalTaskGeneratorPV:
     """VERBATIM port of the paper's exp4 FormalTaskGenerator (first/parity/cycle3/
-    dyck2). cycle3: binary membership in {w : sum(w)==0 mod 3}, balanced 50/50.
+    dyck2). cycle3: binary membership in {w : w_t == w_{t-3} for all t >= 3}
+    (period-3 strings over {0,1}), balanced 50/50 -- aligned with FormalTaskGenerator.
     dyck2: constructive balanced strings vs uniform random rejected-while-valid."""
 
     def __init__(self, task: str, seq_len: int = 64, vocab: int = 16):
@@ -348,16 +359,22 @@ class FormalTaskGeneratorPV:
             return x, (x.sum(dim=-1) % 2).long()
 
         if self.task == "cycle3":
+            # FIX (M7): this was a DIFFERENT task from the paper's cycle3 (sum % 3 over
+            # a 3-symbol alphabet). Aligned with FormalTaskGenerator.cycle3: binary
+            # membership in {w : w_t == w_{t-3} for all t >= 3} (period-3 strings).
             xs, ys = [], []
             for i in range(batch_size):
                 target_cls = i % 2
-                row = [py_rng.randint(0, 2) for _ in range(T - 1)]
-                rem = sum(row) % 3
-                if target_cls == 1:
-                    last = (3 - rem) % 3
-                else:
-                    last = ((3 - rem) + py_rng.choice((1, 2))) % 3
-                row.append(last)
+                while True:
+                    if target_cls == 1:
+                        head = [py_rng.randint(0, 1) for _ in range(3)]
+                        row = [head[t % 3] for t in range(T)]      # w_t == w_{t-3} for t >= 3
+                    else:
+                        row = [py_rng.randint(0, 1) for _ in range(T)]
+                        head = row[:3]
+                        if all(row[t] == head[t % 3] for t in range(3, T)):
+                            continue                               # accidentally periodic -> resample
+                    break
                 xs.append(row)
                 ys.append(target_cls)
             perm = list(range(batch_size))
@@ -373,9 +390,13 @@ class FormalTaskGeneratorPV:
                 if target_cls == 1:
                     word = generate_valid_dyck2_word(T, py_rng)
                 else:
-                    word = [py_rng.randint(0, 3) for _ in range(T)]
+                    # FIX (M8): negatives were uniform random strings (trivially separable
+                    # from local statistics). Now: shuffle a VALID word -- identical symbol
+                    # multiset, broken nesting -- so discrimination requires structure.
+                    word = generate_valid_dyck2_word(T, py_rng)
+                    py_rng.shuffle(word)
                     while is_valid_dyck2(word):
-                        word = [py_rng.randint(0, 3) for _ in range(T)]
+                        py_rng.shuffle(word)
                 xs.append(word)
                 ys.append(target_cls)
             perm = list(range(batch_size))
