@@ -1,0 +1,2 @@
+seq_len 32 accuracy 0.24951171875
+seq_len 64 accuracy 0.250030517578125

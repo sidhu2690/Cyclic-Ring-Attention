@@ -1,0 +1,11 @@
+{
+  "attn_type": "cyclic",
+  "final_val_bpc": 4.545061186717824,
+  "n_head": 16,
+  "params_nonemb": 328584192,
+  "params_total": 329632768,
+  "qk_params": 25165824,
+  "steps": 25890,
+  "tokens_seen": 1696727040,
+  "train_minutes": 61.9
+}

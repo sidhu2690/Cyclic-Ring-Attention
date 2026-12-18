@@ -1,0 +1,3 @@
+[thermal] cycle 1: running for at most 5400s on GPU 1
+completed mqar-multitask on cuda:0
+[thermal] command exited with 0

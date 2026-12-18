@@ -1,0 +1,39 @@
+{
+  "batch_size": 16,
+  "d_ff": 1024,
+  "d_model": 512,
+  "hardware": "cpu",
+  "n_heads": 32,
+  "n_layers": 2,
+  "results": {
+    "cyclic": {
+      "adam_m_plus_v_mib": 37.01953125,
+      "loss": 5.6576948165893555,
+      "parameter_mib": 18.509765625,
+      "peak_allocated_bytes": null,
+      "qk_parameters": 524288,
+      "seconds": 0.17427778244018555,
+      "total_parameters": 4852224
+    },
+    "fast": {
+      "adam_m_plus_v_mib": 37.01953125,
+      "loss": 5.6576948165893555,
+      "parameter_mib": 18.509765625,
+      "peak_allocated_bytes": null,
+      "qk_parameters": 524288,
+      "seconds": 0.17707538604736328,
+      "total_parameters": 4852224
+    },
+    "pair": {
+      "adam_m_plus_v_mib": 41.01953125,
+      "loss": 5.649155616760254,
+      "parameter_mib": 20.509765625,
+      "peak_allocated_bytes": null,
+      "qk_parameters": 1048576,
+      "seconds": 0.21199727058410645,
+      "total_parameters": 5376512
+    }
+  },
+  "sequence_length": 256,
+  "vocab_size": 256
+}

@@ -1,0 +1,38 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 32,
+    "n_heads": 2,
+    "seed": 0,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 16,
+    "validation_size": 8
+  },
+  "final": {
+    "accuracy": 0.25,
+    "count": 8,
+    "loss": 0.7380601167678833,
+    "step": 1,
+    "train_loss": 0.7236328125
+  },
+  "history": [
+    {
+      "accuracy": 0.25,
+      "count": 8,
+      "loss": 0.6997096538543701,
+      "step": 0,
+      "train_loss": 0.751953125
+    },
+    {
+      "accuracy": 0.25,
+      "count": 8,
+      "loss": 0.7380601167678833,
+      "step": 1,
+      "train_loss": 0.7236328125
+    }
+  ],
+  "parameters": 35170,
+  "seconds": 0.035105228424072266
+}

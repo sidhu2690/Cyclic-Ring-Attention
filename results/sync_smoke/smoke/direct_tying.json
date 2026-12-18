@@ -1,0 +1,13 @@
+{
+  "minimum_tied_diagonal": 10.553542892736955,
+  "minimum_tied_eigenvalue": -2.9801260351646206e-13,
+  "properties": {
+    "skew_bridge_escapes_psd_form": true,
+    "tied_diagonal_is_nonnegative": true,
+    "tied_score_is_psd": true,
+    "tied_score_is_symmetric": true
+  },
+  "skew_bridge_asymmetry_signal": 295.20139268999003,
+  "skew_bridge_minimum_diagonal": -9.058667177746436e-15,
+  "symmetry_error": 8.526512829121202e-14
+}

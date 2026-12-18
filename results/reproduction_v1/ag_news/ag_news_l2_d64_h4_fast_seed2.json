@@ -1,0 +1,67 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 64,
+    "layers": 2,
+    "monitor_size": 6000,
+    "n_heads": 4,
+    "position_encoding": "rope",
+    "seed": 2,
+    "task": "ag_news",
+    "test_size": 7600,
+    "train_size": 114000
+  },
+  "final": {
+    "accuracy": 0.8643333333333333,
+    "count": 6000,
+    "loss": 0.3990930995941162,
+    "step": 799,
+    "train_loss": 0.26557520031929016
+  },
+  "history": [
+    {
+      "accuracy": 0.23833333333333334,
+      "count": 6000,
+      "loss": 1.4099405975341797,
+      "step": 0,
+      "train_loss": 1.4247504472732544
+    },
+    {
+      "accuracy": 0.7821666666666667,
+      "count": 6000,
+      "loss": 0.634159568786621,
+      "step": 200,
+      "train_loss": 0.6407389044761658
+    },
+    {
+      "accuracy": 0.8371666666666666,
+      "count": 6000,
+      "loss": 0.4740904642740885,
+      "step": 400,
+      "train_loss": 0.4343204200267792
+    },
+    {
+      "accuracy": 0.8568333333333333,
+      "count": 6000,
+      "loss": 0.415793971379598,
+      "step": 600,
+      "train_loss": 0.3729637861251831
+    },
+    {
+      "accuracy": 0.8643333333333333,
+      "count": 6000,
+      "loss": 0.3990930995941162,
+      "step": 799,
+      "train_loss": 0.26557520031929016
+    }
+  ],
+  "parameters": 763460,
+  "protocol_version": 2,
+  "qk_parameters": 8192,
+  "seconds": 25.768921852111816,
+  "test_metrics": {
+    "accuracy": 0.8503947368421053,
+    "count": 7600,
+    "loss": 0.42922775770488536
+  }
+}

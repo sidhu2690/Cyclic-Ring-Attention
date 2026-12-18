@@ -1,0 +1,67 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 64,
+    "layers": 2,
+    "monitor_size": 2500,
+    "n_heads": 4,
+    "position_encoding": "rope",
+    "seed": 0,
+    "task": "cifar10",
+    "test_size": 10000,
+    "train_size": 47500
+  },
+  "final": {
+    "accuracy": 0.4532,
+    "count": 2500,
+    "loss": 1.5168153198242187,
+    "step": 999,
+    "train_loss": 1.4539060592651367
+  },
+  "history": [
+    {
+      "accuracy": 0.0792,
+      "count": 2500,
+      "loss": 2.3225376098632813,
+      "step": 0,
+      "train_loss": 2.31656551361084
+    },
+    {
+      "accuracy": 0.3236,
+      "count": 2500,
+      "loss": 1.8149719848632813,
+      "step": 250,
+      "train_loss": 1.8739506006240845
+    },
+    {
+      "accuracy": 0.3512,
+      "count": 2500,
+      "loss": 1.737711181640625,
+      "step": 500,
+      "train_loss": 1.7487637996673584
+    },
+    {
+      "accuracy": 0.4172,
+      "count": 2500,
+      "loss": 1.5737431396484376,
+      "step": 750,
+      "train_loss": 1.6148662567138672
+    },
+    {
+      "accuracy": 0.4532,
+      "count": 2500,
+      "loss": 1.5168153198242187,
+      "step": 999,
+      "train_loss": 1.4539060592651367
+    }
+  ],
+  "parameters": 135242,
+  "protocol_version": 2,
+  "qk_parameters": 16384,
+  "seconds": 13.320260763168335,
+  "test_metrics": {
+    "accuracy": 0.4525,
+    "count": 10000,
+    "loss": 1.5268290559768676
+  }
+}

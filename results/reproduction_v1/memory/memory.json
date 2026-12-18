@@ -1,0 +1,39 @@
+{
+  "batch_size": 16,
+  "d_ff": 1024,
+  "d_model": 512,
+  "hardware": "NVIDIA RTX A4000",
+  "n_heads": 32,
+  "n_layers": 2,
+  "results": {
+    "cyclic": {
+      "adam_m_plus_v_mib": 38.01953125,
+      "loss": 5.642421245574951,
+      "parameter_mib": 19.009765625,
+      "peak_allocated_bytes": 417840640,
+      "qk_parameters": 524288,
+      "seconds": 0.0648956298828125,
+      "total_parameters": 4983296
+    },
+    "fast": {
+      "adam_m_plus_v_mib": 38.01953125,
+      "loss": 5.642421245574951,
+      "parameter_mib": 19.009765625,
+      "peak_allocated_bytes": 417844736,
+      "qk_parameters": 524288,
+      "seconds": 0.07734036445617676,
+      "total_parameters": 4983296
+    },
+    "pair": {
+      "adam_m_plus_v_mib": 42.01953125,
+      "loss": 5.645560264587402,
+      "parameter_mib": 21.009765625,
+      "peak_allocated_bytes": 405763584,
+      "qk_parameters": 1048576,
+      "seconds": 0.3895690441131592,
+      "total_parameters": 5507584
+    }
+  },
+  "sequence_length": 256,
+  "vocab_size": 256
+}

@@ -1,0 +1,368 @@
+{
+  "all_experiments_complete": false,
+  "generated_at": "2026-12-17T09:10:14.120505+00:00",
+  "gpt_minipile": {
+    "cyclic": {
+      "best_validation_bpc": 4.545061186717824,
+      "best_validation_loss": 3.150396347045899,
+      "complete": true,
+      "latest_validation_bpc": 4.545061186717824,
+      "latest_validation_loss": 3.150396347045899,
+      "parameters": 329632768,
+      "qk_parameters": 25165824,
+      "steps_logged": 25890,
+      "test_bpc_per_token": 6.66656,
+      "test_perplexity": 101.586,
+      "total_steps": 25890,
+      "train_tokens": 1696727040
+    },
+    "pair": {
+      "best_validation_bpc": 4.426038185431104,
+      "best_validation_loss": 3.067895889282226,
+      "complete": true,
+      "latest_validation_bpc": 4.426038185431104,
+      "latest_validation_loss": 3.067895889282226,
+      "parameters": 354823168,
+      "qk_parameters": 50331648,
+      "steps_logged": 25890,
+      "test_bpc_per_token": 6.76483,
+      "test_perplexity": 108.747,
+      "total_steps": 25890,
+      "train_tokens": 1696727040
+    }
+  },
+  "results_dir": "results/v2",
+  "suites": {
+    "ag_news": {
+      "available": true,
+      "complete": false,
+      "expected_runs": 36,
+      "groups": [],
+      "invalid_run_count": 36,
+      "metric": "accuracy",
+      "raw_run_count": 36,
+      "valid_run_count": 0
+    },
+    "char_lm": {
+      "available": true,
+      "complete": true,
+      "expected_runs": 21,
+      "groups": [
+        {
+          "attention_type": "cyclic",
+          "count": 3,
+          "d_ff": 512,
+          "d_model": 256,
+          "maximum": 1.3762999615069829,
+          "mean": 1.3658107768908767,
+          "minimum": 1.3597691488427996,
+          "n_heads": 16,
+          "sample_sd": 0.009118799888359435
+        },
+        {
+          "attention_type": "cyclic",
+          "count": 3,
+          "d_ff": 512,
+          "d_model": 256,
+          "maximum": 1.4158237398953293,
+          "mean": 1.4148063705569622,
+          "minimum": 1.41381225877548,
+          "n_heads": 32,
+          "sample_sd": 0.0010059422246539438
+        },
+        {
+          "attention_type": "cyclic_ff600",
+          "count": 3,
+          "d_ff": 600,
+          "d_model": 256,
+          "maximum": 1.4137968320403742,
+          "mean": 1.4048146545414477,
+          "minimum": 1.3940792445553254,
+          "n_heads": 16,
+          "sample_sd": 0.009975027928444973
+        },
+        {
+          "attention_type": "fast",
+          "count": 3,
+          "d_ff": 512,
+          "d_model": 256,
+          "maximum": 1.3834720557030302,
+          "mean": 1.3730887784378265,
+          "minimum": 1.3674718653224198,
+          "n_heads": 16,
+          "sample_sd": 0.0090022326930766
+        },
+        {
+          "attention_type": "fast",
+          "count": 3,
+          "d_ff": 512,
+          "d_model": 256,
+          "maximum": 1.4205342427250482,
+          "mean": 1.4149772709565325,
+          "minimum": 1.4050365136946854,
+          "n_heads": 32,
+          "sample_sd": 0.008628909705941773
+        },
+        {
+          "attention_type": "pair",
+          "count": 3,
+          "d_ff": 512,
+          "d_model": 256,
+          "maximum": 1.4116986000389367,
+          "mean": 1.3905144812431638,
+          "minimum": 1.3773186719836088,
+          "n_heads": 16,
+          "sample_sd": 0.018529832168889225
+        },
+        {
+          "attention_type": "pair",
+          "count": 3,
+          "d_ff": 512,
+          "d_model": 256,
+          "maximum": 1.461723793943498,
+          "mean": 1.4468103402873262,
+          "minimum": 1.435681673030486,
+          "n_heads": 32,
+          "sample_sd": 0.013427265971835321
+        }
+      ],
+      "invalid_run_count": 0,
+      "metric": "cross_entropy",
+      "raw_run_count": 21,
+      "valid_run_count": 21
+    },
+    "cifar10": {
+      "available": true,
+      "complete": true,
+      "expected_runs": 36,
+      "groups": [
+        {
+          "attention_type": "cyclic",
+          "count": 3,
+          "d_model": 64,
+          "layers": 2,
+          "maximum": 0.4282,
+          "mean": 0.42483333333333334,
+          "minimum": 0.4215,
+          "n_heads": 4,
+          "sample_sd": 0.003350124375800616
+        },
+        {
+          "attention_type": "fast",
+          "count": 3,
+          "d_model": 64,
+          "layers": 2,
+          "maximum": 0.4316,
+          "mean": 0.4258333333333333,
+          "minimum": 0.4216,
+          "n_heads": 4,
+          "sample_sd": 0.005173329037798904
+        },
+        {
+          "attention_type": "pair",
+          "count": 3,
+          "d_model": 64,
+          "layers": 2,
+          "maximum": 0.4394,
+          "mean": 0.4362,
+          "minimum": 0.4326,
+          "n_heads": 4,
+          "sample_sd": 0.003417601498127026
+        },
+        {
+          "attention_type": "cyclic",
+          "count": 3,
+          "d_model": 256,
+          "layers": 2,
+          "maximum": 0.5069,
+          "mean": 0.5048333333333334,
+          "minimum": 0.5021,
+          "n_heads": 16,
+          "sample_sd": 0.0024684678108764877
+        },
+        {
+          "attention_type": "fast",
+          "count": 3,
+          "d_model": 256,
+          "layers": 2,
+          "maximum": 0.512,
+          "mean": 0.5083666666666667,
+          "minimum": 0.5048,
+          "n_heads": 16,
+          "sample_sd": 0.003600462933198074
+        },
+        {
+          "attention_type": "pair",
+          "count": 3,
+          "d_model": 256,
+          "layers": 2,
+          "maximum": 0.5254,
+          "mean": 0.5179666666666667,
+          "minimum": 0.5091,
+          "n_heads": 16,
+          "sample_sd": 0.008243987708223075
+        },
+        {
+          "attention_type": "cyclic",
+          "count": 3,
+          "d_model": 64,
+          "layers": 4,
+          "maximum": 0.4374,
+          "mean": 0.43626666666666664,
+          "minimum": 0.4343,
+          "n_heads": 4,
+          "sample_sd": 0.0017097758137642777
+        },
+        {
+          "attention_type": "fast",
+          "count": 3,
+          "d_model": 64,
+          "layers": 4,
+          "maximum": 0.4385,
+          "mean": 0.4364333333333333,
+          "minimum": 0.4346,
+          "n_heads": 4,
+          "sample_sd": 0.0019604421270043564
+        },
+        {
+          "attention_type": "pair",
+          "count": 3,
+          "d_model": 64,
+          "layers": 4,
+          "maximum": 0.4588,
+          "mean": 0.45470000000000005,
+          "minimum": 0.4503,
+          "n_heads": 4,
+          "sample_sd": 0.0042579337712087585
+        },
+        {
+          "attention_type": "cyclic",
+          "count": 3,
+          "d_model": 256,
+          "layers": 4,
+          "maximum": 0.5141,
+          "mean": 0.5051333333333333,
+          "minimum": 0.4978,
+          "n_heads": 16,
+          "sample_sd": 0.008271839779234924
+        },
+        {
+          "attention_type": "fast",
+          "count": 3,
+          "d_model": 256,
+          "layers": 4,
+          "maximum": 0.5157,
+          "mean": 0.5060666666666667,
+          "minimum": 0.4993,
+          "n_heads": 16,
+          "sample_sd": 0.00856757453036352
+        },
+        {
+          "attention_type": "pair",
+          "count": 3,
+          "d_model": 256,
+          "layers": 4,
+          "maximum": 0.5126,
+          "mean": 0.5106,
+          "minimum": 0.509,
+          "n_heads": 16,
+          "sample_sd": 0.0018330302779823037
+        }
+      ],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 36,
+      "valid_run_count": 36
+    },
+    "formal_battery": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 180,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "length_generalization": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 864,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "mqar_multitask": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 27,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "mqar_phase": {
+      "available": true,
+      "complete": true,
+      "expected_runs": 9,
+      "groups": [
+        {
+          "attention_type": "cyclic",
+          "count": 3,
+          "d_model": 64,
+          "maximum": 0.947265625,
+          "mean": 0.8883463541666666,
+          "minimum": 0.8232421875,
+          "n_heads": 4,
+          "regime": "C",
+          "sample_sd": 0.06224261373593649,
+          "sequence_pairs": 4,
+          "vocabulary_size": 64
+        },
+        {
+          "attention_type": "fast",
+          "count": 3,
+          "d_model": 64,
+          "maximum": 0.94140625,
+          "mean": 0.927734375,
+          "minimum": 0.916015625,
+          "n_heads": 4,
+          "regime": "C",
+          "sample_sd": 0.012807497117777344,
+          "sequence_pairs": 4,
+          "vocabulary_size": 64
+        },
+        {
+          "attention_type": "pair",
+          "count": 3,
+          "d_model": 64,
+          "maximum": 0.9580078125,
+          "mean": 0.9544270833333334,
+          "minimum": 0.9501953125,
+          "n_heads": 4,
+          "regime": "C",
+          "sample_sd": 0.003946730355788458,
+          "sequence_pairs": 4,
+          "vocabulary_size": 64
+        }
+      ],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 9,
+      "valid_run_count": 9
+    },
+    "mqar_table": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 135,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    }
+  }
+}

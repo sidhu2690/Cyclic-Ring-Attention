@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "rope",
+    "seed": 1,
+    "task": "cycle3",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5009765625,
+    "count": 2048,
+    "loss": 1.0657354220747948,
+    "step": 7999,
+    "train_loss": 0.5705510377883911
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.1547872573137283,
+      "step": 0,
+      "train_loss": 0.7058961987495422
+    },
+    {
+      "accuracy": 0.5166015625,
+      "count": 2048,
+      "loss": 0.6936481520533562,
+      "step": 1000,
+      "train_loss": 0.6970621943473816
+    },
+    {
+      "accuracy": 0.50244140625,
+      "count": 2048,
+      "loss": 0.6930108517408371,
+      "step": 2000,
+      "train_loss": 0.6966233253479004
+    },
+    {
+      "accuracy": 0.505859375,
+      "count": 2048,
+      "loss": 0.6932400837540627,
+      "step": 3000,
+      "train_loss": 0.6853071451187134
+    },
+    {
+      "accuracy": 0.50146484375,
+      "count": 2048,
+      "loss": 0.6976062282919884,
+      "step": 4000,
+      "train_loss": 0.684262216091156
+    },
+    {
+      "accuracy": 0.4853515625,
+      "count": 2048,
+      "loss": 0.7261747717857361,
+      "step": 5000,
+      "train_loss": 0.6630947589874268
+    },
+    {
+      "accuracy": 0.50048828125,
+      "count": 2048,
+      "loss": 0.8047769367694855,
+      "step": 6000,
+      "train_loss": 0.624950647354126
+    },
+    {
+      "accuracy": 0.5029296875,
+      "count": 2048,
+      "loss": 0.9467305392026901,
+      "step": 7000,
+      "train_loss": 0.5891199707984924
+    },
+    {
+      "accuracy": 0.5009765625,
+      "count": 2048,
+      "loss": 1.0657354220747948,
+      "step": 7999,
+      "train_loss": 0.5705510377883911
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 121.03574180603027
+}

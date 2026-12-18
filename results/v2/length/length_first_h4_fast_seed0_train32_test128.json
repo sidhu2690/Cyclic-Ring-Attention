@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "first",
+    "test_length": 128,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.53173828125,
+    "count": 2048,
+    "loss": 0.6896685138344765,
+    "step": 7999,
+    "train_loss": 0.6634368896484375
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7998220771551132,
+      "step": 0,
+      "train_loss": 0.69354248046875
+    },
+    {
+      "accuracy": 0.52880859375,
+      "count": 2048,
+      "loss": 0.689589336514473,
+      "step": 1000,
+      "train_loss": 0.7075347900390625
+    },
+    {
+      "accuracy": 0.5263671875,
+      "count": 2048,
+      "loss": 0.6896219179034233,
+      "step": 2000,
+      "train_loss": 0.6787261962890625
+    },
+    {
+      "accuracy": 0.53173828125,
+      "count": 2048,
+      "loss": 0.6905746608972549,
+      "step": 3000,
+      "train_loss": 0.667999267578125
+    },
+    {
+      "accuracy": 0.53125,
+      "count": 2048,
+      "loss": 0.6897754669189453,
+      "step": 4000,
+      "train_loss": 0.6663055419921875
+    },
+    {
+      "accuracy": 0.5302734375,
+      "count": 2048,
+      "loss": 0.6896829232573509,
+      "step": 5000,
+      "train_loss": 0.638641357421875
+    },
+    {
+      "accuracy": 0.53662109375,
+      "count": 2048,
+      "loss": 0.6899149864912033,
+      "step": 6000,
+      "train_loss": 0.668731689453125
+    },
+    {
+      "accuracy": 0.53369140625,
+      "count": 2048,
+      "loss": 0.6899066716432571,
+      "step": 7000,
+      "train_loss": 0.6964569091796875
+    },
+    {
+      "accuracy": 0.53173828125,
+      "count": 2048,
+      "loss": 0.6896685138344765,
+      "step": 7999,
+      "train_loss": 0.6634368896484375
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 3,
+  "qk_parameters": 8192,
+  "seconds": 147.5407145023346
+}

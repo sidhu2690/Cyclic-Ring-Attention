@@ -1,127 +1,105 @@
-# Cyclic-Ring-Attention
+# Your Query Is My Key: From-Scratch Reproduction
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.38680-b31b1b.svg)](https://arxiv.org/abs/2611.38680)
+Clean reproduction of the experiments in `arXiv:2611.38680v2`.
 
-**An implementation of Cross-Head Cyclic Ring Attention**, based on the work:
+The repository includes the source, tests, experiment logs, and compact result
+files. Datasets, caches, and model checkpoints are intentionally excluded.
 
-**Your Query is My Key: Halving Attention Parameters via Cross-Head Cyclic Rings**
+- `attention.py`: pair/normal, cyclic, and FastCycle attention.
+- `model.py`: small RMSNorm + SwiGLU models used by the paper's task suite.
+- `model_gpt.py`: exact GPT-2 Medium-sized training model.
+- `data.py`: deterministic task generators and split MiniPile token storage.
+- `main.py`: command-line entry point.
+- `thermal.py`: optional 90-minute work / 10-minute cooldown runner.
 
-**Author:** Sidharth S. S.
+## Environment
 
-**Paper:** [arXiv:2611.38680](https://arxiv.org/abs/2611.38680)
+Use a Python environment with PyTorch and CUDA. Install dependencies with:
 
-<img width="1580" height="705" alt="Screenshot 2026-11-30 232422" src="https://github.com/user-attachments/assets/2b50c50c-a82d-4b5e-92e7-166898529247" />
-
-## Overview
-
-Cyclic-Ring-Attention implements an alternative parameterisation of multi-head self-attention that reduces the number of Query and Key projection parameters by **50%**.
-
-In conventional multi-head attention, every head maintains independent Query and Key projection matrices. However, Query and Key projections interact through their product when computing attention scores. This creates redundancy in their parameterisation.
-
-Instead of learning independent Query and Key projections for every head, the cyclic-ring construction uses a single projection per head and shares these projections across neighbouring heads through a cyclic arrangement.
-
-This reduces the Query-Key parameter count by half while retaining the ability to compute attention scores across all heads.
-
-## The Core Idea
-
-### Conventional Multi-Head Attention
-
-For each head $(h)$, conventional attention independently computes:
-
-$$
-Q_h = XW_h^Q
-$$
-
-$$
-K_h = XW_h^K
-$$
-
-The attention scores are then calculated as:
-
-$$
-S_h = \frac{Q_hK_h^T}{\sqrt{d_k}}
-$$
-
-Each head therefore requires two independent projection matrices:
-
-- Query projection: $(W_h^Q)$
-- Key projection: $(W_h^K)$
-
-For $(H)$ heads, this requires $(2H)$ projection matrices.
-
-### Cross-Head Cyclic Ring Attention
-
-In the cyclic construction, each head has only one projection matrix, $(W_h)$.
-
-The Query and Key representations are formed using neighbouring projections in a cyclic ring:
-
-$$
-Q_h = XW_h
-$$
-
-$$
-K_h = XW_{(h+1)\bmod H}
-$$
-
-The attention score becomes:
-
-$$
-S_h =
-\frac{
-(XW_h)(XW_{(h+1)\bmod H})^T
-}{
-\sqrt{d_k}
-}
-$$
-
-The final head connects back to the first head, completing the cyclic structure.
-
-Consequently, every projection participates in two neighbouring head interactions, eliminating the need for separate Query and Key projection matrices.
-
-## Parameter Reduction
-
-For a model with $(H)$ attention heads and head dimension $(d_k)$:
-
-| Architecture | Q/K Parameters |
-|---|---:|
-| Conventional Multi-Head Attention | $2 \times H \times d_{\text{model}} \times d_k$ |
-| Cyclic-Ring Attention | $H \times d_{\text{model}} \times d_k$ |
-
-This gives a **50% reduction in Query-Key projection parameters**, without introducing additional projection parameters.
-
-
-## Citation
-
-If you use this implementation or build upon the proposed method, please cite:
-
-```bibtex
-@misc{sidharth2026yourqueryismykey,
-  author        = {Sidharth S. S.},
-  title         = {Your Query is My Key: Halving Attention
-                   Parameters via Cross-Head Cyclic Rings},
-  year          = {2026},
-  eprint        = {2611.38680},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2611.38680}
-}
+```bash
+python -m pip install -r requirements.txt
 ```
 
-## Replication of the Section VII Experiments
+Validate the checkout:
 
-The folder [`Your_Query_is_My_Key/`](Your_Query_is_My_Key/) contains the code and committed per-run results for every experiment in the paper:
+```bash
+python -m pytest -q
+python main.py smoke --device cuda:0 --output-dir results/smoke
+```
 
-- MQAR grid
-- Grokking figure
-- Character-level language modelling (charLM)
-- Memory microbenchmarks
-- Expressiveness battery
-- Multitask AG-News / CIFAR-10
+Run the full two-GPU reproduction:
 
-Experiments were conducted on **2× RTX A4000**, using three experimental arms:
+```bash
+./scripts/run_reproduction_sharded.sh
+```
 
-- Pair
-- Cyclic
-- FastCyclic
+The runner assigns disjoint shards to GPU 0 and GPU 1, writes to
+`results/reproduction_v1`, and builds the final audit at
+`results/reproduction_v1/summary.json`. It resumes from completed per-run JSON
+files. The unsharded `scripts/run_reproduction.sh` remains available as a
+single-order fallback. The paper's small-model experiments run in FP32. The
+GPT-355M reference runs use mixed-precision training.
 
-Each experiment uses seeds `{0, 1, 2}`, with FastCyclicAttention added as a third experimental arm.
+## Paper Experiments
+
+```bash
+python main.py theory --output-dir results
+python main.py memory --device cuda:0 --output-dir results
+python main.py char-lm --device cuda:0 --output-dir results
+python main.py mqar --device cuda:0 --output-dir results
+python main.py mqar-phase --device cuda:0 --output-dir results
+python main.py mqar-multitask --device cuda:0 --output-dir results
+python main.py formal --device cuda:0 --output-dir results
+python main.py length --device cuda:0 --output-dir results
+python main.py ag-news --device cuda:0 --output-dir results
+python main.py cifar10 --device cuda:0 --output-dir results
+```
+
+For parallel execution, add `--shard-index` and `--shard-count` to the task
+commands. Each shard writes the same per-run filenames, so completed runs are
+shared and resumed safely.
+
+The small experiments use a 2-layer RMSNorm/SwiGLU model with split-half RoPE,
+except the length-generalisation probe, which intentionally uses no positional
+encoding. The MQAR table, phase-transition probe, formal-language battery,
+ListOps, length sweep, AG News, CIFAR-10, and multitask suite each cover the
+pair, cyclic, and FastCycle arms.
+
+## MiniPile GPT-355M
+
+Prepare GPT-2 tokenized train/validation/test splits:
+
+```bash
+python main.py prepare-minipile --token-path cache/minipile
+```
+
+Train the normal and cyclic arms:
+
+```bash
+./scripts/run_gpt_minipile.sh
+```
+
+The script trains pair on GPU 0 and cyclic on GPU 1 in parallel. Override
+`TOKEN_PATH`, `RESULT_ROOT`, or `TEMPERATURE_THRESHOLD` in the environment when
+needed. The reproduction scripts default to a 97°C emergency stop threshold.
+
+`thermal.py` defaults to 5400 seconds of work followed by 600 seconds of idle
+time, pins the child process to `--gpu-index`, and pauses early if the selected
+GPU exceeds the temperature threshold. Keep this optional runner outside the
+core library so ordinary users do not need the duty cycle.
+GPT training checkpoints are resumable. The repository result tree also
+contains the completed reference pair/cyclic run summaries and full-test
+metrics under `results/reference_gpt/`.
+
+## Audit
+
+```bash
+python report.py \
+  --results-dir results/reproduction_v1 \
+  --output results/reproduction_v1/summary.json
+```
+
+The report discovers completed per-run JSON files even while a sweep is still
+running. It gives per-suite run counts, means, sample standard deviations, and
+the GPT best/final validation plus test metrics. It is descriptive: the goal is
+correct reproduction and inspection, not matching every table number exactly.

@@ -1,0 +1,96 @@
+{
+  "all_experiments_complete": false,
+  "core_checks_complete": false,
+  "core_checks_passed": false,
+  "generated_at": "2026-12-17T11:01:33.125516+00:00",
+  "gpt_minipile": {},
+  "memory": null,
+  "results_dir": "results/sync_smoke",
+  "suites": {
+    "ag_news": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 36,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "char_lm": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 21,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "cross_entropy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "cifar10": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 36,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "formal_battery": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 180,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "length_generalization": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 864,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "mqar_multitask": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 27,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "mqar_phase": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 9,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    },
+    "mqar_table": {
+      "available": false,
+      "complete": false,
+      "expected_runs": 135,
+      "groups": [],
+      "invalid_run_count": 0,
+      "metric": "accuracy",
+      "raw_run_count": 0,
+      "valid_run_count": 0
+    }
+  },
+  "theory": {
+    "direct_tying": null,
+    "gradient_identity": null,
+    "sine_chain": null
+  }
+}

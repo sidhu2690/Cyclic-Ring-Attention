@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "rope",
+    "seed": 1,
+    "task": "dyck2",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.9990234375,
+    "count": 2048,
+    "loss": 0.006447008674740573,
+    "step": 7999,
+    "train_loss": 1.2976959624211304e-05
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6923640817403793,
+      "step": 0,
+      "train_loss": 0.7307614088058472
+    },
+    {
+      "accuracy": 0.99853515625,
+      "count": 2048,
+      "loss": 0.009179117885651067,
+      "step": 1000,
+      "train_loss": 0.002801798051223159
+    },
+    {
+      "accuracy": 0.99658203125,
+      "count": 2048,
+      "loss": 0.011461245332611725,
+      "step": 2000,
+      "train_loss": 0.003670955542474985
+    },
+    {
+      "accuracy": 0.99853515625,
+      "count": 2048,
+      "loss": 0.005997704141918803,
+      "step": 3000,
+      "train_loss": 0.0013410586398094893
+    },
+    {
+      "accuracy": 0.9990234375,
+      "count": 2048,
+      "loss": 0.00623814630034758,
+      "step": 4000,
+      "train_loss": 4.494294262258336e-05
+    },
+    {
+      "accuracy": 0.9990234375,
+      "count": 2048,
+      "loss": 0.0063407884551907046,
+      "step": 5000,
+      "train_loss": 2.8851543902419508e-05
+    },
+    {
+      "accuracy": 0.9990234375,
+      "count": 2048,
+      "loss": 0.006384255054399546,
+      "step": 6000,
+      "train_loss": 1.8027436453849077e-05
+    },
+    {
+      "accuracy": 0.9990234375,
+      "count": 2048,
+      "loss": 0.006415390074835159,
+      "step": 7000,
+      "train_loss": 1.8560576791060157e-05
+    },
+    {
+      "accuracy": 0.9990234375,
+      "count": 2048,
+      "loss": 0.006447008674740573,
+      "step": 7999,
+      "train_loss": 1.2976959624211304e-05
+    }
+  ],
+  "parameters": 131778,
+  "protocol_version": 4,
+  "qk_parameters": 16384,
+  "seconds": 144.78891253471375
+}

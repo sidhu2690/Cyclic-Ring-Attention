@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "rope",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.4921875,
+    "count": 2048,
+    "loss": 0.694084420800209,
+    "step": 7999,
+    "train_loss": 0.6887781023979187
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.643296599388123,
+      "step": 0,
+      "train_loss": 0.6986369490623474
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.702396847307682,
+      "step": 1000,
+      "train_loss": 0.6804558634757996
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932564601302147,
+      "step": 2000,
+      "train_loss": 0.6923905611038208
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932253614068031,
+      "step": 3000,
+      "train_loss": 0.6939340829849243
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933088824152946,
+      "step": 4000,
+      "train_loss": 0.6937805414199829
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6934633404016495,
+      "step": 5000,
+      "train_loss": 0.6943129897117615
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.693365141749382,
+      "step": 6000,
+      "train_loss": 0.69202721118927
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.694668136537075,
+      "step": 7000,
+      "train_loss": 0.6923333406448364
+    },
+    {
+      "accuracy": 0.4921875,
+      "count": 2048,
+      "loss": 0.694084420800209,
+      "step": 7999,
+      "train_loss": 0.6887781023979187
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 392.66753244400024
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5576171875,
+    "count": 2048,
+    "loss": 0.682912565767765,
+    "step": 7999,
+    "train_loss": 0.69122314453125
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7853875681757927,
+      "step": 0,
+      "train_loss": 0.712799072265625
+    },
+    {
+      "accuracy": 0.55615234375,
+      "count": 2048,
+      "loss": 0.6830987110733986,
+      "step": 1000,
+      "train_loss": 0.67462158203125
+    },
+    {
+      "accuracy": 0.54833984375,
+      "count": 2048,
+      "loss": 0.6829029098153114,
+      "step": 2000,
+      "train_loss": 0.6724395751953125
+    },
+    {
+      "accuracy": 0.5576171875,
+      "count": 2048,
+      "loss": 0.6829684674739838,
+      "step": 3000,
+      "train_loss": 0.687957763671875
+    },
+    {
+      "accuracy": 0.55615234375,
+      "count": 2048,
+      "loss": 0.6829641833901405,
+      "step": 4000,
+      "train_loss": 0.700531005859375
+    },
+    {
+      "accuracy": 0.54541015625,
+      "count": 2048,
+      "loss": 0.6830401718616486,
+      "step": 5000,
+      "train_loss": 0.6469573974609375
+    },
+    {
+      "accuracy": 0.5576171875,
+      "count": 2048,
+      "loss": 0.682872824370861,
+      "step": 6000,
+      "train_loss": 0.6674041748046875
+    },
+    {
+      "accuracy": 0.552734375,
+      "count": 2048,
+      "loss": 0.6829600930213928,
+      "step": 7000,
+      "train_loss": 0.6533966064453125
+    },
+    {
+      "accuracy": 0.5576171875,
+      "count": 2048,
+      "loss": 0.682912565767765,
+      "step": 7999,
+      "train_loss": 0.69122314453125
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 3,
+  "qk_parameters": 8192,
+  "seconds": 120.61006307601929
+}

@@ -1,0 +1,8 @@
+{
+  "arm": "pair",
+  "ckpt_step": 25890,
+  "params_total": 354823168,
+  "test_bpc_per_token": 6.76483,
+  "test_ppl": 108.747,
+  "tokens_scored": 16537600
+}

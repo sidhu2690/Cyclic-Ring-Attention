@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "rope",
+    "seed": 0,
+    "task": "cycle3",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.48828125,
+    "count": 2048,
+    "loss": 0.8656296879053116,
+    "step": 7999,
+    "train_loss": 0.6147277355194092
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7567843347787857,
+      "step": 0,
+      "train_loss": 0.7142739295959473
+    },
+    {
+      "accuracy": 0.509765625,
+      "count": 2048,
+      "loss": 0.692959263920784,
+      "step": 1000,
+      "train_loss": 0.691355288028717
+    },
+    {
+      "accuracy": 0.49267578125,
+      "count": 2048,
+      "loss": 0.6956445276737213,
+      "step": 2000,
+      "train_loss": 0.6862185597419739
+    },
+    {
+      "accuracy": 0.49462890625,
+      "count": 2048,
+      "loss": 0.7011159509420395,
+      "step": 3000,
+      "train_loss": 0.6885647177696228
+    },
+    {
+      "accuracy": 0.49609375,
+      "count": 2048,
+      "loss": 0.7058810219168663,
+      "step": 4000,
+      "train_loss": 0.6584146022796631
+    },
+    {
+      "accuracy": 0.4970703125,
+      "count": 2048,
+      "loss": 0.7501349672675133,
+      "step": 5000,
+      "train_loss": 0.6626766324043274
+    },
+    {
+      "accuracy": 0.49853515625,
+      "count": 2048,
+      "loss": 0.7711026296019554,
+      "step": 6000,
+      "train_loss": 0.647969126701355
+    },
+    {
+      "accuracy": 0.49609375,
+      "count": 2048,
+      "loss": 0.8230923935770988,
+      "step": 7000,
+      "train_loss": 0.6356121897697449
+    },
+    {
+      "accuracy": 0.48828125,
+      "count": 2048,
+      "loss": 0.8656296879053116,
+      "step": 7999,
+      "train_loss": 0.6147277355194092
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 4,
+  "qk_parameters": 8192,
+  "seconds": 113.55425572395325
+}

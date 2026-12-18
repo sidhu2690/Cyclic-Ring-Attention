@@ -1,0 +1,8 @@
+{
+  "arm": "cyclic",
+  "ckpt_step": 25890,
+  "params_total": 329632768,
+  "test_bpc_per_token": 6.66656,
+  "test_ppl": 101.586,
+  "tokens_scored": 16537600
+}

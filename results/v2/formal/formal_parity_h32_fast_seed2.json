@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "rope",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.50244140625,
+    "count": 2048,
+    "loss": 0.6947433352470398,
+    "step": 7999,
+    "train_loss": 0.6790103912353516
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.643296658992767,
+      "step": 0,
+      "train_loss": 0.6986369490623474
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7024305313825607,
+      "step": 1000,
+      "train_loss": 0.6803357601165771
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933284476399422,
+      "step": 2000,
+      "train_loss": 0.6923882365226746
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.693233035504818,
+      "step": 3000,
+      "train_loss": 0.6941221356391907
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932908892631531,
+      "step": 4000,
+      "train_loss": 0.6936929821968079
+    },
+    {
+      "accuracy": 0.494140625,
+      "count": 2048,
+      "loss": 0.6942064687609673,
+      "step": 5000,
+      "train_loss": 0.6947979927062988
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6931636929512024,
+      "step": 6000,
+      "train_loss": 0.6913374066352844
+    },
+    {
+      "accuracy": 0.5048828125,
+      "count": 2048,
+      "loss": 0.6930315867066383,
+      "step": 7000,
+      "train_loss": 0.6939390301704407
+    },
+    {
+      "accuracy": 0.50244140625,
+      "count": 2048,
+      "loss": 0.6947433352470398,
+      "step": 7999,
+      "train_loss": 0.6790103912353516
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 461.478059053421
+}

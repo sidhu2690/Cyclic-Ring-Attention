@@ -1,0 +1,25 @@
+{
+  "attention_type": "cyclic",
+  "best_validation_loss": 10.614002704620361,
+  "config": {
+    "batch_size": 4,
+    "gradient_accumulation": 16,
+    "sequence_length": 1024,
+    "tokens_per_step": 65536,
+    "total_steps": 25890,
+    "train_tokens": 1696757928,
+    "validation_tokens": 783766
+  },
+  "history": [
+    {
+      "fast_cycle": [],
+      "learning_rate": 2e-06,
+      "seconds": 6.554555177688599,
+      "step": 1,
+      "tokens": 65536,
+      "train_loss": 10.857375621795654,
+      "validation_loss": 10.614002704620361
+    }
+  ],
+  "protocol_version": 1
+}

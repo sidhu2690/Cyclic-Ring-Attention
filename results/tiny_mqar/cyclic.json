@@ -1,0 +1,32 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "batch_size": 4,
+    "d_model": 32,
+    "n_heads": 2,
+    "regime": "C",
+    "seed": 0,
+    "sequence_pairs": 2,
+    "vocabulary_size": 32
+  },
+  "final": {
+    "accuracy": 0.0,
+    "loss": 3.4808878898620605,
+    "step": 1
+  },
+  "history": [
+    {
+      "accuracy": 0.0,
+      "loss": 3.480910062789917,
+      "step": 0
+    },
+    {
+      "accuracy": 0.0,
+      "loss": 3.4808878898620605,
+      "step": 1
+    }
+  ],
+  "parameters": 32064,
+  "qk_parameters": 2048,
+  "seconds": 0.0549015998840332
+}

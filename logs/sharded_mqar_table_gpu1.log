@@ -1,0 +1,7 @@
+[thermal] cycle 1: running for at most 5400s on GPU 1
+[thermal] cooling for 600s
+[thermal] cycle 2: running for at most 5400s on GPU 1
+[thermal] cooling for 600s
+[thermal] cycle 3: running for at most 5400s on GPU 1
+completed mqar on cuda:0
+[thermal] command exited with 0

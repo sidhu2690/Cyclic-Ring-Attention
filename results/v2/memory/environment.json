@@ -1,0 +1,9 @@
+{
+  "command": "memory",
+  "cuda_available": true,
+  "cuda_devices": 2,
+  "cudnn": 90100,
+  "device": "cuda:0",
+  "python": "3.12.3",
+  "torch": "2.6.0+cu124"
+}

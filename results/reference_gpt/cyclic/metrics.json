@@ -1,0 +1,41 @@
+{
+  "attention_type": "cyclic",
+  "best_validation_loss": 3.150396347045899,
+  "config": {
+    "batch_size": 8,
+    "gradient_accumulation": 8,
+    "sequence_length": 1024,
+    "tokens_per_step": 65536,
+    "total_steps": 25890,
+    "train_tokens": 1696727040,
+    "validation_tokens": 783766
+  },
+  "history": [
+    {
+      "source": "completed reference run",
+      "step": 25890,
+      "tokens": 1696727040,
+      "validation_loss": 3.150396347045899
+    }
+  ],
+  "protocol_version": 1,
+  "reference_summary": {
+    "attn_type": "cyclic",
+    "final_val_bpc": 4.545061186717824,
+    "n_head": 16,
+    "params_nonemb": 328584192,
+    "params_total": 329632768,
+    "qk_params": 25165824,
+    "steps": 25890,
+    "tokens_seen": 1696727040,
+    "train_minutes": 61.9
+  },
+  "test_metrics": {
+    "arm": "cyclic",
+    "ckpt_step": 25890,
+    "params_total": 329632768,
+    "test_bpc_per_token": 6.66656,
+    "test_ppl": 101.586,
+    "tokens_scored": 16537600
+  }
+}

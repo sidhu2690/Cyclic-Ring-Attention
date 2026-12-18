@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "first",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.56982421875,
+    "count": 2048,
+    "loss": 0.6774081885814667,
+    "step": 7999,
+    "train_loss": 0.687103271484375
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7730448395013809,
+      "step": 0,
+      "train_loss": 0.69732666015625
+    },
+    {
+      "accuracy": 0.564453125,
+      "count": 2048,
+      "loss": 0.6784444451332092,
+      "step": 1000,
+      "train_loss": 0.68682861328125
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.677721381187439,
+      "step": 2000,
+      "train_loss": 0.6610260009765625
+    },
+    {
+      "accuracy": 0.57861328125,
+      "count": 2048,
+      "loss": 0.6779951229691505,
+      "step": 3000,
+      "train_loss": 0.681060791015625
+    },
+    {
+      "accuracy": 0.564453125,
+      "count": 2048,
+      "loss": 0.6781130656599998,
+      "step": 4000,
+      "train_loss": 0.6686248779296875
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6776027530431747,
+      "step": 5000,
+      "train_loss": 0.655120849609375
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6771748214960098,
+      "step": 6000,
+      "train_loss": 0.683990478515625
+    },
+    {
+      "accuracy": 0.564453125,
+      "count": 2048,
+      "loss": 0.6774916425347328,
+      "step": 7000,
+      "train_loss": 0.6951751708984375
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6774081885814667,
+      "step": 7999,
+      "train_loss": 0.687103271484375
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 3,
+  "qk_parameters": 8192,
+  "seconds": 121.10059595108032
+}

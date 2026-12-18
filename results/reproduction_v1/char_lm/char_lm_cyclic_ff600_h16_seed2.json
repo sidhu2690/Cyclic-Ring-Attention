@@ -1,0 +1,67 @@
+{
+  "config": {
+    "alphabet_size": 65,
+    "attention_type": "cyclic_ff600",
+    "corpus_bytes": 282624,
+    "d_ff": 600,
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "rope",
+    "seed": 2
+  },
+  "final": {
+    "bits_per_byte": 2.017104692542798,
+    "cross_entropy": 1.3981504305302759,
+    "step": 2499,
+    "tokens": 904192,
+    "train_loss": 0.7805939316749573
+  },
+  "history": [
+    {
+      "bits_per_byte": 5.121719315786996,
+      "cross_entropy": 3.5501053033571686,
+      "step": 0,
+      "tokens": 904192,
+      "train_loss": 4.155657768249512
+    },
+    {
+      "bits_per_byte": 2.010860977123248,
+      "cross_entropy": 1.3938226167909962,
+      "step": 500,
+      "tokens": 904192,
+      "train_loss": 1.2301974296569824
+    },
+    {
+      "bits_per_byte": 1.9043790968155747,
+      "cross_entropy": 1.3200150016750107,
+      "step": 1000,
+      "tokens": 904192,
+      "train_loss": 1.1563420295715332
+    },
+    {
+      "bits_per_byte": 1.8878663939193425,
+      "cross_entropy": 1.3085692682190633,
+      "step": 1500,
+      "tokens": 904192,
+      "train_loss": 0.9959181547164917
+    },
+    {
+      "bits_per_byte": 1.9623205423242276,
+      "cross_entropy": 1.360176951266901,
+      "step": 2000,
+      "tokens": 904192,
+      "train_loss": 0.9592739343643188
+    },
+    {
+      "bits_per_byte": 2.017104692542798,
+      "cross_entropy": 1.3981504305302759,
+      "step": 2499,
+      "tokens": 904192,
+      "train_loss": 0.7805939316749573
+    }
+  ],
+  "parameters": 1332736,
+  "protocol_version": 2,
+  "qk_parameters": 131072,
+  "seconds": 27.672471046447754
+}

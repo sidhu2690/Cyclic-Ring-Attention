@@ -1,0 +1,22 @@
+{
+  "attention_type": "pair",
+  "config": {
+    "batch_size": 4,
+    "gradient_accumulation": 8,
+    "sequence_length": 1024,
+    "token_limit": 1695757928,
+    "tokens_per_step": 32768,
+    "total_steps": 51751
+  },
+  "history": [
+    {
+      "fast_cycle": [],
+      "learning_rate": 1.5e-07,
+      "seconds": 19.432077884674072,
+      "step": 1,
+      "tokens": 32768,
+      "train_loss": 10.988887786865234,
+      "validation_loss": 10.963658142089844
+    }
+  ]
+}

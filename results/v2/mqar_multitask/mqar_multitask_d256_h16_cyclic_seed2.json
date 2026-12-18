@@ -1,0 +1,59 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "batch_size": 128,
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "rope",
+    "regime": "C",
+    "seed": 2,
+    "sequence_pairs": 8,
+    "vocabulary_size": 8192
+  },
+  "final": {
+    "accuracy": 0.00341796875,
+    "loss": 8.596224784851074,
+    "step": 2999
+  },
+  "history": [
+    {
+      "accuracy": 0.0,
+      "loss": 9.060831069946289,
+      "step": 0
+    },
+    {
+      "accuracy": 0.0003662109375,
+      "loss": 9.028446197509766,
+      "step": 500
+    },
+    {
+      "accuracy": 0.0006103515625,
+      "loss": 8.923027157783508,
+      "step": 1000
+    },
+    {
+      "accuracy": 0.0018310546875,
+      "loss": 8.832069039344788,
+      "step": 1500
+    },
+    {
+      "accuracy": 0.001708984375,
+      "loss": 8.745650887489319,
+      "step": 2000
+    },
+    {
+      "accuracy": 0.0020751953125,
+      "loss": 8.66189956665039,
+      "step": 2500
+    },
+    {
+      "accuracy": 0.00341796875,
+      "loss": 8.596224784851074,
+      "step": 2999
+    }
+  ],
+  "parameters": 6161664,
+  "protocol_version": 5,
+  "qk_parameters": 131072,
+  "seconds": 41.724780559539795
+}

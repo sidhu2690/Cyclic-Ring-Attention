@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/media/storage/sidhu/your_query_is_my_key/main.py", line 152, in <module>
+    main()
+  File "/media/storage/sidhu/your_query_is_my_key/main.py", line 113, in main
+    MiniPileTokenStore.build(
+  File "/media/storage/sidhu/your_query_is_my_key/data.py", line 367, in build
+    output.flush()
+      ^^^^^^^^^^^^^
+RuntimeError: MiniPile supplied only 1,695,757,928 tokens

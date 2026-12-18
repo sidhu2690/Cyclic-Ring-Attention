@@ -1,0 +1,831 @@
+{
+  "protocol_version": 5,
+  "runs": [
+    {
+      "config": {
+        "attention_type": "pair",
+        "batch_size": 128,
+        "d_model": 64,
+        "n_heads": 4,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 0,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.2965087890625,
+        "loss": 5.862352669239044,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0,
+          "loss": 9.02571964263916,
+          "step": 0
+        },
+        {
+          "accuracy": 0.0001220703125,
+          "loss": 8.9732266664505,
+          "step": 500
+        },
+        {
+          "accuracy": 0.00146484375,
+          "loss": 8.869441866874695,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0009765625,
+          "loss": 8.761907696723938,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.02734375,
+          "loss": 8.324188709259033,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.126220703125,
+          "loss": 7.263407409191132,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.2965087890625,
+          "loss": 5.862352669239044,
+          "step": 2999
+        }
+      ],
+      "parameters": 1179968,
+      "protocol_version": 5,
+      "qk_parameters": 16384,
+      "seconds": 40.25658321380615
+    },
+    {
+      "config": {
+        "attention_type": "pair",
+        "batch_size": 128,
+        "d_model": 64,
+        "n_heads": 4,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 2,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.310546875,
+        "loss": 5.996098756790161,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0,
+          "loss": 9.024335026741028,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000244140625,
+          "loss": 8.964606881141663,
+          "step": 500
+        },
+        {
+          "accuracy": 0.0003662109375,
+          "loss": 8.876775860786438,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0010986328125,
+          "loss": 8.753439784049988,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.0302734375,
+          "loss": 8.256699681282043,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.13525390625,
+          "loss": 7.12636125087738,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.310546875,
+          "loss": 5.996098756790161,
+          "step": 2999
+        }
+      ],
+      "parameters": 1179968,
+      "protocol_version": 5,
+      "qk_parameters": 16384,
+      "seconds": 32.61236071586609
+    },
+    {
+      "config": {
+        "attention_type": "cyclic",
+        "batch_size": 128,
+        "d_model": 64,
+        "n_heads": 4,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 1,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.011474609375,
+        "loss": 8.460501074790955,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0,
+          "loss": 9.022225260734558,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000244140625,
+          "loss": 8.964797735214233,
+          "step": 500
+        },
+        {
+          "accuracy": 0.00048828125,
+          "loss": 8.881779789924622,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0013427734375,
+          "loss": 8.80815863609314,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.000732421875,
+          "loss": 8.736856937408447,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0015869140625,
+          "loss": 8.663064002990723,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.011474609375,
+          "loss": 8.460501074790955,
+          "step": 2999
+        }
+      ],
+      "parameters": 1171776,
+      "protocol_version": 5,
+      "qk_parameters": 8192,
+      "seconds": 32.43813633918762
+    },
+    {
+      "config": {
+        "attention_type": "fast",
+        "batch_size": 128,
+        "d_model": 64,
+        "n_heads": 4,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 0,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.0030517578125,
+        "loss": 8.603833198547363,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0003662109375,
+          "loss": 9.024707674980164,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000732421875,
+          "loss": 8.965031027793884,
+          "step": 500
+        },
+        {
+          "accuracy": 0.000244140625,
+          "loss": 8.88891053199768,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.000732421875,
+          "loss": 8.821599960327148,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.000732421875,
+          "loss": 8.763127446174622,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0008544921875,
+          "loss": 8.690664649009705,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.0030517578125,
+          "loss": 8.603833198547363,
+          "step": 2999
+        }
+      ],
+      "parameters": 1171776,
+      "protocol_version": 5,
+      "qk_parameters": 8192,
+      "seconds": 41.33942723274231
+    },
+    {
+      "config": {
+        "attention_type": "fast",
+        "batch_size": 128,
+        "d_model": 64,
+        "n_heads": 4,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 2,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.062255859375,
+        "loss": 7.961027085781097,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.000244140625,
+          "loss": 9.02350640296936,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000244140625,
+          "loss": 8.96706759929657,
+          "step": 500
+        },
+        {
+          "accuracy": 0.001220703125,
+          "loss": 8.88412868976593,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0006103515625,
+          "loss": 8.803653359413147,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.001220703125,
+          "loss": 8.717917323112488,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0064697265625,
+          "loss": 8.544041156768799,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.062255859375,
+          "loss": 7.961027085781097,
+          "step": 2999
+        }
+      ],
+      "parameters": 1171776,
+      "protocol_version": 5,
+      "qk_parameters": 8192,
+      "seconds": 40.37635087966919
+    },
+    {
+      "config": {
+        "attention_type": "pair",
+        "batch_size": 128,
+        "d_model": 128,
+        "n_heads": 8,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 1,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.0018310546875,
+        "loss": 8.547495007514954,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0,
+          "loss": 9.038196802139282,
+          "step": 0
+        },
+        {
+          "accuracy": 0.0006103515625,
+          "loss": 8.961508512496948,
+          "step": 500
+        },
+        {
+          "accuracy": 0.001953125,
+          "loss": 8.823959946632385,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.001708984375,
+          "loss": 8.72437334060669,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.0018310546875,
+          "loss": 8.650790810585022,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.001708984375,
+          "loss": 8.590443730354309,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.0018310546875,
+          "loss": 8.547495007514954,
+          "step": 2999
+        }
+      ],
+      "parameters": 2622080,
+      "protocol_version": 5,
+      "qk_parameters": 65536,
+      "seconds": 33.88544940948486
+    },
+    {
+      "config": {
+        "attention_type": "cyclic",
+        "batch_size": 128,
+        "d_model": 128,
+        "n_heads": 8,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 0,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.002685546875,
+        "loss": 8.55163288116455,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0001220703125,
+          "loss": 9.039775371551514,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000244140625,
+          "loss": 8.960035562515259,
+          "step": 500
+        },
+        {
+          "accuracy": 0.0020751953125,
+          "loss": 8.832860827445984,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0015869140625,
+          "loss": 8.7414311170578,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.00146484375,
+          "loss": 8.663255453109741,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0018310546875,
+          "loss": 8.607101440429688,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.002685546875,
+          "loss": 8.55163288116455,
+          "step": 2999
+        }
+      ],
+      "parameters": 2589312,
+      "protocol_version": 5,
+      "qk_parameters": 32768,
+      "seconds": 33.3628191947937
+    },
+    {
+      "config": {
+        "attention_type": "cyclic",
+        "batch_size": 128,
+        "d_model": 128,
+        "n_heads": 8,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 2,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.0018310546875,
+        "loss": 8.529054880142212,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.000244140625,
+          "loss": 9.037248492240906,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000732421875,
+          "loss": 8.952725291252136,
+          "step": 500
+        },
+        {
+          "accuracy": 0.001220703125,
+          "loss": 8.823200583457947,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0015869140625,
+          "loss": 8.716239213943481,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.00244140625,
+          "loss": 8.634878158569336,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0023193359375,
+          "loss": 8.573942422866821,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.0018310546875,
+          "loss": 8.529054880142212,
+          "step": 2999
+        }
+      ],
+      "parameters": 2589312,
+      "protocol_version": 5,
+      "qk_parameters": 32768,
+      "seconds": 32.69064259529114
+    },
+    {
+      "config": {
+        "attention_type": "fast",
+        "batch_size": 128,
+        "d_model": 128,
+        "n_heads": 8,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 1,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.002197265625,
+        "loss": 8.610622644424438,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.00048828125,
+          "loss": 9.034741401672363,
+          "step": 0
+        },
+        {
+          "accuracy": 0.00048828125,
+          "loss": 8.956480979919434,
+          "step": 500
+        },
+        {
+          "accuracy": 0.0003662109375,
+          "loss": 8.847215414047241,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.001953125,
+          "loss": 8.753348588943481,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.0020751953125,
+          "loss": 8.689143419265747,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0023193359375,
+          "loss": 8.643126726150513,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.002197265625,
+          "loss": 8.610622644424438,
+          "step": 2999
+        }
+      ],
+      "parameters": 2589312,
+      "protocol_version": 5,
+      "qk_parameters": 32768,
+      "seconds": 44.56584191322327
+    },
+    {
+      "config": {
+        "attention_type": "pair",
+        "batch_size": 128,
+        "d_model": 256,
+        "n_heads": 16,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 0,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.0032958984375,
+        "loss": 8.561233401298523,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0,
+          "loss": 9.060288667678833,
+          "step": 0
+        },
+        {
+          "accuracy": 0.0003662109375,
+          "loss": 9.023265600204468,
+          "step": 500
+        },
+        {
+          "accuracy": 0.0013427734375,
+          "loss": 8.88074016571045,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0032958984375,
+          "loss": 8.779256582260132,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.002685546875,
+          "loss": 8.681195497512817,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.00244140625,
+          "loss": 8.610684514045715,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.0032958984375,
+          "loss": 8.561233401298523,
+          "step": 2999
+        }
+      ],
+      "parameters": 6292736,
+      "protocol_version": 5,
+      "qk_parameters": 262144,
+      "seconds": 43.71646332740784
+    },
+    {
+      "config": {
+        "attention_type": "pair",
+        "batch_size": 128,
+        "d_model": 256,
+        "n_heads": 16,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 2,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.0045166015625,
+        "loss": 8.552987217903137,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0,
+          "loss": 9.064280390739441,
+          "step": 0
+        },
+        {
+          "accuracy": 0.00048828125,
+          "loss": 9.019166588783264,
+          "step": 500
+        },
+        {
+          "accuracy": 0.001220703125,
+          "loss": 8.900470733642578,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0023193359375,
+          "loss": 8.778626680374146,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.0029296875,
+          "loss": 8.689407348632812,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0032958984375,
+          "loss": 8.61320149898529,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.0045166015625,
+          "loss": 8.552987217903137,
+          "step": 2999
+        }
+      ],
+      "parameters": 6292736,
+      "protocol_version": 5,
+      "qk_parameters": 262144,
+      "seconds": 43.73858404159546
+    },
+    {
+      "config": {
+        "attention_type": "cyclic",
+        "batch_size": 128,
+        "d_model": 256,
+        "n_heads": 16,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 1,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.003173828125,
+        "loss": 8.51535713672638,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0001220703125,
+          "loss": 9.059819102287292,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000732421875,
+          "loss": 9.033397912979126,
+          "step": 500
+        },
+        {
+          "accuracy": 0.0010986328125,
+          "loss": 8.899514198303223,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0020751953125,
+          "loss": 8.790476202964783,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.0023193359375,
+          "loss": 8.697507739067078,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.0025634765625,
+          "loss": 8.595955729484558,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.003173828125,
+          "loss": 8.51535713672638,
+          "step": 2999
+        }
+      ],
+      "parameters": 6161664,
+      "protocol_version": 5,
+      "qk_parameters": 131072,
+      "seconds": 42.88818383216858
+    },
+    {
+      "config": {
+        "attention_type": "fast",
+        "batch_size": 128,
+        "d_model": 256,
+        "n_heads": 16,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 0,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.00244140625,
+        "loss": 8.65034031867981,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.000244140625,
+          "loss": 9.062054634094238,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000244140625,
+          "loss": 9.031657457351685,
+          "step": 500
+        },
+        {
+          "accuracy": 0.001220703125,
+          "loss": 8.917823553085327,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0013427734375,
+          "loss": 8.82833468914032,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.003173828125,
+          "loss": 8.752370119094849,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.00244140625,
+          "loss": 8.700920939445496,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.00244140625,
+          "loss": 8.65034031867981,
+          "step": 2999
+        }
+      ],
+      "parameters": 6161664,
+      "protocol_version": 5,
+      "qk_parameters": 131072,
+      "seconds": 54.97009587287903
+    },
+    {
+      "config": {
+        "attention_type": "fast",
+        "batch_size": 128,
+        "d_model": 256,
+        "n_heads": 16,
+        "position_encoding": "rope",
+        "regime": "C",
+        "seed": 2,
+        "sequence_pairs": 8,
+        "vocabulary_size": 8192
+      },
+      "final": {
+        "accuracy": 0.00390625,
+        "loss": 8.696791172027588,
+        "step": 2999
+      },
+      "history": [
+        {
+          "accuracy": 0.0,
+          "loss": 9.06083071231842,
+          "step": 0
+        },
+        {
+          "accuracy": 0.000244140625,
+          "loss": 9.036309242248535,
+          "step": 500
+        },
+        {
+          "accuracy": 0.0010986328125,
+          "loss": 8.95817744731903,
+          "step": 1000
+        },
+        {
+          "accuracy": 0.0015869140625,
+          "loss": 8.880928754806519,
+          "step": 1500
+        },
+        {
+          "accuracy": 0.0020751953125,
+          "loss": 8.810910940170288,
+          "step": 2000
+        },
+        {
+          "accuracy": 0.002685546875,
+          "loss": 8.744610786437988,
+          "step": 2500
+        },
+        {
+          "accuracy": 0.00390625,
+          "loss": 8.696791172027588,
+          "step": 2999
+        }
+      ],
+      "parameters": 6161664,
+      "protocol_version": 5,
+      "qk_parameters": 131072,
+      "seconds": 55.03245186805725
+    }
+  ]
+}

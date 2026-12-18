@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/media/storage/sidhu/your_query_is_my_key/main.py", line 152, in <module>
+    main()
+  File "/media/storage/sidhu/your_query_is_my_key/main.py", line 97, in main
+    run_character_language_model(
+  File "/media/storage/sidhu/your_query_is_my_key/experiments/char_lm.py", line 40, in run_character_language_model
+    result = train_language_model(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/media/storage/sidhu/your_query_is_my_key/experiments/common.py", line 180, in train_language_model
+    _, loss = model(inputs, targets)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/storage/sidhu/HydroGraphNet/hydro/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/storage/sidhu/HydroGraphNet/hydro/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: TransformerModel.forward() takes 2 positional arguments but 3 were given

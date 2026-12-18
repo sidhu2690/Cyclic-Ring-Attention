@@ -1,0 +1,59 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 256,
+    "layers": 2,
+    "n_heads": 16,
+    "position_encoding": "rope",
+    "seed": 0,
+    "task": "cifar10"
+  },
+  "final": {
+    "accuracy": 0.5055,
+    "count": 10000,
+    "loss": 1.3680441102981566,
+    "step": 999,
+    "train_loss": 1.676849365234375
+  },
+  "history": [
+    {
+      "accuracy": 0.1433,
+      "count": 10000,
+      "loss": 2.332334401321411,
+      "step": 0,
+      "train_loss": 2.25439453125
+    },
+    {
+      "accuracy": 0.3334,
+      "count": 10000,
+      "loss": 1.7610135847091675,
+      "step": 250,
+      "train_loss": 1.9114990234375
+    },
+    {
+      "accuracy": 0.432,
+      "count": 10000,
+      "loss": 1.5645899429321288,
+      "step": 500,
+      "train_loss": 1.609832763671875
+    },
+    {
+      "accuracy": 0.4728,
+      "count": 10000,
+      "loss": 1.4523392295837403,
+      "step": 750,
+      "train_loss": 1.590545654296875
+    },
+    {
+      "accuracy": 0.5055,
+      "count": 10000,
+      "loss": 1.3680441102981566,
+      "step": 999,
+      "train_loss": 1.676849365234375
+    }
+  ],
+  "parameters": 1982730,
+  "protocol_version": 1,
+  "qk_parameters": 131072,
+  "seconds": 12.898998498916626
+}

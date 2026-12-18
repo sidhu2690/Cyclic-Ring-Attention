@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "rope",
+    "seed": 0,
+    "task": "dyck2",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.9931640625,
+    "count": 2048,
+    "loss": 0.042598090281444456,
+    "step": 7999,
+    "train_loss": 6.876687621115707e-06
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 2.2200834453105927,
+      "step": 0,
+      "train_loss": 0.7425000071525574
+    },
+    {
+      "accuracy": 0.98779296875,
+      "count": 2048,
+      "loss": 0.03430501581169665,
+      "step": 1000,
+      "train_loss": 0.013259089551866055
+    },
+    {
+      "accuracy": 0.970703125,
+      "count": 2048,
+      "loss": 0.08082846738398075,
+      "step": 2000,
+      "train_loss": 0.06258935481309891
+    },
+    {
+      "accuracy": 0.966796875,
+      "count": 2048,
+      "loss": 0.1033513369038701,
+      "step": 3000,
+      "train_loss": 0.054914601147174835
+    },
+    {
+      "accuracy": 0.98974609375,
+      "count": 2048,
+      "loss": 0.03622611227910966,
+      "step": 4000,
+      "train_loss": 0.00037548106047324836
+    },
+    {
+      "accuracy": 0.99365234375,
+      "count": 2048,
+      "loss": 0.03764048621451366,
+      "step": 5000,
+      "train_loss": 1.6672771380399354e-05
+    },
+    {
+      "accuracy": 0.9931640625,
+      "count": 2048,
+      "loss": 0.040437531379666325,
+      "step": 6000,
+      "train_loss": 7.4616737038013525e-06
+    },
+    {
+      "accuracy": 0.9931640625,
+      "count": 2048,
+      "loss": 0.04169703158322591,
+      "step": 7000,
+      "train_loss": 1.9361021259101108e-05
+    },
+    {
+      "accuracy": 0.9931640625,
+      "count": 2048,
+      "loss": 0.042598090281444456,
+      "step": 7999,
+      "train_loss": 6.876687621115707e-06
+    }
+  ],
+  "parameters": 2099970,
+  "protocol_version": 4,
+  "qk_parameters": 262144,
+  "seconds": 175.0030689239502
+}
