@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "cycle3",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.51708984375,
+    "count": 2048,
+    "loss": 1.8700555711984634,
+    "step": 7999,
+    "train_loss": 0.13794481754302979
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7529786750674248,
+      "step": 0,
+      "train_loss": 0.703169584274292
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.693202942609787,
+      "step": 1000,
+      "train_loss": 0.6971886157989502
+    },
+    {
+      "accuracy": 0.58349609375,
+      "count": 2048,
+      "loss": 0.6931118443608284,
+      "step": 2000,
+      "train_loss": 0.693346381187439
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.693094827234745,
+      "step": 3000,
+      "train_loss": 0.6933202147483826
+    },
+    {
+      "accuracy": 0.470703125,
+      "count": 2048,
+      "loss": 0.6931169182062149,
+      "step": 4000,
+      "train_loss": 0.6931687593460083
+    },
+    {
+      "accuracy": 0.5185546875,
+      "count": 2048,
+      "loss": 0.693074069917202,
+      "step": 5000,
+      "train_loss": 0.6932631134986877
+    },
+    {
+      "accuracy": 0.5224609375,
+      "count": 2048,
+      "loss": 0.6931389421224594,
+      "step": 6000,
+      "train_loss": 0.6920384764671326
+    },
+    {
+      "accuracy": 0.89599609375,
+      "count": 2048,
+      "loss": 0.23214548453688622,
+      "step": 7000,
+      "train_loss": 0.21072176098823547
+    },
+    {
+      "accuracy": 0.51708984375,
+      "count": 2048,
+      "loss": 1.8700555711984634,
+      "step": 7999,
+      "train_loss": 0.13794481754302979
+    }
+  ],
+  "parameters": 131778,
+  "protocol_version": 4,
+  "qk_parameters": 16384,
+  "seconds": 86.3052990436554
+}

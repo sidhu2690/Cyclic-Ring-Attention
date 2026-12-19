@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "first",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.57861328125,
+    "count": 2048,
+    "loss": 0.6758109480142593,
+    "step": 7999,
+    "train_loss": 0.698227047920227
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.7344901859760284,
+      "step": 0,
+      "train_loss": 0.695274293422699
+    },
+    {
+      "accuracy": 0.55029296875,
+      "count": 2048,
+      "loss": 0.6846914663910866,
+      "step": 1000,
+      "train_loss": 0.705670952796936
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6783228144049644,
+      "step": 2000,
+      "train_loss": 0.6775043606758118
+    },
+    {
+      "accuracy": 0.55712890625,
+      "count": 2048,
+      "loss": 0.6803974285721779,
+      "step": 3000,
+      "train_loss": 0.6826784014701843
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6778821051120758,
+      "step": 4000,
+      "train_loss": 0.7055404186248779
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6759162172675133,
+      "step": 5000,
+      "train_loss": 0.6672590970993042
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.676205113530159,
+      "step": 6000,
+      "train_loss": 0.6948354840278625
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6759868040680885,
+      "step": 7000,
+      "train_loss": 0.695809006690979
+    },
+    {
+      "accuracy": 0.57861328125,
+      "count": 2048,
+      "loss": 0.6758109480142593,
+      "step": 7999,
+      "train_loss": 0.698227047920227
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 143.14275574684143
+}

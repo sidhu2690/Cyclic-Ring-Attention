@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "first",
+    "test_length": 128,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.55078125,
+    "count": 2048,
+    "loss": 0.6882676482200623,
+    "step": 7999,
+    "train_loss": 0.6922376751899719
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.244416207075119,
+      "step": 0,
+      "train_loss": 0.7046665549278259
+    },
+    {
+      "accuracy": 0.53173828125,
+      "count": 2048,
+      "loss": 0.6896862983703613,
+      "step": 1000,
+      "train_loss": 0.6806410551071167
+    },
+    {
+      "accuracy": 0.5439453125,
+      "count": 2048,
+      "loss": 0.6877223625779152,
+      "step": 2000,
+      "train_loss": 0.6736796498298645
+    },
+    {
+      "accuracy": 0.544921875,
+      "count": 2048,
+      "loss": 0.6883017271757126,
+      "step": 3000,
+      "train_loss": 0.6882035136222839
+    },
+    {
+      "accuracy": 0.53369140625,
+      "count": 2048,
+      "loss": 0.6908996626734734,
+      "step": 4000,
+      "train_loss": 0.6952675580978394
+    },
+    {
+      "accuracy": 0.53125,
+      "count": 2048,
+      "loss": 0.6877995431423187,
+      "step": 5000,
+      "train_loss": 0.644862174987793
+    },
+    {
+      "accuracy": 0.55078125,
+      "count": 2048,
+      "loss": 0.6883322075009346,
+      "step": 6000,
+      "train_loss": 0.6675804853439331
+    },
+    {
+      "accuracy": 0.5478515625,
+      "count": 2048,
+      "loss": 0.6878243312239647,
+      "step": 7000,
+      "train_loss": 0.6523142457008362
+    },
+    {
+      "accuracy": 0.55078125,
+      "count": 2048,
+      "loss": 0.6882676482200623,
+      "step": 7999,
+      "train_loss": 0.6922376751899719
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 100.04933261871338
+}

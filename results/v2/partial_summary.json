@@ -2,7 +2,7 @@
   "all_experiments_complete": false,
   "core_checks_complete": true,
   "core_checks_passed": true,
-  "generated_at": "2026-12-18T05:35:31.304891+00:00",
+  "generated_at": "2026-12-18T05:56:43.897690+00:00",
   "gpt_minipile": {
     "cyclic": {
       "best_validation_bpc": 4.545061186717824,
@@ -738,6 +738,19 @@
           "train_length": 64
         },
         {
+          "attention_type": "cyclic",
+          "count": 1,
+          "d_model": 256,
+          "maximum": 0.66845703125,
+          "mean": 0.66845703125,
+          "minimum": 0.66845703125,
+          "n_heads": 16,
+          "sample_sd": 0.0,
+          "task": "listops",
+          "test_length": 64,
+          "train_length": 64
+        },
+        {
           "attention_type": "pair",
           "count": 1,
           "d_model": 256,
@@ -909,8 +922,8 @@
       ],
       "invalid_run_count": 0,
       "metric": "accuracy",
-      "raw_run_count": 155,
-      "valid_run_count": 155
+      "raw_run_count": 156,
+      "valid_run_count": 156
     },
     "length_generalization": {
       "available": true,

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.546875,
+    "count": 2048,
+    "loss": 0.6822847574949265,
+    "step": 7999,
+    "train_loss": 0.6983524560928345
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.768507331609726,
+      "step": 0,
+      "train_loss": 0.695274293422699
+    },
+    {
+      "accuracy": 0.52392578125,
+      "count": 2048,
+      "loss": 0.6912783980369568,
+      "step": 1000,
+      "train_loss": 0.7060386538505554
+    },
+    {
+      "accuracy": 0.548828125,
+      "count": 2048,
+      "loss": 0.6846612393856049,
+      "step": 2000,
+      "train_loss": 0.6777772307395935
+    },
+    {
+      "accuracy": 0.54296875,
+      "count": 2048,
+      "loss": 0.685489609837532,
+      "step": 3000,
+      "train_loss": 0.6821773052215576
+    },
+    {
+      "accuracy": 0.548828125,
+      "count": 2048,
+      "loss": 0.6844539195299149,
+      "step": 4000,
+      "train_loss": 0.7051883339881897
+    },
+    {
+      "accuracy": 0.54736328125,
+      "count": 2048,
+      "loss": 0.6827788278460503,
+      "step": 5000,
+      "train_loss": 0.6670706272125244
+    },
+    {
+      "accuracy": 0.54736328125,
+      "count": 2048,
+      "loss": 0.682816170156002,
+      "step": 6000,
+      "train_loss": 0.6948306560516357
+    },
+    {
+      "accuracy": 0.54736328125,
+      "count": 2048,
+      "loss": 0.6825658231973648,
+      "step": 7000,
+      "train_loss": 0.6951098442077637
+    },
+    {
+      "accuracy": 0.546875,
+      "count": 2048,
+      "loss": 0.6822847574949265,
+      "step": 7999,
+      "train_loss": 0.6983524560928345
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 198.7433831691742
+}

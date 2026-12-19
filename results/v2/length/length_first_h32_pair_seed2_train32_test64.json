@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.552734375,
+    "count": 2048,
+    "loss": 0.6830859631299973,
+    "step": 7999,
+    "train_loss": 0.6899073719978333
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.389447569847107,
+      "step": 0,
+      "train_loss": 0.7909726500511169
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.703279159963131,
+      "step": 1000,
+      "train_loss": 0.679912269115448
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6929829120635986,
+      "step": 2000,
+      "train_loss": 0.6920233964920044
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6928345784544945,
+      "step": 3000,
+      "train_loss": 0.6913830041885376
+    },
+    {
+      "accuracy": 0.5341796875,
+      "count": 2048,
+      "loss": 0.6890384554862976,
+      "step": 4000,
+      "train_loss": 0.6929113268852234
+    },
+    {
+      "accuracy": 0.5537109375,
+      "count": 2048,
+      "loss": 0.6838129982352257,
+      "step": 5000,
+      "train_loss": 0.6450995802879333
+    },
+    {
+      "accuracy": 0.552734375,
+      "count": 2048,
+      "loss": 0.683224655687809,
+      "step": 6000,
+      "train_loss": 0.6681743860244751
+    },
+    {
+      "accuracy": 0.55419921875,
+      "count": 2048,
+      "loss": 0.6830840781331062,
+      "step": 7000,
+      "train_loss": 0.6595030426979065
+    },
+    {
+      "accuracy": 0.552734375,
+      "count": 2048,
+      "loss": 0.6830859631299973,
+      "step": 7999,
+      "train_loss": 0.6899073719978333
+    }
+  ],
+  "parameters": 8394242,
+  "protocol_version": 4,
+  "qk_parameters": 1048576,
+  "seconds": 200.70420455932617
+}

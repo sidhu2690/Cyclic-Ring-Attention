@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5537109375,
+    "count": 2048,
+    "loss": 0.6852651685476303,
+    "step": 7999,
+    "train_loss": 0.6645511984825134
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.9858210980892181,
+      "step": 0,
+      "train_loss": 0.7341611385345459
+    },
+    {
+      "accuracy": 0.55029296875,
+      "count": 2048,
+      "loss": 0.6868907511234283,
+      "step": 1000,
+      "train_loss": 0.7068724036216736
+    },
+    {
+      "accuracy": 0.53271484375,
+      "count": 2048,
+      "loss": 0.6869455873966217,
+      "step": 2000,
+      "train_loss": 0.6817092299461365
+    },
+    {
+      "accuracy": 0.5537109375,
+      "count": 2048,
+      "loss": 0.6864329129457474,
+      "step": 3000,
+      "train_loss": 0.6677838563919067
+    },
+    {
+      "accuracy": 0.55078125,
+      "count": 2048,
+      "loss": 0.6858754977583885,
+      "step": 4000,
+      "train_loss": 0.6659060716629028
+    },
+    {
+      "accuracy": 0.556640625,
+      "count": 2048,
+      "loss": 0.6853189468383789,
+      "step": 5000,
+      "train_loss": 0.6392264366149902
+    },
+    {
+      "accuracy": 0.556640625,
+      "count": 2048,
+      "loss": 0.6852094605565071,
+      "step": 6000,
+      "train_loss": 0.6699886918067932
+    },
+    {
+      "accuracy": 0.556640625,
+      "count": 2048,
+      "loss": 0.6851843595504761,
+      "step": 7000,
+      "train_loss": 0.6971997022628784
+    },
+    {
+      "accuracy": 0.5537109375,
+      "count": 2048,
+      "loss": 0.6852651685476303,
+      "step": 7999,
+      "train_loss": 0.6645511984825134
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 101.46800327301025
+}

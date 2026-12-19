@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.49658203125,
+    "count": 2048,
+    "loss": 0.6933259293437004,
+    "step": 7999,
+    "train_loss": 0.6934390664100647
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 2.217542290687561,
+      "step": 0,
+      "train_loss": 0.6943143606185913
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6938675045967102,
+      "step": 1000,
+      "train_loss": 0.7038780450820923
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6934833452105522,
+      "step": 2000,
+      "train_loss": 0.6920347213745117
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932975202798843,
+      "step": 3000,
+      "train_loss": 0.6940441727638245
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932277753949165,
+      "step": 4000,
+      "train_loss": 0.6927606463432312
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932828277349472,
+      "step": 5000,
+      "train_loss": 0.694460928440094
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933392137289047,
+      "step": 6000,
+      "train_loss": 0.6928510069847107
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932897791266441,
+      "step": 7000,
+      "train_loss": 0.694311261177063
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933259293437004,
+      "step": 7999,
+      "train_loss": 0.6934390664100647
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 125.71994376182556
+}

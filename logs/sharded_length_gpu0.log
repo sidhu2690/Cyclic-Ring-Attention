@@ -1,0 +1,64 @@
+[thermal] cycle 1: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 2: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 3: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 4: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 5: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 6: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 7: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 8: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 9: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 10: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 11: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 12: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 13: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 14: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 15: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 16: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 17: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 18: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 19: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 20: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 21: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 22: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s

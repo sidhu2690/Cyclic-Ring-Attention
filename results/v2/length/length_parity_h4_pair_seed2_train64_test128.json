@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 128,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5419921875,
+    "count": 2048,
+    "loss": 1.311207428574562,
+    "step": 7999,
+    "train_loss": 0.34454917907714844
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7539786174893379,
+      "step": 0,
+      "train_loss": 0.7016481161117554
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6931892484426498,
+      "step": 1000,
+      "train_loss": 0.6949243545532227
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930699124932289,
+      "step": 2000,
+      "train_loss": 0.692787766456604
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930788084864616,
+      "step": 3000,
+      "train_loss": 0.6936871409416199
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930753067135811,
+      "step": 4000,
+      "train_loss": 0.6936891674995422
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930924728512764,
+      "step": 5000,
+      "train_loss": 0.6944881677627563
+    },
+    {
+      "accuracy": 0.50634765625,
+      "count": 2048,
+      "loss": 0.6931284219026566,
+      "step": 6000,
+      "train_loss": 0.6918946504592896
+    },
+    {
+      "accuracy": 0.5068359375,
+      "count": 2048,
+      "loss": 0.6941361799836159,
+      "step": 7000,
+      "train_loss": 0.6614842414855957
+    },
+    {
+      "accuracy": 0.5419921875,
+      "count": 2048,
+      "loss": 1.311207428574562,
+      "step": 7999,
+      "train_loss": 0.34454917907714844
+    }
+  ],
+  "parameters": 131778,
+  "protocol_version": 4,
+  "qk_parameters": 16384,
+  "seconds": 99.23305177688599
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "dyck2",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.875,
+    "count": 2048,
+    "loss": 0.3355110250413418,
+    "step": 7999,
+    "train_loss": 0.3545858860015869
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7062195315957069,
+      "step": 0,
+      "train_loss": 0.703780472278595
+    },
+    {
+      "accuracy": 0.77685546875,
+      "count": 2048,
+      "loss": 0.44487932696938515,
+      "step": 1000,
+      "train_loss": 0.4694136679172516
+    },
+    {
+      "accuracy": 0.80810546875,
+      "count": 2048,
+      "loss": 0.4500180594623089,
+      "step": 2000,
+      "train_loss": 0.5413017272949219
+    },
+    {
+      "accuracy": 0.9638671875,
+      "count": 2048,
+      "loss": 0.1404250506311655,
+      "step": 3000,
+      "train_loss": 0.15508908033370972
+    },
+    {
+      "accuracy": 0.96484375,
+      "count": 2048,
+      "loss": 0.13474139012396336,
+      "step": 4000,
+      "train_loss": 0.13341674208641052
+    },
+    {
+      "accuracy": 0.87646484375,
+      "count": 2048,
+      "loss": 0.33700788393616676,
+      "step": 5000,
+      "train_loss": 0.32750189304351807
+    },
+    {
+      "accuracy": 0.84716796875,
+      "count": 2048,
+      "loss": 0.3638945147395134,
+      "step": 6000,
+      "train_loss": 0.4611230790615082
+    },
+    {
+      "accuracy": 0.8203125,
+      "count": 2048,
+      "loss": 0.40035204589366913,
+      "step": 7000,
+      "train_loss": 0.44648975133895874
+    },
+    {
+      "accuracy": 0.875,
+      "count": 2048,
+      "loss": 0.3355110250413418,
+      "step": 7999,
+      "train_loss": 0.3545858860015869
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 4,
+  "qk_parameters": 8192,
+  "seconds": 148.34151363372803
+}

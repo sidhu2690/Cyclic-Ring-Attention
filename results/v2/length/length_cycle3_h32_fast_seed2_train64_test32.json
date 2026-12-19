@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "cycle3",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.50927734375,
+    "count": 2048,
+    "loss": 0.6930413767695427,
+    "step": 7999,
+    "train_loss": 0.6934290528297424
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.583092212677002,
+      "step": 0,
+      "train_loss": 0.7029725313186646
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7059388607740402,
+      "step": 1000,
+      "train_loss": 0.6804038286209106
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6931708976626396,
+      "step": 2000,
+      "train_loss": 0.6925737261772156
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.693094477057457,
+      "step": 3000,
+      "train_loss": 0.6934310793876648
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930902376770973,
+      "step": 4000,
+      "train_loss": 0.6932171583175659
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930729374289513,
+      "step": 5000,
+      "train_loss": 0.6931086778640747
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930649876594543,
+      "step": 6000,
+      "train_loss": 0.6922572255134583
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930532827973366,
+      "step": 7000,
+      "train_loss": 0.6932342052459717
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930413767695427,
+      "step": 7999,
+      "train_loss": 0.6934290528297424
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 443.04374599456787
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5537109375,
+    "count": 2048,
+    "loss": 0.6851657629013062,
+    "step": 7999,
+    "train_loss": 0.6655519604682922
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.9858210980892181,
+      "step": 0,
+      "train_loss": 0.7341611385345459
+    },
+    {
+      "accuracy": 0.54638671875,
+      "count": 2048,
+      "loss": 0.6870590224862099,
+      "step": 1000,
+      "train_loss": 0.7064623236656189
+    },
+    {
+      "accuracy": 0.53759765625,
+      "count": 2048,
+      "loss": 0.6870659738779068,
+      "step": 2000,
+      "train_loss": 0.6824906468391418
+    },
+    {
+      "accuracy": 0.5537109375,
+      "count": 2048,
+      "loss": 0.6865800395607948,
+      "step": 3000,
+      "train_loss": 0.6668519377708435
+    },
+    {
+      "accuracy": 0.55078125,
+      "count": 2048,
+      "loss": 0.6859807595610619,
+      "step": 4000,
+      "train_loss": 0.6653546094894409
+    },
+    {
+      "accuracy": 0.556640625,
+      "count": 2048,
+      "loss": 0.6853685230016708,
+      "step": 5000,
+      "train_loss": 0.6394557952880859
+    },
+    {
+      "accuracy": 0.556640625,
+      "count": 2048,
+      "loss": 0.685179091989994,
+      "step": 6000,
+      "train_loss": 0.6695612668991089
+    },
+    {
+      "accuracy": 0.556640625,
+      "count": 2048,
+      "loss": 0.6852706968784332,
+      "step": 7000,
+      "train_loss": 0.6969411969184875
+    },
+    {
+      "accuracy": 0.5537109375,
+      "count": 2048,
+      "loss": 0.6851657629013062,
+      "step": 7999,
+      "train_loss": 0.6655519604682922
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 88.71130967140198
+}

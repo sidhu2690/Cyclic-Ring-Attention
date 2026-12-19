@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "parity",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.51220703125,
+    "count": 2048,
+    "loss": 0.6929207295179367,
+    "step": 7999,
+    "train_loss": 0.6944827437400818
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7585219293832779,
+      "step": 0,
+      "train_loss": 0.7134191989898682
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929719224572182,
+      "step": 1000,
+      "train_loss": 0.6929857134819031
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6930628344416618,
+      "step": 2000,
+      "train_loss": 0.6931838393211365
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6930269002914429,
+      "step": 3000,
+      "train_loss": 0.6926088929176331
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6930769011378288,
+      "step": 4000,
+      "train_loss": 0.6935485005378723
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929526180028915,
+      "step": 5000,
+      "train_loss": 0.6920230388641357
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929346770048141,
+      "step": 6000,
+      "train_loss": 0.6923956274986267
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929247081279755,
+      "step": 7000,
+      "train_loss": 0.6934708952903748
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929207295179367,
+      "step": 7999,
+      "train_loss": 0.6944827437400818
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 4,
+  "qk_parameters": 8192,
+  "seconds": 79.97141528129578
+}

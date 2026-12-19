@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "first",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.57861328125,
+    "count": 2048,
+    "loss": 0.6771698817610741,
+    "step": 7999,
+    "train_loss": 0.6948884725570679
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 2.377853035926819,
+      "step": 0,
+      "train_loss": 0.7029579877853394
+    },
+    {
+      "accuracy": 0.55029296875,
+      "count": 2048,
+      "loss": 0.6840526536107063,
+      "step": 1000,
+      "train_loss": 0.7040778994560242
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6783346608281136,
+      "step": 2000,
+      "train_loss": 0.6769363880157471
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6784874275326729,
+      "step": 3000,
+      "train_loss": 0.6838671565055847
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6779700517654419,
+      "step": 4000,
+      "train_loss": 0.7052600979804993
+    },
+    {
+      "accuracy": 0.57861328125,
+      "count": 2048,
+      "loss": 0.6764480471611023,
+      "step": 5000,
+      "train_loss": 0.6671980023384094
+    },
+    {
+      "accuracy": 0.57861328125,
+      "count": 2048,
+      "loss": 0.6768096536397934,
+      "step": 6000,
+      "train_loss": 0.6956626772880554
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6771462336182594,
+      "step": 7000,
+      "train_loss": 0.6951987147331238
+    },
+    {
+      "accuracy": 0.57861328125,
+      "count": 2048,
+      "loss": 0.6771698817610741,
+      "step": 7999,
+      "train_loss": 0.6948884725570679
+    }
+  ],
+  "parameters": 2099970,
+  "protocol_version": 4,
+  "qk_parameters": 262144,
+  "seconds": 132.3748800754547
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.49658203125,
+    "count": 2048,
+    "loss": 0.6933233961462975,
+    "step": 7999,
+    "train_loss": 0.6934865713119507
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.624179720878601,
+      "step": 0,
+      "train_loss": 0.6952195763587952
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7018710002303123,
+      "step": 1000,
+      "train_loss": 0.682436466217041
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932797953486443,
+      "step": 2000,
+      "train_loss": 0.6925757527351379
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932981908321381,
+      "step": 3000,
+      "train_loss": 0.6940336227416992
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932749673724174,
+      "step": 4000,
+      "train_loss": 0.6926829814910889
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932948678731918,
+      "step": 5000,
+      "train_loss": 0.6945527791976929
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933296173810959,
+      "step": 6000,
+      "train_loss": 0.6928885579109192
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932883262634277,
+      "step": 7000,
+      "train_loss": 0.6943967342376709
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933233961462975,
+      "step": 7999,
+      "train_loss": 0.6934865713119507
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 252.28749895095825
+}

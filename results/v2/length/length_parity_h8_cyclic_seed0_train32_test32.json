@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "parity",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.51220703125,
+    "count": 2048,
+    "loss": 0.6929211542010307,
+    "step": 7999,
+    "train_loss": 0.6945149898529053
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.9673293977975845,
+      "step": 0,
+      "train_loss": 0.738099217414856
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929303854703903,
+      "step": 1000,
+      "train_loss": 0.6928484439849854
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6930055990815163,
+      "step": 2000,
+      "train_loss": 0.6932397484779358
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6930019780993462,
+      "step": 3000,
+      "train_loss": 0.6925027966499329
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6930845603346825,
+      "step": 4000,
+      "train_loss": 0.6935853958129883
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929531171917915,
+      "step": 5000,
+      "train_loss": 0.6921570301055908
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929323226213455,
+      "step": 6000,
+      "train_loss": 0.6924440264701843
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929250955581665,
+      "step": 7000,
+      "train_loss": 0.6933934092521667
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929211542010307,
+      "step": 7999,
+      "train_loss": 0.6945149898529053
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 99.4076099395752
+}

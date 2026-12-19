@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5498046875,
+    "count": 2048,
+    "loss": 0.682849757373333,
+    "step": 7999,
+    "train_loss": 0.687903106212616
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.974455952644348,
+      "step": 0,
+      "train_loss": 0.7386634349822998
+    },
+    {
+      "accuracy": 0.5517578125,
+      "count": 2048,
+      "loss": 0.6868514344096184,
+      "step": 1000,
+      "train_loss": 0.6886746287345886
+    },
+    {
+      "accuracy": 0.5361328125,
+      "count": 2048,
+      "loss": 0.6875198036432266,
+      "step": 2000,
+      "train_loss": 0.6647197604179382
+    },
+    {
+      "accuracy": 0.5380859375,
+      "count": 2048,
+      "loss": 0.6888135671615601,
+      "step": 3000,
+      "train_loss": 0.6764885187149048
+    },
+    {
+      "accuracy": 0.5419921875,
+      "count": 2048,
+      "loss": 0.6842238381505013,
+      "step": 4000,
+      "train_loss": 0.6644790172576904
+    },
+    {
+      "accuracy": 0.5517578125,
+      "count": 2048,
+      "loss": 0.6833769306540489,
+      "step": 5000,
+      "train_loss": 0.6565212607383728
+    },
+    {
+      "accuracy": 0.5517578125,
+      "count": 2048,
+      "loss": 0.68293696641922,
+      "step": 6000,
+      "train_loss": 0.6848691701889038
+    },
+    {
+      "accuracy": 0.54638671875,
+      "count": 2048,
+      "loss": 0.6833152025938034,
+      "step": 7000,
+      "train_loss": 0.6920672655105591
+    },
+    {
+      "accuracy": 0.5498046875,
+      "count": 2048,
+      "loss": 0.682849757373333,
+      "step": 7999,
+      "train_loss": 0.687903106212616
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 196.67047429084778
+}

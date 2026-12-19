@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 128,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.50732421875,
+    "count": 2048,
+    "loss": 0.6930413693189621,
+    "step": 7999,
+    "train_loss": 0.6914152503013611
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 2.231617718935013,
+      "step": 0,
+      "train_loss": 0.6953371167182922
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6942004933953285,
+      "step": 1000,
+      "train_loss": 0.7067497372627258
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.69326351583004,
+      "step": 2000,
+      "train_loss": 0.6918472051620483
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930581107735634,
+      "step": 3000,
+      "train_loss": 0.6939716339111328
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930471286177635,
+      "step": 4000,
+      "train_loss": 0.693760871887207
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930555254220963,
+      "step": 5000,
+      "train_loss": 0.6941288113594055
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930438578128815,
+      "step": 6000,
+      "train_loss": 0.6921547055244446
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930437684059143,
+      "step": 7000,
+      "train_loss": 0.6939890384674072
+    },
+    {
+      "accuracy": 0.50732421875,
+      "count": 2048,
+      "loss": 0.6930413693189621,
+      "step": 7999,
+      "train_loss": 0.6914152503013611
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 140.2212426662445
+}

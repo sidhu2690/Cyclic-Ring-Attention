@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "first",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5546875,
+    "count": 2048,
+    "loss": 0.6773573085665703,
+    "step": 7999,
+    "train_loss": 0.6930969953536987
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.255590707063675,
+      "step": 0,
+      "train_loss": 0.7034098505973816
+    },
+    {
+      "accuracy": 0.57275390625,
+      "count": 2048,
+      "loss": 0.6767433881759644,
+      "step": 1000,
+      "train_loss": 0.6979905962944031
+    },
+    {
+      "accuracy": 0.57275390625,
+      "count": 2048,
+      "loss": 0.6761723756790161,
+      "step": 2000,
+      "train_loss": 0.6856542229652405
+    },
+    {
+      "accuracy": 0.5712890625,
+      "count": 2048,
+      "loss": 0.6765089780092239,
+      "step": 3000,
+      "train_loss": 0.7012303471565247
+    },
+    {
+      "accuracy": 0.5654296875,
+      "count": 2048,
+      "loss": 0.6768541932106018,
+      "step": 4000,
+      "train_loss": 0.6900870203971863
+    },
+    {
+      "accuracy": 0.57275390625,
+      "count": 2048,
+      "loss": 0.6761889830231667,
+      "step": 5000,
+      "train_loss": 0.668507993221283
+    },
+    {
+      "accuracy": 0.5654296875,
+      "count": 2048,
+      "loss": 0.6769330054521561,
+      "step": 6000,
+      "train_loss": 0.6741181015968323
+    },
+    {
+      "accuracy": 0.5546875,
+      "count": 2048,
+      "loss": 0.6771587058901787,
+      "step": 7000,
+      "train_loss": 0.6876335740089417
+    },
+    {
+      "accuracy": 0.5546875,
+      "count": 2048,
+      "loss": 0.6773573085665703,
+      "step": 7999,
+      "train_loss": 0.6930969953536987
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 94.84822988510132
+}

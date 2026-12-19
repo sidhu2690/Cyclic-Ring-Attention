@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "first",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5712890625,
+    "count": 2048,
+    "loss": 0.6767840459942818,
+    "step": 7999,
+    "train_loss": 0.6899073719978333
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.384687304496765,
+      "step": 0,
+      "train_loss": 0.7909726500511169
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7042413651943207,
+      "step": 1000,
+      "train_loss": 0.679912269115448
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6935858651995659,
+      "step": 2000,
+      "train_loss": 0.6920233964920044
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6933750659227371,
+      "step": 3000,
+      "train_loss": 0.6913830041885376
+    },
+    {
+      "accuracy": 0.54443359375,
+      "count": 2048,
+      "loss": 0.6851597428321838,
+      "step": 4000,
+      "train_loss": 0.6929113268852234
+    },
+    {
+      "accuracy": 0.57275390625,
+      "count": 2048,
+      "loss": 0.6759655028581619,
+      "step": 5000,
+      "train_loss": 0.6450995802879333
+    },
+    {
+      "accuracy": 0.5712890625,
+      "count": 2048,
+      "loss": 0.6764846220612526,
+      "step": 6000,
+      "train_loss": 0.6681743860244751
+    },
+    {
+      "accuracy": 0.5712890625,
+      "count": 2048,
+      "loss": 0.6762597560882568,
+      "step": 7000,
+      "train_loss": 0.6595030426979065
+    },
+    {
+      "accuracy": 0.5712890625,
+      "count": 2048,
+      "loss": 0.6767840459942818,
+      "step": 7999,
+      "train_loss": 0.6899073719978333
+    }
+  ],
+  "parameters": 8394242,
+  "protocol_version": 4,
+  "qk_parameters": 1048576,
+  "seconds": 230.54151511192322
+}

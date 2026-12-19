@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "dyck2",
+    "test_length": 128,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.9619140625,
+    "count": 2048,
+    "loss": 0.11368113569915295,
+    "step": 7999,
+    "train_loss": 0.14060382544994354
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.710537388920784,
+      "step": 0,
+      "train_loss": 0.703780472278595
+    },
+    {
+      "accuracy": 0.70947265625,
+      "count": 2048,
+      "loss": 0.599675215780735,
+      "step": 1000,
+      "train_loss": 0.6504524946212769
+    },
+    {
+      "accuracy": 0.74365234375,
+      "count": 2048,
+      "loss": 0.4853590093553066,
+      "step": 2000,
+      "train_loss": 0.5365633964538574
+    },
+    {
+      "accuracy": 0.74365234375,
+      "count": 2048,
+      "loss": 0.4849788770079613,
+      "step": 3000,
+      "train_loss": 0.5389256477355957
+    },
+    {
+      "accuracy": 0.74365234375,
+      "count": 2048,
+      "loss": 0.48498041555285454,
+      "step": 4000,
+      "train_loss": 0.501844048500061
+    },
+    {
+      "accuracy": 0.74365234375,
+      "count": 2048,
+      "loss": 0.4837591387331486,
+      "step": 5000,
+      "train_loss": 0.46366482973098755
+    },
+    {
+      "accuracy": 0.74365234375,
+      "count": 2048,
+      "loss": 0.48226869106292725,
+      "step": 6000,
+      "train_loss": 0.509264349937439
+    },
+    {
+      "accuracy": 0.75439453125,
+      "count": 2048,
+      "loss": 0.47904613614082336,
+      "step": 7000,
+      "train_loss": 0.49178358912467957
+    },
+    {
+      "accuracy": 0.9619140625,
+      "count": 2048,
+      "loss": 0.11368113569915295,
+      "step": 7999,
+      "train_loss": 0.14060382544994354
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 4,
+  "qk_parameters": 8192,
+  "seconds": 139.8061192035675
+}

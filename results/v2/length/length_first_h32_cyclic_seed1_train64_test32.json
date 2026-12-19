@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "first",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.57861328125,
+    "count": 2048,
+    "loss": 0.6759139075875282,
+    "step": 7999,
+    "train_loss": 0.6966111063957214
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 5.009855031967163,
+      "step": 0,
+      "train_loss": 0.7284863591194153
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7049989849328995,
+      "step": 1000,
+      "train_loss": 0.716073215007782
+    },
+    {
+      "accuracy": 0.54833984375,
+      "count": 2048,
+      "loss": 0.6923704743385315,
+      "step": 2000,
+      "train_loss": 0.6931242346763611
+    },
+    {
+      "accuracy": 0.54833984375,
+      "count": 2048,
+      "loss": 0.6926858350634575,
+      "step": 3000,
+      "train_loss": 0.6931664943695068
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6922770962119102,
+      "step": 4000,
+      "train_loss": 0.6928911805152893
+    },
+    {
+      "accuracy": 0.55224609375,
+      "count": 2048,
+      "loss": 0.689739815890789,
+      "step": 5000,
+      "train_loss": 0.6914381384849548
+    },
+    {
+      "accuracy": 0.57666015625,
+      "count": 2048,
+      "loss": 0.676486536860466,
+      "step": 6000,
+      "train_loss": 0.6934261322021484
+    },
+    {
+      "accuracy": 0.56982421875,
+      "count": 2048,
+      "loss": 0.6764439642429352,
+      "step": 7000,
+      "train_loss": 0.6905583143234253
+    },
+    {
+      "accuracy": 0.57861328125,
+      "count": 2048,
+      "loss": 0.6759139075875282,
+      "step": 7999,
+      "train_loss": 0.6966111063957214
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 350.99118304252625
+}

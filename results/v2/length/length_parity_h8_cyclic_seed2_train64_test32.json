@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.50927734375,
+    "count": 2048,
+    "loss": 0.6929932981729507,
+    "step": 7999,
+    "train_loss": 0.6913662552833557
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.254815012216568,
+      "step": 0,
+      "train_loss": 0.7033132314682007
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930170878767967,
+      "step": 1000,
+      "train_loss": 0.6934195756912231
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6930826902389526,
+      "step": 2000,
+      "train_loss": 0.6923205256462097
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930326446890831,
+      "step": 3000,
+      "train_loss": 0.6938197612762451
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6930026710033417,
+      "step": 4000,
+      "train_loss": 0.6937534809112549
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.69300127774477,
+      "step": 5000,
+      "train_loss": 0.6940721273422241
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.692998617887497,
+      "step": 6000,
+      "train_loss": 0.6921380758285522
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6929934620857239,
+      "step": 7000,
+      "train_loss": 0.6938768029212952
+    },
+    {
+      "accuracy": 0.50927734375,
+      "count": 2048,
+      "loss": 0.6929932981729507,
+      "step": 7999,
+      "train_loss": 0.6913662552833557
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 99.17659759521484
+}

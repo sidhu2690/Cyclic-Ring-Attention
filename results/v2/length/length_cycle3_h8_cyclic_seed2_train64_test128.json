@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "cycle3",
+    "test_length": 128,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.4931640625,
+    "count": 2048,
+    "loss": 0.6932775005698204,
+    "step": 7999,
+    "train_loss": 0.6934024095535278
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.2781096398830414,
+      "step": 0,
+      "train_loss": 0.7013407349586487
+    },
+    {
+      "accuracy": 0.4931640625,
+      "count": 2048,
+      "loss": 0.6932043880224228,
+      "step": 1000,
+      "train_loss": 0.6959626078605652
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6932636871933937,
+      "step": 2000,
+      "train_loss": 0.6929765939712524
+    },
+    {
+      "accuracy": 0.4931640625,
+      "count": 2048,
+      "loss": 0.693220354616642,
+      "step": 3000,
+      "train_loss": 0.6934599280357361
+    },
+    {
+      "accuracy": 0.4931640625,
+      "count": 2048,
+      "loss": 0.6931947618722916,
+      "step": 4000,
+      "train_loss": 0.6931987404823303
+    },
+    {
+      "accuracy": 0.4931640625,
+      "count": 2048,
+      "loss": 0.6932320892810822,
+      "step": 5000,
+      "train_loss": 0.6930654048919678
+    },
+    {
+      "accuracy": 0.4931640625,
+      "count": 2048,
+      "loss": 0.6932282224297523,
+      "step": 6000,
+      "train_loss": 0.6922812461853027
+    },
+    {
+      "accuracy": 0.4931640625,
+      "count": 2048,
+      "loss": 0.6932553574442863,
+      "step": 7000,
+      "train_loss": 0.6931431293487549
+    },
+    {
+      "accuracy": 0.4931640625,
+      "count": 2048,
+      "loss": 0.6932775005698204,
+      "step": 7999,
+      "train_loss": 0.6934024095535278
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 92.03869271278381
+}

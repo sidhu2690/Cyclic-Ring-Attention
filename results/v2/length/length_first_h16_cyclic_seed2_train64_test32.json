@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "first",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5654296875,
+    "count": 2048,
+    "loss": 0.6777561232447624,
+    "step": 7999,
+    "train_loss": 0.6900436878204346
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 2.211644232273102,
+      "step": 0,
+      "train_loss": 0.7007206678390503
+    },
+    {
+      "accuracy": 0.5654296875,
+      "count": 2048,
+      "loss": 0.6815295815467834,
+      "step": 1000,
+      "train_loss": 0.6864750981330872
+    },
+    {
+      "accuracy": 0.5712890625,
+      "count": 2048,
+      "loss": 0.6761935502290726,
+      "step": 2000,
+      "train_loss": 0.6824572682380676
+    },
+    {
+      "accuracy": 0.56689453125,
+      "count": 2048,
+      "loss": 0.6761655509471893,
+      "step": 3000,
+      "train_loss": 0.7010076642036438
+    },
+    {
+      "accuracy": 0.5654296875,
+      "count": 2048,
+      "loss": 0.6769924089312553,
+      "step": 4000,
+      "train_loss": 0.6895533204078674
+    },
+    {
+      "accuracy": 0.57275390625,
+      "count": 2048,
+      "loss": 0.6761909276247025,
+      "step": 5000,
+      "train_loss": 0.6685731410980225
+    },
+    {
+      "accuracy": 0.5712890625,
+      "count": 2048,
+      "loss": 0.6767635270953178,
+      "step": 6000,
+      "train_loss": 0.6788143515586853
+    },
+    {
+      "accuracy": 0.5712890625,
+      "count": 2048,
+      "loss": 0.6774796470999718,
+      "step": 7000,
+      "train_loss": 0.689160168170929
+    },
+    {
+      "accuracy": 0.5654296875,
+      "count": 2048,
+      "loss": 0.6777561232447624,
+      "step": 7999,
+      "train_loss": 0.6900436878204346
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 143.20130348205566
+}

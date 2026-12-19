@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "first",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.5576171875,
+    "count": 2048,
+    "loss": 0.6829356104135513,
+    "step": 7999,
+    "train_loss": 0.6904312968254089
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.67287665605545,
+      "step": 0,
+      "train_loss": 0.6938170194625854
+    },
+    {
+      "accuracy": 0.53662109375,
+      "count": 2048,
+      "loss": 0.6887421682476997,
+      "step": 1000,
+      "train_loss": 0.696645200252533
+    },
+    {
+      "accuracy": 0.55419921875,
+      "count": 2048,
+      "loss": 0.6836718842387199,
+      "step": 2000,
+      "train_loss": 0.6776834726333618
+    },
+    {
+      "accuracy": 0.54833984375,
+      "count": 2048,
+      "loss": 0.6838376671075821,
+      "step": 3000,
+      "train_loss": 0.6883664131164551
+    },
+    {
+      "accuracy": 0.5498046875,
+      "count": 2048,
+      "loss": 0.684193529188633,
+      "step": 4000,
+      "train_loss": 0.6936260461807251
+    },
+    {
+      "accuracy": 0.55419921875,
+      "count": 2048,
+      "loss": 0.6834008097648621,
+      "step": 5000,
+      "train_loss": 0.6454612612724304
+    },
+    {
+      "accuracy": 0.55615234375,
+      "count": 2048,
+      "loss": 0.6829559281468391,
+      "step": 6000,
+      "train_loss": 0.6681230664253235
+    },
+    {
+      "accuracy": 0.552734375,
+      "count": 2048,
+      "loss": 0.6829951331019402,
+      "step": 7000,
+      "train_loss": 0.659262478351593
+    },
+    {
+      "accuracy": 0.5576171875,
+      "count": 2048,
+      "loss": 0.6829356104135513,
+      "step": 7999,
+      "train_loss": 0.6904312968254089
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 252.89817690849304
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "first",
+    "test_length": 128,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.53759765625,
+    "count": 2048,
+    "loss": 0.6874132677912712,
+    "step": 7999,
+    "train_loss": 0.6870970129966736
+  },
+  "history": [
+    {
+      "accuracy": 0.52099609375,
+      "count": 2048,
+      "loss": 0.7186361998319626,
+      "step": 0,
+      "train_loss": 0.6885290145874023
+    },
+    {
+      "accuracy": 0.546875,
+      "count": 2048,
+      "loss": 0.6874481663107872,
+      "step": 1000,
+      "train_loss": 0.6850801706314087
+    },
+    {
+      "accuracy": 0.548828125,
+      "count": 2048,
+      "loss": 0.6871149837970734,
+      "step": 2000,
+      "train_loss": 0.6603520512580872
+    },
+    {
+      "accuracy": 0.548828125,
+      "count": 2048,
+      "loss": 0.6870551109313965,
+      "step": 3000,
+      "train_loss": 0.681371808052063
+    },
+    {
+      "accuracy": 0.537109375,
+      "count": 2048,
+      "loss": 0.6879974752664566,
+      "step": 4000,
+      "train_loss": 0.6670389175415039
+    },
+    {
+      "accuracy": 0.5478515625,
+      "count": 2048,
+      "loss": 0.6872819364070892,
+      "step": 5000,
+      "train_loss": 0.6555730104446411
+    },
+    {
+      "accuracy": 0.5478515625,
+      "count": 2048,
+      "loss": 0.6872288212180138,
+      "step": 6000,
+      "train_loss": 0.6839652061462402
+    },
+    {
+      "accuracy": 0.5419921875,
+      "count": 2048,
+      "loss": 0.6878902316093445,
+      "step": 7000,
+      "train_loss": 0.6924623847007751
+    },
+    {
+      "accuracy": 0.53759765625,
+      "count": 2048,
+      "loss": 0.6874132677912712,
+      "step": 7999,
+      "train_loss": 0.6870970129966736
+    }
+  ],
+  "parameters": 525698,
+  "protocol_version": 4,
+  "qk_parameters": 65536,
+  "seconds": 80.52626752853394
+}
