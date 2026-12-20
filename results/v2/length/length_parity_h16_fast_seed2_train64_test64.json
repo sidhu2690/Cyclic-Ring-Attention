@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "parity",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.49658203125,
+    "count": 2048,
+    "loss": 0.6933189257979393,
+    "step": 7999,
+    "train_loss": 0.6914148330688477
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 2.230515033006668,
+      "step": 0,
+      "train_loss": 0.6953371167182922
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6943937316536903,
+      "step": 1000,
+      "train_loss": 0.7067469954490662
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6934870481491089,
+      "step": 2000,
+      "train_loss": 0.69183748960495
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932448372244835,
+      "step": 3000,
+      "train_loss": 0.6939730644226074
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932972297072411,
+      "step": 4000,
+      "train_loss": 0.6937606930732727
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933185085654259,
+      "step": 5000,
+      "train_loss": 0.694129228591919
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6932991072535515,
+      "step": 6000,
+      "train_loss": 0.6921546459197998
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933197677135468,
+      "step": 7000,
+      "train_loss": 0.6939887404441833
+    },
+    {
+      "accuracy": 0.49658203125,
+      "count": 2048,
+      "loss": 0.6933189257979393,
+      "step": 7999,
+      "train_loss": 0.6914148330688477
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 202.47686004638672
+}

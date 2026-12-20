@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "dyck2",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.99462890625,
+    "count": 2048,
+    "loss": 0.030367636907612905,
+    "step": 7999,
+    "train_loss": 0.1281663179397583
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.7285660430788994,
+      "step": 0,
+      "train_loss": 0.7007139921188354
+    },
+    {
+      "accuracy": 0.68603515625,
+      "count": 2048,
+      "loss": 1.4193830639123917,
+      "step": 1000,
+      "train_loss": 0.07245145738124847
+    },
+    {
+      "accuracy": 0.99462890625,
+      "count": 2048,
+      "loss": 0.030202528811059892,
+      "step": 2000,
+      "train_loss": 0.004943309351801872
+    },
+    {
+      "accuracy": 0.99462890625,
+      "count": 2048,
+      "loss": 0.03048677308834158,
+      "step": 3000,
+      "train_loss": 0.08236586302518845
+    },
+    {
+      "accuracy": 0.99462890625,
+      "count": 2048,
+      "loss": 0.030215444130590186,
+      "step": 4000,
+      "train_loss": 0.0036027366295456886
+    },
+    {
+      "accuracy": 0.99462890625,
+      "count": 2048,
+      "loss": 0.03030263411346823,
+      "step": 5000,
+      "train_loss": 0.079810231924057
+    },
+    {
+      "accuracy": 0.99462890625,
+      "count": 2048,
+      "loss": 0.030288772279163823,
+      "step": 6000,
+      "train_loss": 0.003701647976413369
+    },
+    {
+      "accuracy": 0.99462890625,
+      "count": 2048,
+      "loss": 0.03036036851699464,
+      "step": 7000,
+      "train_loss": 0.043275050818920135
+    },
+    {
+      "accuracy": 0.99462890625,
+      "count": 2048,
+      "loss": 0.030367636907612905,
+      "step": 7999,
+      "train_loss": 0.1281663179397583
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 4,
+  "qk_parameters": 8192,
+  "seconds": 137.82087206840515
+}

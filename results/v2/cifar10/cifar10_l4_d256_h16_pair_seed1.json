@@ -3,57 +3,65 @@
     "attention_type": "pair",
     "d_model": 256,
     "layers": 4,
+    "monitor_size": 2500,
     "n_heads": 16,
     "position_encoding": "rope",
     "seed": 1,
-    "task": "cifar10"
+    "task": "cifar10",
+    "test_size": 10000,
+    "train_size": 47500
   },
   "final": {
-    "accuracy": 0.5126,
-    "count": 10000,
-    "loss": 1.351481514930725,
+    "accuracy": 0.5152,
+    "count": 2500,
+    "loss": 1.33600166015625,
     "step": 999,
-    "train_loss": 1.04852294921875
+    "train_loss": 1.3724298477172852
   },
   "history": [
     {
-      "accuracy": 0.1124,
-      "count": 10000,
-      "loss": 2.333981359100342,
+      "accuracy": 0.098,
+      "count": 2500,
+      "loss": 2.369123193359375,
       "step": 0,
-      "train_loss": 2.2958984375
+      "train_loss": 2.2939674854278564
     },
     {
-      "accuracy": 0.3256,
-      "count": 10000,
-      "loss": 1.7831577499389648,
+      "accuracy": 0.34,
+      "count": 2500,
+      "loss": 1.7722151489257814,
       "step": 250,
-      "train_loss": 1.997955322265625
+      "train_loss": 1.920731544494629
     },
     {
-      "accuracy": 0.4327,
-      "count": 10000,
-      "loss": 1.5548989112854004,
+      "accuracy": 0.4296,
+      "count": 2500,
+      "loss": 1.5751752685546876,
       "step": 500,
-      "train_loss": 1.66497802734375
+      "train_loss": 1.710013508796692
     },
     {
-      "accuracy": 0.4799,
-      "count": 10000,
-      "loss": 1.4362016229629517,
+      "accuracy": 0.4728,
+      "count": 2500,
+      "loss": 1.4356721435546875,
       "step": 750,
-      "train_loss": 1.465545654296875
+      "train_loss": 1.1877347230911255
     },
     {
-      "accuracy": 0.5126,
-      "count": 10000,
-      "loss": 1.351481514930725,
+      "accuracy": 0.5152,
+      "count": 2500,
+      "loss": 1.33600166015625,
       "step": 999,
-      "train_loss": 1.04852294921875
+      "train_loss": 1.3724298477172852
     }
   ],
   "parameters": 4211978,
-  "protocol_version": 1,
+  "protocol_version": 2,
   "qk_parameters": 524288,
-  "seconds": 21.758240938186646
+  "seconds": 18.567022800445557,
+  "test_metrics": {
+    "accuracy": 0.5137,
+    "count": 10000,
+    "loss": 1.355818846130371
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "dyck2",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.751953125,
+    "count": 2048,
+    "loss": 0.4713676795363426,
+    "step": 7999,
+    "train_loss": 0.49010294675827026
+  },
+  "history": [
+    {
+      "accuracy": 0.79296875,
+      "count": 2048,
+      "loss": 0.5541221797466278,
+      "step": 0,
+      "train_loss": 0.7041622400283813
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4787984527647495,
+      "step": 1000,
+      "train_loss": 0.5188931822776794
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4762333147227764,
+      "step": 2000,
+      "train_loss": 0.4829217493534088
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47717389091849327,
+      "step": 3000,
+      "train_loss": 0.5084583759307861
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47526759281754494,
+      "step": 4000,
+      "train_loss": 0.48593807220458984
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4755804240703583,
+      "step": 5000,
+      "train_loss": 0.5000388026237488
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47528665512800217,
+      "step": 6000,
+      "train_loss": 0.5305601358413696
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47326992452144623,
+      "step": 7000,
+      "train_loss": 0.4457544684410095
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4713676795363426,
+      "step": 7999,
+      "train_loss": 0.49010294675827026
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 145.81227827072144
+}

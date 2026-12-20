@@ -62,3 +62,58 @@
 [thermal] cycle 22: running for at most 5400s on GPU 0
 [thermal] GPU 0 reached 98C > 97C; stopping early
 [thermal] cooling for 600s
+[thermal] cycle 23: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 24: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 25: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 26: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 27: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 28: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 29: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 30: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 31: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 32: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 33: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 34: running for at most 5400s on GPU 0
+[thermal] GPU 0 reached 98C > 97C; stopping early
+[thermal] cooling for 600s
+[thermal] cycle 35: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 36: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 37: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 38: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 39: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 40: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 41: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 42: running for at most 5400s on GPU 0
+[thermal] cooling for 600s
+[thermal] cycle 43: running for at most 5400s on GPU 0
+completed length on cuda:0
+[thermal] command exited with 0

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "parity",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.51220703125,
+    "count": 2048,
+    "loss": 0.6929324716329575,
+    "step": 7999,
+    "train_loss": 0.6944500803947449
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.4878748804330826,
+      "step": 0,
+      "train_loss": 0.6960663199424744
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6949742287397385,
+      "step": 1000,
+      "train_loss": 0.6935237646102905
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6930142566561699,
+      "step": 2000,
+      "train_loss": 0.6931660771369934
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6930192857980728,
+      "step": 3000,
+      "train_loss": 0.6926119923591614
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6930690482258797,
+      "step": 4000,
+      "train_loss": 0.6934777498245239
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929804682731628,
+      "step": 5000,
+      "train_loss": 0.6923652291297913
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929425299167633,
+      "step": 6000,
+      "train_loss": 0.6924858689308167
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929401829838753,
+      "step": 7000,
+      "train_loss": 0.6933355927467346
+    },
+    {
+      "accuracy": 0.51220703125,
+      "count": 2048,
+      "loss": 0.6929324716329575,
+      "step": 7999,
+      "train_loss": 0.6944500803947449
+    }
+  ],
+  "parameters": 2099970,
+  "protocol_version": 4,
+  "qk_parameters": 262144,
+  "seconds": 90.83434200286865
+}

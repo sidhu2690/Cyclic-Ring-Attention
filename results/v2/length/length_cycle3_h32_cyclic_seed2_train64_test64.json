@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "cycle3",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.49072265625,
+    "count": 2048,
+    "loss": 0.6933037713170052,
+    "step": 7999,
+    "train_loss": 0.693429172039032
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.586430490016937,
+      "step": 0,
+      "train_loss": 0.7029725313186646
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.706157311797142,
+      "step": 1000,
+      "train_loss": 0.6804037690162659
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6932507157325745,
+      "step": 2000,
+      "train_loss": 0.6925807595252991
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932104155421257,
+      "step": 3000,
+      "train_loss": 0.6934319138526917
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932292655110359,
+      "step": 4000,
+      "train_loss": 0.6932175159454346
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932631582021713,
+      "step": 5000,
+      "train_loss": 0.6931083798408508
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932584568858147,
+      "step": 6000,
+      "train_loss": 0.692256510257721
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932819932699203,
+      "step": 7000,
+      "train_loss": 0.6932331323623657
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6933037713170052,
+      "step": 7999,
+      "train_loss": 0.693429172039032
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 333.9061596393585
+}

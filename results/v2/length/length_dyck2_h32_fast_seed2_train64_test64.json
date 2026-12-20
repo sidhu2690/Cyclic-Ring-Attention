@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "dyck2",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.751953125,
+    "count": 2048,
+    "loss": 0.47378988936543465,
+    "step": 7999,
+    "train_loss": 0.4908430278301239
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.3525121212005615,
+      "step": 0,
+      "train_loss": 0.7072020769119263
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4861219488084316,
+      "step": 1000,
+      "train_loss": 0.5215620994567871
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47639698162674904,
+      "step": 2000,
+      "train_loss": 0.48327693343162537
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4769919477403164,
+      "step": 3000,
+      "train_loss": 0.5091100931167603
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47531308978796005,
+      "step": 4000,
+      "train_loss": 0.4860585927963257
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47614362835884094,
+      "step": 5000,
+      "train_loss": 0.5006750226020813
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47516824305057526,
+      "step": 6000,
+      "train_loss": 0.5285875797271729
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47479167953133583,
+      "step": 7000,
+      "train_loss": 0.4496067464351654
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47378988936543465,
+      "step": 7999,
+      "train_loss": 0.4908430278301239
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 487.76652097702026
+}

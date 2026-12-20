@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "dyck2",
+    "test_length": 64,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.98974609375,
+    "count": 2048,
+    "loss": 0.04654111783020198,
+    "step": 7999,
+    "train_loss": 0.0058290995657444
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.8050264567136765,
+      "step": 0,
+      "train_loss": 0.67644202709198
+    },
+    {
+      "accuracy": 0.74658203125,
+      "count": 2048,
+      "loss": 0.48473576083779335,
+      "step": 1000,
+      "train_loss": 0.48220887780189514
+    },
+    {
+      "accuracy": 0.74658203125,
+      "count": 2048,
+      "loss": 0.4822206422686577,
+      "step": 2000,
+      "train_loss": 0.4420129358768463
+    },
+    {
+      "accuracy": 0.74658203125,
+      "count": 2048,
+      "loss": 0.47958458960056305,
+      "step": 3000,
+      "train_loss": 0.4238387644290924
+    },
+    {
+      "accuracy": 0.74658203125,
+      "count": 2048,
+      "loss": 0.48195289447903633,
+      "step": 4000,
+      "train_loss": 0.4798095226287842
+    },
+    {
+      "accuracy": 0.74658203125,
+      "count": 2048,
+      "loss": 0.4810304678976536,
+      "step": 5000,
+      "train_loss": 0.4410352110862732
+    },
+    {
+      "accuracy": 0.8701171875,
+      "count": 2048,
+      "loss": 0.29601550847291946,
+      "step": 6000,
+      "train_loss": 0.22701328992843628
+    },
+    {
+      "accuracy": 0.947265625,
+      "count": 2048,
+      "loss": 0.16808252036571503,
+      "step": 7000,
+      "train_loss": 0.1126391589641571
+    },
+    {
+      "accuracy": 0.98974609375,
+      "count": 2048,
+      "loss": 0.04654111783020198,
+      "step": 7999,
+      "train_loss": 0.0058290995657444
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 107.12947392463684
+}

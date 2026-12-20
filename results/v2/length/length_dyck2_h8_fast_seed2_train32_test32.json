@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 128,
+    "n_heads": 8,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "dyck2",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.97216796875,
+    "count": 2048,
+    "loss": 0.10142183676362038,
+    "step": 7999,
+    "train_loss": 0.13597741723060608
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.209608018398285,
+      "step": 0,
+      "train_loss": 0.727880597114563
+    },
+    {
+      "accuracy": 0.7578125,
+      "count": 2048,
+      "loss": 0.712814562022686,
+      "step": 1000,
+      "train_loss": 0.7279586791992188
+    },
+    {
+      "accuracy": 0.7578125,
+      "count": 2048,
+      "loss": 0.4690319560468197,
+      "step": 2000,
+      "train_loss": 0.4035453498363495
+    },
+    {
+      "accuracy": 0.7578125,
+      "count": 2048,
+      "loss": 0.4622614309191704,
+      "step": 3000,
+      "train_loss": 0.4213104844093323
+    },
+    {
+      "accuracy": 0.7587890625,
+      "count": 2048,
+      "loss": 0.4709486737847328,
+      "step": 4000,
+      "train_loss": 0.5109376907348633
+    },
+    {
+      "accuracy": 0.7578125,
+      "count": 2048,
+      "loss": 0.46928596124053,
+      "step": 5000,
+      "train_loss": 0.5140413641929626
+    },
+    {
+      "accuracy": 0.7763671875,
+      "count": 2048,
+      "loss": 0.45808087661862373,
+      "step": 6000,
+      "train_loss": 0.45352277159690857
+    },
+    {
+      "accuracy": 0.947265625,
+      "count": 2048,
+      "loss": 0.1899777613580227,
+      "step": 7000,
+      "train_loss": 0.19768297672271729
+    },
+    {
+      "accuracy": 0.97216796875,
+      "count": 2048,
+      "loss": 0.10142183676362038,
+      "step": 7999,
+      "train_loss": 0.13597741723060608
+    }
+  ],
+  "parameters": 492930,
+  "protocol_version": 4,
+  "qk_parameters": 32768,
+  "seconds": 138.64328503608704
+}

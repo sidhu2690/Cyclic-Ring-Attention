@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 64,
+    "n_heads": 4,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "dyck2",
+    "test_length": 128,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.9775390625,
+    "count": 2048,
+    "loss": 0.08807411277666688,
+    "step": 7999,
+    "train_loss": 0.0361880287528038
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6858279556035995,
+      "step": 0,
+      "train_loss": 0.7344186305999756
+    },
+    {
+      "accuracy": 0.41650390625,
+      "count": 2048,
+      "loss": 1.0926514863967896,
+      "step": 1000,
+      "train_loss": 0.34229138493537903
+    },
+    {
+      "accuracy": 0.45458984375,
+      "count": 2048,
+      "loss": 0.5825039967894554,
+      "step": 2000,
+      "train_loss": 0.6312968134880066
+    },
+    {
+      "accuracy": 0.74755859375,
+      "count": 2048,
+      "loss": 0.4859212636947632,
+      "step": 3000,
+      "train_loss": 0.4718042016029358
+    },
+    {
+      "accuracy": 0.79638671875,
+      "count": 2048,
+      "loss": 0.45398198813199997,
+      "step": 4000,
+      "train_loss": 0.30871501564979553
+    },
+    {
+      "accuracy": 0.818359375,
+      "count": 2048,
+      "loss": 0.44748135283589363,
+      "step": 5000,
+      "train_loss": 0.39165574312210083
+    },
+    {
+      "accuracy": 0.82958984375,
+      "count": 2048,
+      "loss": 0.3564802445471287,
+      "step": 6000,
+      "train_loss": 0.351544052362442
+    },
+    {
+      "accuracy": 0.9677734375,
+      "count": 2048,
+      "loss": 0.13104476407170296,
+      "step": 7000,
+      "train_loss": 0.08136943727731705
+    },
+    {
+      "accuracy": 0.9775390625,
+      "count": 2048,
+      "loss": 0.08807411277666688,
+      "step": 7999,
+      "train_loss": 0.0361880287528038
+    }
+  ],
+  "parameters": 123586,
+  "protocol_version": 4,
+  "qk_parameters": 8192,
+  "seconds": 118.63990688323975
+}

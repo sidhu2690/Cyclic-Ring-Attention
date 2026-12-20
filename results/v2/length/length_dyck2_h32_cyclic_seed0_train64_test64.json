@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 0,
+    "task": "dyck2",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.748046875,
+    "count": 2048,
+    "loss": 0.4772991053760052,
+    "step": 7999,
+    "train_loss": 0.4493427872657776
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.379993200302124,
+      "step": 0,
+      "train_loss": 0.7364379167556763
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.5054331831634045,
+      "step": 1000,
+      "train_loss": 0.5842112898826599
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.4816398359835148,
+      "step": 2000,
+      "train_loss": 0.4650804102420807
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.479706309735775,
+      "step": 3000,
+      "train_loss": 0.516295313835144
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.48021794483065605,
+      "step": 4000,
+      "train_loss": 0.49229249358177185
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.48196012526750565,
+      "step": 5000,
+      "train_loss": 0.45593732595443726
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.4795774556696415,
+      "step": 6000,
+      "train_loss": 0.48693040013313293
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.47971369326114655,
+      "step": 7000,
+      "train_loss": 0.4877049922943115
+    },
+    {
+      "accuracy": 0.748046875,
+      "count": 2048,
+      "loss": 0.4772991053760052,
+      "step": 7999,
+      "train_loss": 0.4493427872657776
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 364.1007971763611
+}

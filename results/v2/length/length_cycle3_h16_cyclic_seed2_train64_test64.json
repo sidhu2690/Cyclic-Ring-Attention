@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "cyclic",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "cycle3",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.49072265625,
+    "count": 2048,
+    "loss": 0.6933057531714439,
+    "step": 7999,
+    "train_loss": 0.6934074759483337
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 2.2619135081768036,
+      "step": 0,
+      "train_loss": 0.697583794593811
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6940966621041298,
+      "step": 1000,
+      "train_loss": 0.7059877514839172
+    },
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 0.6934443190693855,
+      "step": 2000,
+      "train_loss": 0.6925330758094788
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932459697127342,
+      "step": 3000,
+      "train_loss": 0.6935264468193054
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932109147310257,
+      "step": 4000,
+      "train_loss": 0.693199634552002
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932501643896103,
+      "step": 5000,
+      "train_loss": 0.6931009292602539
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932377219200134,
+      "step": 6000,
+      "train_loss": 0.6924108266830444
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6932726353406906,
+      "step": 7000,
+      "train_loss": 0.6932175159454346
+    },
+    {
+      "accuracy": 0.49072265625,
+      "count": 2048,
+      "loss": 0.6933057531714439,
+      "step": 7999,
+      "train_loss": 0.6934074759483337
+    }
+  ],
+  "parameters": 1968898,
+  "protocol_version": 4,
+  "qk_parameters": 131072,
+  "seconds": 138.41972064971924
+}

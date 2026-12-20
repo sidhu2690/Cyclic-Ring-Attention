@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "dyck2",
+    "test_length": 32,
+    "train_length": 32,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.86181640625,
+    "count": 2048,
+    "loss": 0.33183514326810837,
+    "step": 7999,
+    "train_loss": 0.3656911551952362
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 3.6438779532909393,
+      "step": 0,
+      "train_loss": 0.7426410913467407
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.4849362447857857,
+      "step": 1000,
+      "train_loss": 0.505855917930603
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.47534142434597015,
+      "step": 2000,
+      "train_loss": 0.43812838196754456
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.475094024091959,
+      "step": 3000,
+      "train_loss": 0.4337041676044464
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.4747138135135174,
+      "step": 4000,
+      "train_loss": 0.4838293194770813
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.4742467850446701,
+      "step": 5000,
+      "train_loss": 0.4391099810600281
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.47379830852150917,
+      "step": 6000,
+      "train_loss": 0.5115126371383667
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.4726450443267822,
+      "step": 7000,
+      "train_loss": 0.48627278208732605
+    },
+    {
+      "accuracy": 0.86181640625,
+      "count": 2048,
+      "loss": 0.33183514326810837,
+      "step": 7999,
+      "train_loss": 0.3656911551952362
+    }
+  ],
+  "parameters": 8394242,
+  "protocol_version": 4,
+  "qk_parameters": 1048576,
+  "seconds": 209.10186100006104
+}

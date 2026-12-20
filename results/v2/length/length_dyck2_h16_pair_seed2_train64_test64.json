@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "pair",
+    "d_model": 256,
+    "n_heads": 16,
+    "position_encoding": "none",
+    "seed": 2,
+    "task": "dyck2",
+    "test_length": 64,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.751953125,
+    "count": 2048,
+    "loss": 0.47513874247670174,
+    "step": 7999,
+    "train_loss": 0.49731627106666565
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 1.2051473408937454,
+      "step": 0,
+      "train_loss": 0.702465832233429
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47582627832889557,
+      "step": 1000,
+      "train_loss": 0.5246696472167969
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4760483205318451,
+      "step": 2000,
+      "train_loss": 0.4826512634754181
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47749822586774826,
+      "step": 3000,
+      "train_loss": 0.508864164352417
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4755030497908592,
+      "step": 4000,
+      "train_loss": 0.48641571402549744
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4761679023504257,
+      "step": 5000,
+      "train_loss": 0.5006925463676453
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4752711094915867,
+      "step": 6000,
+      "train_loss": 0.5279961824417114
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.4744652397930622,
+      "step": 7000,
+      "train_loss": 0.44771522283554077
+    },
+    {
+      "accuracy": 0.751953125,
+      "count": 2048,
+      "loss": 0.47513874247670174,
+      "step": 7999,
+      "train_loss": 0.49731627106666565
+    }
+  ],
+  "parameters": 2099970,
+  "protocol_version": 4,
+  "qk_parameters": 262144,
+  "seconds": 147.79298758506775
+}

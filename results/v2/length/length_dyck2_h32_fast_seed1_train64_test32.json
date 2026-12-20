@@ -1,0 +1,90 @@
+{
+  "config": {
+    "attention_type": "fast",
+    "d_model": 512,
+    "n_heads": 32,
+    "position_encoding": "none",
+    "seed": 1,
+    "task": "dyck2",
+    "test_length": 32,
+    "train_length": 64,
+    "train_size": 8192,
+    "validation_size": 2048
+  },
+  "final": {
+    "accuracy": 0.75439453125,
+    "count": 2048,
+    "loss": 0.4610776826739311,
+    "step": 7999,
+    "train_loss": 0.5288774371147156
+  },
+  "history": [
+    {
+      "accuracy": 0.5,
+      "count": 2048,
+      "loss": 4.701885163784027,
+      "step": 0,
+      "train_loss": 0.70486980676651
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.48329314962029457,
+      "step": 1000,
+      "train_loss": 0.48089250922203064
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.47483987733721733,
+      "step": 2000,
+      "train_loss": 0.5353173613548279
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.474334042519331,
+      "step": 3000,
+      "train_loss": 0.5404963493347168
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.4740319363772869,
+      "step": 4000,
+      "train_loss": 0.501360297203064
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.47347625344991684,
+      "step": 5000,
+      "train_loss": 0.4649166464805603
+    },
+    {
+      "accuracy": 0.7529296875,
+      "count": 2048,
+      "loss": 0.47224434837698936,
+      "step": 6000,
+      "train_loss": 0.510854184627533
+    },
+    {
+      "accuracy": 0.7578125,
+      "count": 2048,
+      "loss": 0.44245973601937294,
+      "step": 7000,
+      "train_loss": 0.4843026101589203
+    },
+    {
+      "accuracy": 0.75439453125,
+      "count": 2048,
+      "loss": 0.4610776826739311,
+      "step": 7999,
+      "train_loss": 0.5288774371147156
+    }
+  ],
+  "parameters": 7869954,
+  "protocol_version": 4,
+  "qk_parameters": 524288,
+  "seconds": 473.15933179855347
+}
