@@ -107,16 +107,7 @@ If you use this implementation or build upon the proposed method, please cite:
 }
 ```
 
-## Replication of the Section VII Experiments
 
-The folder [`Your_Query_is_My_Key/`](Your_Query_is_My_Key/) contains the code and committed per-run results for every experiment in the paper:
-
-- MQAR grid
-- Grokking figure
-- Character-level language modelling (charLM)
-- Memory microbenchmarks
-- Expressiveness battery
-- Multitask AG-News / CIFAR-10
 
 Experiments were conducted on **2× RTX A4000**, using three experimental arms:
 
