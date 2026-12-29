@@ -1,0 +1,68 @@
+How to run these experiments
+
+Open a terminal in the folder that contains main.py. Use Python 3.11 or newer. A virtual environment is a good idea. Install the packages with this command:
+
+python -m pip install -r requirements.txt
+
+main.py contains the three attention methods. PairAttention is standard multi-head attention. CyclicAttention uses the query of the next head as the key. FastCyclicAttention uses the same ring with a gradient gate. The experiment files import these methods. The common folder contains the model blocks, dataset readers and training functions used by more than one experiment.
+
+To try just one attention layer, run this command:
+
+python main.py --attention cyclic --width 64 --heads 4 --length 8
+
+Try one small run first
+
+python mnist/train.py --attention cyclic --seed 0 --steps 2 --device cpu
+
+The first run downloads the official data. Later runs use the same cache. To choose a cache folder, pass --data followed by a folder outside this project. Use --offline if the data are already available and you do not want a download. Use --prepare-only if you only want to prepare and check a classification dataset.
+
+Real-world tasks
+
+python mnist/train.py --attention mha --seed 0
+python fashionmnist/train.py --attention cyclic --seed 0
+python cifar10/train.py --attention fastcyclic --seed 0
+python agnews/train.py --attention mha --seed 0
+python uci_har/train.py --attention cyclic --seed 0
+
+These experiments use CPU by default. You can pass --threads 4, for example. The paper runs use seeds 0, 1, 2, 3 and 4 separately for each attention method. Use mha, cyclic or fastcyclic. The name pair also means mha. Leave out --steps and --epochs to use the complete budget in config.json. A short trial is not a paper result.
+
+For AG News, the validation set stays at 6000 articles and the official test set stays at 7600. Before training, the data reader removes 18 fit articles whose model input already appears in validation or test. It does not use the held-out labels for this check. The final fit set has 113982 articles. UCI HAR keeps different people in fit, validation and test.
+
+Associative recall
+
+The folder is called maqr. The task name in the paper is MQAR. It creates its own examples and does not need a download.
+
+python maqr/train.py --pairs 8 --width 64 --heads 4 --regime C --attention cyclic --seed 0
+
+Use maqr/config.json to see the 15 settings in Table I. Keep all five seeds for the final mean and sample standard deviation. Use --steps 2 for a quick trial.
+
+GPT on MiniPile
+
+There are two sizes, 124m and 355m. Each folder has an mha.py and a cyclic.py. These experiments use the same models and data settings for a given size, apart from the attention method. They train from scratch.
+
+If you already have the required MiniPile token files, use that data folder. It should contain train.bin, val.bin, test.bin and meta.json. If you need to prepare the data, the following command downloads the pinned Parquet files and packs them with the GPT-2 tokenizer. Keep both data folders outside this project. Replace the example paths with your own paths.
+
+python gpt/prepare.py --source ../minipile_raw --cache ../minipile_tokens --download
+
+If you already have the original Parquet files, leave out --download. Do not point --cache at an existing folder when packing. The script checks the token files before accepting them.
+
+python gpt/124m/mha.py --data ../minipile_tokens --device cuda
+python gpt/124m/cyclic.py --data ../minipile_tokens --device cuda
+python gpt/355m/mha.py --data ../minipile_tokens --device cuda
+python gpt/355m/cyclic.py --data ../minipile_tokens --device cuda
+
+Run one command at a time unless your machine has enough memory for more. You can use --device cpu, but a full GPT fit on CPU takes a long time and needs enough RAM. Use --micro-batch 1 if memory is limited. The full run still uses 64 sequences per optimizer update. Run any experiment file with --help to see the options.
+
+Where files are saved
+
+Each experiment saves its own runs inside its folder. GPT keeps them under the selected size. Short trials go under trials instead of runs. To use another location, pass --out. Use the same command and output folder to resume the same run. Press Ctrl+C once and allow time for the checkpoint to finish. Do not change the code or arguments and then reuse an old output folder. A completed run does not train again.
+
+If previous_runs is present, it contains saved logs and checkpoints from an earlier implementation. Those files are kept for reference. They are not results of the present code. In particular, the old AG News run did not use the new fit split. New experiments never read previous_runs automatically.
+
+The local checkpoint files stay on disk. Git ignores them because they are large. Git also ignores previous_runs so that old results are not published as new ones. The training programs do not need Git or any background service to run.
+
+Making the three tables
+
+python tables.py
+
+This writes tables/gpt.csv, tables/mqar.csv and tables/realworld.csv. It reads only the normal runs folders and checks each finished run against its settings, source and final weights. The MQAR and classification tables use CPU fits. They show the seed count, and they leave the mean and sample standard deviation blank until all five seeds are complete. GPT shows validation and test perplexity only after the full run. Trials and previous runs are not included.

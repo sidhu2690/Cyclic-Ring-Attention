@@ -1,0 +1,110 @@
+{
+  "name": "fashion_mnist",
+  "version": "input-disjoint-official-test-v1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "batch": 32,
+  "width": 64,
+  "heads": 4,
+  "layers": 2,
+  "ff": 256,
+  "position": "split-half RoPE",
+  "dropout": 0.0,
+  "lr": 0.0004,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "warmup": 100,
+  "schedule": "linear warmup then cosine to 5% of peak at last step",
+  "selection": "fixed final epoch; no test selection",
+  "split": "fixed validation and official test; exclude fit inputs exactly matching either, without labels",
+  "task": "clothing category recognition",
+  "classes": 10,
+  "epochs": 5,
+  "patch": 4,
+  "side": 28,
+  "channels": 1,
+  "sources": {
+    "test": {
+      "file": "fashion_mnist-test.parquet",
+      "sha256": "fb36d8b5b74a491bce99357dcee62a32d347a356ea2a35d1c9057e7a7435ca5a",
+      "size": 5175617,
+      "url": "https://huggingface.co/datasets/zalando-datasets/fashion_mnist/resolve/531be5e2ccc9dba0c201ad3ae567a4f3d16ecdd2/fashion_mnist/test-00000-of-00001.parquet"
+    },
+    "train": {
+      "file": "fashion_mnist-train.parquet",
+      "sha256": "a5769a70af055b15ada8bd3dad9057557554fdd30e17cba45e7ef0f8bf79c5bb",
+      "size": 30931277,
+      "url": "https://huggingface.co/datasets/zalando-datasets/fashion_mnist/resolve/531be5e2ccc9dba0c201ad3ae567a4f3d16ecdd2/fashion_mnist/train-00000-of-00001.parquet"
+    }
+  },
+  "expected": {
+    "class_counts": {
+      "fit": [
+        5700,
+        5700,
+        5700,
+        5700,
+        5700,
+        5700,
+        5700,
+        5700,
+        5700,
+        5700
+      ],
+      "test": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "val": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    "classes": 10,
+    "counts": {
+      "fit": 57000,
+      "test": 10000,
+      "val": 3000
+    },
+    "dataset": "fashion_mnist",
+    "files": {
+      "fit_idx.npy": "a3b877551d1f230561a2b27759fa921fe1896e3d5011ab5e9594ff78f79ef629",
+      "test_x.npy": "4cdcdb7b44ef667e143916344990c85c236bee299a09d137df3050c35ba6eb91",
+      "test_y.npy": "33e7c41e1d27e7ea46528a86fd6d54e0eb0d60f705e95ae5e9c956635f269cbc",
+      "train_x.npy": "4d6d54d7b7f1d1146412ac0d5ebfad200214b8dbc262a70b79e84877afef3279",
+      "train_y.npy": "eb6efccc70db136ce327076edeadbbcba39b38ab16fd8f89b0625f62fc605f24",
+      "val_idx.npy": "c6d9292d59f88c4493a8628d9ffc04c151612900429316a36598c48764e288d2"
+    },
+    "removed_from_fit": {
+      "fit_matches_test": 0,
+      "fit_matches_validation": 0
+    },
+    "sources": {
+      "test": "fb36d8b5b74a491bce99357dcee62a32d347a356ea2a35d1c9057e7a7435ca5a",
+      "train": "a5769a70af055b15ada8bd3dad9057557554fdd30e17cba45e7ef0f8bf79c5bb"
+    },
+    "subjects": {},
+    "version": 2
+  }
+}

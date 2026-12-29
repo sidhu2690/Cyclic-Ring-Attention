@@ -1,0 +1,14 @@
+{
+  "name": "124m",
+  "width": 768,
+  "layers": 12,
+  "heads": 12,
+  "vocab": 50257,
+  "context": 1024,
+  "seed": 1337,
+  "effective_sequences": 64,
+  "lr": 0.0006,
+  "min_lr": 6e-05,
+  "warmup": 300,
+  "decay": 0.1
+}

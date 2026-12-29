@@ -1,0 +1,110 @@
+{
+  "name": "mnist",
+  "version": "input-disjoint-official-test-v1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "batch": 32,
+  "width": 64,
+  "heads": 4,
+  "layers": 2,
+  "ff": 256,
+  "position": "split-half RoPE",
+  "dropout": 0.0,
+  "lr": 0.0004,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "warmup": 100,
+  "schedule": "linear warmup then cosine to 5% of peak at last step",
+  "selection": "fixed final epoch; no test selection",
+  "split": "fixed validation and official test; exclude fit inputs exactly matching either, without labels",
+  "task": "handwritten digit recognition",
+  "classes": 10,
+  "epochs": 5,
+  "patch": 4,
+  "side": 28,
+  "channels": 1,
+  "sources": {
+    "test": {
+      "file": "mnist-test.parquet",
+      "sha256": "d49fcf556ce25b002b302e318ce4a11098bbfe5d4499c3f35d7c72297c52374b",
+      "size": 2595890,
+      "url": "https://huggingface.co/datasets/ylecun/mnist/resolve/77f3279092a1c1579b2250db8eafed0ad422088c/mnist/test-00000-of-00001.parquet"
+    },
+    "train": {
+      "file": "mnist-train.parquet",
+      "sha256": "f2c01285a9f89399335b00ee4e8d499dc4e46db5e39c74903ce5618d895eb3bf",
+      "size": 15561616,
+      "url": "https://huggingface.co/datasets/ylecun/mnist/resolve/77f3279092a1c1579b2250db8eafed0ad422088c/mnist/train-00000-of-00001.parquet"
+    }
+  },
+  "expected": {
+    "class_counts": {
+      "fit": [
+        5627,
+        6405,
+        5661,
+        5825,
+        5550,
+        5150,
+        5623,
+        5952,
+        5559,
+        5652
+      ],
+      "test": [
+        980,
+        1135,
+        1032,
+        1010,
+        982,
+        892,
+        958,
+        1028,
+        974,
+        1009
+      ],
+      "val": [
+        296,
+        337,
+        297,
+        306,
+        292,
+        271,
+        295,
+        313,
+        292,
+        297
+      ]
+    },
+    "classes": 10,
+    "counts": {
+      "fit": 57004,
+      "test": 10000,
+      "val": 2996
+    },
+    "dataset": "mnist",
+    "files": {
+      "fit_idx.npy": "44ecf353832bc8261cb1fc50e9921d3e718d2985db5407d30197bac5455d2c6f",
+      "test_x.npy": "b5eacb271cad91d8c5bf59205ea56ee965234df25fec7b7a62a5092130040326",
+      "test_y.npy": "996074233ccae69ee65b8551233f608adc1bce84b6b440e3531478a847958149",
+      "train_x.npy": "ce5e2952ff69d663f3b4d67d193df149bc38c265afa4be151bc306df10232c26",
+      "train_y.npy": "10226b938104d9231ead4e9a0627f17e66cd18baf31a28784f1b72147057decf",
+      "val_idx.npy": "2909a09ed441fafc1b2ded68fb0223e8ef0da56defc62116da1484582ba6a805"
+    },
+    "removed_from_fit": {
+      "fit_matches_test": 0,
+      "fit_matches_validation": 0
+    },
+    "sources": {
+      "test": "d49fcf556ce25b002b302e318ce4a11098bbfe5d4499c3f35d7c72297c52374b",
+      "train": "f2c01285a9f89399335b00ee4e8d499dc4e46db5e39c74903ce5618d895eb3bf"
+    },
+    "subjects": {},
+    "version": 2
+  }
+}

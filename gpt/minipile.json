@@ -1,0 +1,33 @@
+{
+  "dataset": "JeanKaddour/minipile",
+  "dataset_api_revision_at_observation": "18ad1b0c701eaa0de03d3cecfdd769cbc70ffbd0",
+  "tokenizer": "gpt2",
+  "method": "encode_ordinary(text) followed by one EOT for every document; uint16 little-endian",
+  "document_counts_source": "https://datasets-server.huggingface.co/size?dataset=JeanKaddour%2Fminipile",
+  "splits": {
+    "train": {
+      "tokens": 512,
+      "sha256": "3066518e2f4445c13434728566d0aaf9da81f80b89574acd62e943751fc20c4a",
+      "source": "https://datasets-server.huggingface.co/first-rows?dataset=JeanKaddour%2Fminipile&config=default&split=train",
+      "documents": 1000000,
+      "full_sha256": "39db8240d6686f0fd8f5f9312b3ca68adb31c9c87a30fbe0533e79e623e3838f",
+      "full_tokens": 1696757928
+    },
+    "validation": {
+      "tokens": 512,
+      "sha256": "3432f118e6427451caf6fee6ad3b21872fa7bdd10354fbf232c6987ac77ee4f2",
+      "source": "https://datasets-server.huggingface.co/first-rows?dataset=JeanKaddour%2Fminipile&config=default&split=validation",
+      "documents": 500,
+      "full_sha256": "94d6a0f2c7957ba8c3fa5657ea136c0c8f775c6e4b09fb38d12979d70a60ca46",
+      "full_tokens": 783766
+    },
+    "test": {
+      "tokens": 512,
+      "sha256": "1f5e160e788b2525006675f375786fd61f570227b8434242bf88a273780ee6da",
+      "source": "https://datasets-server.huggingface.co/first-rows?dataset=JeanKaddour%2Fminipile&config=default&split=test",
+      "documents": 10000,
+      "full_sha256": "a550f733f1d86f647c2034647ba07b56c5da385d49c5551fd326803609af1f31",
+      "full_tokens": 16538604
+    }
+  }
+}

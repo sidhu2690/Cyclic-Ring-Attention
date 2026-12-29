@@ -1,0 +1,110 @@
+{
+  "name": "cifar10",
+  "version": "input-disjoint-official-test-v1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "batch": 32,
+  "width": 64,
+  "heads": 4,
+  "layers": 2,
+  "ff": 256,
+  "position": "split-half RoPE",
+  "dropout": 0.0,
+  "lr": 0.0004,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "warmup": 100,
+  "schedule": "linear warmup then cosine to 5% of peak at last step",
+  "selection": "fixed final epoch; no test selection",
+  "split": "fixed validation and official test; exclude fit inputs exactly matching either, without labels",
+  "task": "natural object recognition",
+  "classes": 10,
+  "epochs": 5,
+  "patch": 4,
+  "side": 32,
+  "channels": 3,
+  "sources": {
+    "test": {
+      "file": "cifar10-test.parquet",
+      "sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+      "size": 23940850,
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10/resolve/0b2714987fa478483af9968de7c934580d0bb9a2/plain_text/test-00000-of-00001.parquet"
+    },
+    "train": {
+      "file": "cifar10-train.parquet",
+      "sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+      "size": 119705255,
+      "url": "https://huggingface.co/datasets/uoft-cs/cifar10/resolve/0b2714987fa478483af9968de7c934580d0bb9a2/plain_text/train-00000-of-00001.parquet"
+    }
+  },
+  "expected": {
+    "class_counts": {
+      "fit": [
+        4750,
+        4750,
+        4750,
+        4750,
+        4750,
+        4750,
+        4750,
+        4750,
+        4750,
+        4750
+      ],
+      "test": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "val": [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+      ]
+    },
+    "classes": 10,
+    "counts": {
+      "fit": 47500,
+      "test": 10000,
+      "val": 2500
+    },
+    "dataset": "cifar10",
+    "files": {
+      "fit_idx.npy": "07f8c90f40a5fd7bb20c61dd24da53918c4fcad02074141280c7a6da4678091f",
+      "test_x.npy": "efbfa3b24c4f91c6febe8a57d87b6448f2c1226d8b2aa24d14db1eea85ad46c6",
+      "test_y.npy": "fc48d9ecfdbeacce2dacf004498170f2df12e75e3485475017d2663b587a92f3",
+      "train_x.npy": "304a769ab0682c43bbdc4f766303066aef2073d37441d820ecc2666ccb3432b3",
+      "train_y.npy": "9e2ee9261f6a7c6509b35aaa7161bf15d6d99673bbcac04130702d12a6da88d3",
+      "val_idx.npy": "04fae05dcd03f6164b0f1d2341c461e8111ecd724e97be56ba5170c37463f680"
+    },
+    "removed_from_fit": {
+      "fit_matches_test": 0,
+      "fit_matches_validation": 0
+    },
+    "sources": {
+      "test": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+      "train": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883"
+    },
+    "subjects": {},
+    "version": 2
+  }
+}

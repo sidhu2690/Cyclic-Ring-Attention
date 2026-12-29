@@ -1,0 +1,91 @@
+{
+  "name": "ag_news",
+  "version": "input-disjoint-official-test-v1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "batch": 32,
+  "width": 64,
+  "heads": 4,
+  "layers": 2,
+  "ff": 256,
+  "position": "split-half RoPE",
+  "dropout": 0.0,
+  "lr": 0.0004,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "warmup": 100,
+  "schedule": "linear warmup then cosine to 5% of peak at last step",
+  "selection": "fixed final epoch; no test selection",
+  "split": "fixed validation and official test; exclude fit inputs exactly matching either, without labels",
+  "task": "news topic classification",
+  "classes": 4,
+  "epochs": 3,
+  "length": 64,
+  "vocabulary": 10002,
+  "sources": {
+    "test": {
+      "file": "ag_news-test.parquet",
+      "sha256": "71de87ec66bc5737752a2502204dfa6d7fe9856ade3ea444dc6317789a4f13fb",
+      "size": 1234829,
+      "url": "https://huggingface.co/datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/data/test-00000-of-00001.parquet"
+    },
+    "train": {
+      "file": "ag_news-train.parquet",
+      "sha256": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee",
+      "size": 18585438,
+      "url": "https://huggingface.co/datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/data/train-00000-of-00001.parquet"
+    }
+  },
+  "expected": {
+    "class_counts": {
+      "fit": [
+        28499,
+        28494,
+        28496,
+        28493
+      ],
+      "test": [
+        1900,
+        1900,
+        1900,
+        1900
+      ],
+      "val": [
+        1500,
+        1500,
+        1500,
+        1500
+      ]
+    },
+    "classes": 4,
+    "counts": {
+      "fit": 113982,
+      "test": 7600,
+      "val": 6000
+    },
+    "dataset": "ag_news",
+    "files": {
+      "fit_idx.npy": "6ddd8b0ce5ec5b56ce26eb68651875e452853e049a5ea831aa199a9744f2f1d5",
+      "test_x.npy": "479b0f974b64d343fc453ff5c1897b19f5630af53e25811bc36a99c0ed2fe8ef",
+      "test_y.npy": "ef291634a79d35fbc8d3b15bd2b1d45ab8dad139a0712a2aeda5387cdeb3e206",
+      "train_x.npy": "83b62e761f5c7594815997f8db5327c54053e8232c9487d998756678c11f6495",
+      "train_y.npy": "c6d30088e1d6083b1b9dac901ab067b25af33e4101a64b67277eb585f646de09",
+      "val_idx.npy": "a0649fb848380ae6dd9fe7940d10750daee5daec763e49eb78ac469f692201c5"
+    },
+    "removed_from_fit": {
+      "fit_matches_test": 10,
+      "fit_matches_validation": 8
+    },
+    "sources": {
+      "test": "71de87ec66bc5737752a2502204dfa6d7fe9856ade3ea444dc6317789a4f13fb",
+      "train": "fc508d6d9868594e3da960a8cfeb63ab5a4746598b93428c224397080c1f52ee"
+    },
+    "subjects": {},
+    "version": 2
+  }
+}
